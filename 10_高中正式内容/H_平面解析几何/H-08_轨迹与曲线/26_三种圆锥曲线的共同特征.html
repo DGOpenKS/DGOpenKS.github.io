@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="椭圆是闭合的，抛物线向一侧延伸，双曲线分成两支。它们为什么合称圆锥曲线？在空间里，可以用同一个圆锥面截出这三种曲线；在平面里，也可以用同一种距离比区分它们。">
+  <title>三种圆锥曲线的共同特征 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+.conic-three {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.conic-three figure {margin:0;min-width:0}
+.conic-three svg,.conic-single svg {display:block;width:100%;height:auto;margin:auto}
+.conic-three figure figcaption {margin:.1rem 0 .35rem;color:var(--ink);font-weight:650}
+.conic-three [data-cone]{max-width:16rem}
+[data-cone][tabindex] {cursor:grab;touch-action:none}
+[data-cone][tabindex]:active {cursor:grabbing}
+[data-cone] path,.conic-graph path {stroke-linejoin:round;stroke-linecap:round}
+[data-cone] [data-part=plane] {fill:var(--amber-line);fill-opacity:.62;stroke:var(--amber);stroke-width:1}
+[data-cone] [data-part=surface] {fill:var(--blue-line);fill-opacity:.32;stroke:var(--blue);stroke-opacity:.65;stroke-width:1.4}
+[data-cone] [data-part=rim] {fill:none;stroke:var(--blue);stroke-opacity:.65;stroke-width:1}
+[data-cone] [data-part=cut] {fill:none;stroke:var(--amber);stroke-width:3.3}
+.conic-comparison .h-controls {font-size:.875rem;color:var(--muted)}
+.conic-single svg {max-width:28rem}
+.conic-graph path {fill:none}
+.conic-graph .axis {stroke:var(--muted);stroke-width:var(--h-axis-width)}
+.conic-graph .curve {stroke:var(--blue);stroke-width:var(--h-curve-width)}
+.conic-graph .directrix {stroke:var(--green);stroke-width:var(--h-guide-width)}
+.conic-graph .line-distance {stroke:var(--green);stroke-width:var(--h-curve-width);stroke-dasharray:5 3}
+.conic-graph .focus-distance {stroke:var(--amber);stroke-width:var(--h-curve-width)}
+.conic-graph .right-angle {stroke:var(--green);stroke-width:1.15}
+.conic-graph .dot {fill:var(--blue)}.conic-graph .foot {fill:var(--green)}.conic-graph .focus {fill:var(--amber)}
+.conic-graph circle {stroke:var(--h-plot-paper);stroke-width:1.1}
+.conic-graph text {font:italic 15px var(--font-math)}
+@media(max-width:700px){
+  .conic-comparison:not([data-cone-comparison]) .conic-three {grid-template-columns:1fr}
+  .conic-comparison:not([data-cone-comparison]) figure+figure {border-top:1px solid var(--line);padding-top:.55rem}
+  .conic-three .conic-graph {max-width:15rem}
+  [data-cone-comparison] [data-part] {vector-effect:non-scaling-stroke}
+  [data-cone-comparison] [data-part="cut"] {stroke-width:2}
+  [data-cone-comparison] [data-part="surface"],[data-cone-comparison] [data-part="rim"] {stroke-width:.85}
+}
+@media print {.conic-three{grid-template-columns:repeat(3,minmax(0,1fr))}.conic-three figure+figure{padding-top:0;border:0}}
+</style>
+  <script defer src="../assets/cone-sections.js"></script>
+</head>
+<body class="h-article">
+<!-- 来源 10_高中正式内容/H_平面解析几何/H-08_轨迹与曲线/26_三种圆锥曲线的共同特征.md · SHA-256 14f934e13df8c7ab946693a0c1d521183af54e99a401715051996369f4c22a08 -->
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#h8">H 篇目录</a>
+  <a class="nav-link" href="25_由几何条件求动点的轨迹.html">轨迹</a>
+  <a class="nav-link" href="26_三种圆锥曲线的共同特征.html" aria-current="page">圆锥曲线</a>
+</div></nav>
+<header class="hero"><span class="eyebrow">H · 轨迹与曲线 · 26</span><h1>三种圆锥曲线的共同特征</h1><p class="lead">椭圆是闭合的，抛物线向一侧延伸，双曲线分成两支。它们为什么合称圆锥曲线？在空间里，可以用同一个圆锥面截出这三种曲线；在平面里，也可以用同一种距离比区分它们。</p></header>
+<main id="content" tabindex="-1">
+<section class="section" id="sections">
+  <div class="marker" aria-hidden="true"><span>01</span>截线</div>
+  <div class="section-body prose"><h2>一个平面怎样截出三种曲线</h2>
+<p>把直圆锥的侧面沿母线向顶点两侧无限延伸，就得到有上下两叶的双圆锥面。母线是经过顶点、沿锥面延伸的直线。用一个不经过顶点的平面去截它，观察平面与锥面的公共点。</p>
+<p>斜着截一叶，若截线闭合，就得到椭圆。平面恰好垂直于锥轴时，闭合截线是圆。逐渐倾斜截平面，直到它平行于一条母线且只截一叶，截线向远处延伸，成为抛物线。截平面同时穿过两叶时，每一叶上各有一支，两支合起来就是双曲线。</p>
+<div class="h-figure conic-comparison" data-cone-comparison><div class="conic-three"><figure><svg data-cone="ellipse" viewBox="0 0 210 210" role="img" aria-label="只截一叶，截线闭合，截线是椭圆。"><path data-part="plane" d="M97.70 141.64 L188.66 45.93 L117.65 19.90 L26.69 115.61Z" />
+<path data-part="surface" d="M32.17 36.35 L32.36 34.10 L33.25 31.87 L34.84 29.68 L37.10 27.55 L40.01 25.49 L43.55 23.54 L47.68 21.70 L52.37 20.00 L57.56 18.46 L63.21 17.08 L69.25 15.88 L75.65 14.87 L82.33 14.07 L89.22 13.48 L96.27 13.10 L103.40 12.94 L110.55 13.00 L117.64 13.28 L124.61 13.78 L131.39 14.49 L137.92 15.41 L144.13 16.52 L149.97 17.82 L155.37 19.29 L160.28 20.92 L164.67 22.70 L168.48 24.60 L171.68 26.62 L174.23 28.72 L176.12 30.88 L177.32 33.10 L177.83 35.34 L177.64 37.59 L176.75 39.82 L175.16 42.02 L172.90 44.15 L105.00 105.00 L35.77 42.98 L33.88 40.81 L32.68 38.60Z M32.17 174.66 L32.36 172.41 L33.25 170.18 L34.84 167.98 L37.10 165.85 L105.00 105.00 L174.23 167.02 L176.12 169.19 L177.32 171.40 L177.83 173.65 L177.64 175.90 L176.75 178.13 L175.16 180.32 L172.90 182.45 L169.99 184.51 L166.45 186.46 L162.32 188.30 L157.63 190.00 L152.44 191.54 L146.79 192.92 L140.75 194.12 L134.35 195.13 L127.67 195.93 L120.78 196.52 L113.73 196.90 L106.60 197.06 L99.45 197.00 L92.36 196.72 L85.39 196.22 L78.61 195.51 L72.08 194.59 L65.87 193.48 L60.03 192.18 L54.63 190.71 L49.72 189.08 L45.33 187.30 L41.52 185.40 L38.32 183.38 L35.77 181.28 L33.88 179.12 L32.68 176.90Z" />
+<path data-part="rim" d="M160.28 20.92 L155.37 19.29 L149.97 17.82 L144.13 16.52 L137.92 15.41 L131.39 14.49 L124.61 13.78 L117.64 13.28 L110.55 13.00 L103.40 12.94 L96.27 13.10 L89.22 13.48 L82.33 14.07 L75.65 14.87 L69.25 15.88 L63.21 17.08 L57.56 18.46 L52.37 20.00 L47.68 21.70 L43.55 23.54 L40.01 25.49 L37.10 27.55 L34.84 29.68 L33.25 31.87 L32.36 34.10 L32.17 36.35 L32.68 38.60 L33.88 40.81 L35.77 42.98 L38.32 45.08 L41.52 47.09 L45.33 49.00 L49.72 50.77 L54.63 52.40 L60.03 53.88 L65.87 55.18 L72.08 56.29 L78.61 57.21 L85.39 57.92 L92.36 58.42 L99.45 58.70 L106.60 58.76 L113.73 58.60 L120.78 58.22 L127.67 57.63 L134.35 56.82 L140.75 55.82 L146.79 54.62 L152.44 53.24 L157.63 51.69 L162.32 49.99 L166.45 48.16 L169.99 46.20 L172.90 44.15 L175.16 42.02 L176.75 39.82 L177.64 37.59 L177.83 35.34 L177.32 33.10 L176.12 30.88 L174.23 28.72 L171.68 26.62 L168.48 24.60 L164.67 22.70 L160.28 20.92Z M160.28 159.23 L155.37 157.60 L149.97 156.12 L144.13 154.82 L137.92 153.71 L131.39 152.79 L124.61 152.08 L117.64 151.58 L110.55 151.30 L103.40 151.24 L96.27 151.40 L89.22 151.78 L82.33 152.37 L75.65 153.18 L69.25 154.18 L63.21 155.38 L57.56 156.76 L52.37 158.31 L47.68 160.01 L43.55 161.84 L40.01 163.80 L37.10 165.85 L34.84 167.98 L33.25 170.18 L32.36 172.41 L32.17 174.66 L32.68 176.90 L33.88 179.12 L35.77 181.28 L38.32 183.38 L41.52 185.40 L45.33 187.30 L49.72 189.08 L54.63 190.71 L60.03 192.18 L65.87 193.48 L72.08 194.59 L78.61 195.51 L85.39 196.22 L92.36 196.72 L99.45 197.00 L106.60 197.06 L113.73 196.90 L120.78 196.52 L127.67 195.93 L134.35 195.13 L140.75 194.12 L146.79 192.92 L152.44 191.54 L157.63 190.00 L162.32 188.30 L166.45 186.46 L169.99 184.51 L172.90 182.45 L175.16 180.32 L176.75 178.13 L177.64 175.90 L177.83 173.65 L177.32 171.40 L176.12 169.19 L174.23 167.02 L171.68 164.92 L168.48 162.91 L164.67 161.00 L160.28 159.23Z" />
+<path data-part="cut" d="M150.72 35.47 L147.90 34.81 L144.64 34.70 L141.03 35.14 L137.18 36.09 L133.18 37.49 L129.15 39.26 L125.18 41.35 L121.32 43.66 L117.65 46.13 L114.21 48.70 L111.01 51.31 L108.08 53.91 L105.41 56.47 L103.01 58.97 L100.86 61.38 L98.94 63.69 L97.25 65.89 L95.77 67.98 L94.47 69.95 L93.35 71.81 L92.39 73.57 L91.57 75.21 L90.88 76.75 L90.31 78.20 L89.84 79.55 L89.47 80.82 L89.18 82.01 L88.97 83.12 L88.84 84.16 L88.76 85.13 L88.75 86.04 L88.79 86.89 L88.88 87.69 L89.01 88.43 L89.19 89.13 L89.40 89.78 L89.66 90.38 L89.95 90.95 L90.27 91.47 L90.62 91.96 L91.00 92.41 L91.41 92.83 L91.85 93.21 L92.32 93.56 L92.82 93.89 L93.34 94.18 L93.89 94.44 L94.47 94.67 L95.07 94.87 L95.71 95.04 L96.37 95.19 L97.06 95.30 L97.78 95.39 L98.54 95.44 L99.33 95.46 L100.15 95.45 L101.01 95.41 L101.90 95.33 L102.83 95.21 L103.81 95.06 L104.83 94.86 L105.89 94.62 L107.01 94.34 L108.17 94.00 L109.39 93.61 L110.67 93.16 L112.00 92.65 L113.40 92.08 L114.87 91.43 L116.40 90.70 L118.01 89.88 L119.69 88.97 L121.45 87.96 L123.29 86.84 L125.22 85.60 L127.22 84.23 L129.30 82.72 L131.46 81.06 L133.69 79.25 L135.97 77.26 L138.30 75.11 L140.66 72.77 L143.01 70.26 L145.34 67.57 L147.59 64.72 L149.72 61.72 L151.67 58.60 L153.38 55.41 L154.78 52.20 L155.80 49.03 L156.35 45.98 L156.39 43.13 L155.86 40.58 L154.74 38.40 L153.02 36.68 L150.72 35.47Z" /></svg><figcaption>椭圆</figcaption></figure><figure><svg data-cone="parabola" viewBox="0 0 210 210" role="img" aria-label="平行于一条母线的截平面与一叶相交，截线是抛物线。"><path data-part="plane" d="M114.42 147.19 L187.54 35.99 L103.07 5.02 L29.95 116.22Z" />
+<path data-part="surface" d="M32.17 36.35 L32.36 34.10 L33.25 31.87 L34.84 29.68 L37.10 27.55 L40.01 25.49 L43.55 23.54 L47.68 21.70 L52.37 20.00 L57.56 18.46 L63.21 17.08 L69.25 15.88 L75.65 14.87 L82.33 14.07 L89.22 13.48 L96.27 13.10 L103.40 12.94 L110.55 13.00 L117.64 13.28 L124.61 13.78 L131.39 14.49 L137.92 15.41 L144.13 16.52 L149.97 17.82 L155.37 19.29 L160.28 20.92 L164.67 22.70 L168.48 24.60 L171.68 26.62 L174.23 28.72 L176.12 30.88 L177.32 33.10 L177.83 35.34 L177.64 37.59 L176.75 39.82 L175.16 42.02 L172.90 44.15 L105.00 105.00 L35.77 42.98 L33.88 40.81 L32.68 38.60Z M32.17 174.66 L32.36 172.41 L33.25 170.18 L34.84 167.98 L37.10 165.85 L105.00 105.00 L174.23 167.02 L176.12 169.19 L177.32 171.40 L177.83 173.65 L177.64 175.90 L176.75 178.13 L175.16 180.32 L172.90 182.45 L169.99 184.51 L166.45 186.46 L162.32 188.30 L157.63 190.00 L152.44 191.54 L146.79 192.92 L140.75 194.12 L134.35 195.13 L127.67 195.93 L120.78 196.52 L113.73 196.90 L106.60 197.06 L99.45 197.00 L92.36 196.72 L85.39 196.22 L78.61 195.51 L72.08 194.59 L65.87 193.48 L60.03 192.18 L54.63 190.71 L49.72 189.08 L45.33 187.30 L41.52 185.40 L38.32 183.38 L35.77 181.28 L33.88 179.12 L32.68 176.90Z" />
+<path data-part="rim" d="M160.28 20.92 L155.37 19.29 L149.97 17.82 L144.13 16.52 L137.92 15.41 L131.39 14.49 L124.61 13.78 L117.64 13.28 L110.55 13.00 L103.40 12.94 L96.27 13.10 L89.22 13.48 L82.33 14.07 L75.65 14.87 L69.25 15.88 L63.21 17.08 L57.56 18.46 L52.37 20.00 L47.68 21.70 L43.55 23.54 L40.01 25.49 L37.10 27.55 L34.84 29.68 L33.25 31.87 L32.36 34.10 L32.17 36.35 L32.68 38.60 L33.88 40.81 L35.77 42.98 L38.32 45.08 L41.52 47.09 L45.33 49.00 L49.72 50.77 L54.63 52.40 L60.03 53.88 L65.87 55.18 L72.08 56.29 L78.61 57.21 L85.39 57.92 L92.36 58.42 L99.45 58.70 L106.60 58.76 L113.73 58.60 L120.78 58.22 L127.67 57.63 L134.35 56.82 L140.75 55.82 L146.79 54.62 L152.44 53.24 L157.63 51.69 L162.32 49.99 L166.45 48.16 L169.99 46.20 L172.90 44.15 L175.16 42.02 L176.75 39.82 L177.64 37.59 L177.83 35.34 L177.32 33.10 L176.12 30.88 L174.23 28.72 L171.68 26.62 L168.48 24.60 L164.67 22.70 L160.28 20.92Z M160.28 159.23 L155.37 157.60 L149.97 156.12 L144.13 154.82 L137.92 153.71 L131.39 152.79 L124.61 152.08 L117.64 151.58 L110.55 151.30 L103.40 151.24 L96.27 151.40 L89.22 151.78 L82.33 152.37 L75.65 153.18 L69.25 154.18 L63.21 155.38 L57.56 156.76 L52.37 158.31 L47.68 160.01 L43.55 161.84 L40.01 163.80 L37.10 165.85 L34.84 167.98 L33.25 170.18 L32.36 172.41 L32.17 174.66 L32.68 176.90 L33.88 179.12 L35.77 181.28 L38.32 183.38 L41.52 185.40 L45.33 187.30 L49.72 189.08 L54.63 190.71 L60.03 192.18 L65.87 193.48 L72.08 194.59 L78.61 195.51 L85.39 196.22 L92.36 196.72 L99.45 197.00 L106.60 197.06 L113.73 196.90 L120.78 196.52 L127.67 195.93 L134.35 195.13 L140.75 194.12 L146.79 192.92 L152.44 191.54 L157.63 190.00 L162.32 188.30 L166.45 186.46 L169.99 184.51 L172.90 182.45 L175.16 180.32 L176.75 178.13 L177.64 175.90 L177.83 173.65 L177.32 171.40 L176.12 169.19 L174.23 167.02 L171.68 164.92 L168.48 162.91 L164.67 161.00 L160.28 159.23Z" />
+<path data-part="cut" d="M177.19 38.93 L173.68 42.40 L170.25 45.76 L166.89 49.02 L163.59 52.17 L160.37 55.21 L157.22 58.14 L154.14 60.97 L151.13 63.68 L148.20 66.29 L145.33 68.79 L142.53 71.18 L139.81 73.47 L137.16 75.65 L134.57 77.71 L132.06 79.67 L129.62 81.53 L127.25 83.27 L124.96 84.91 L122.73 86.44 L120.57 87.86 L118.49 89.17 L116.47 90.38 L114.53 91.47 L112.66 92.46 L110.85 93.34 L109.12 94.11 L107.47 94.78 L105.88 95.34 L104.36 95.79 L102.91 96.13 L101.54 96.36 L100.23 96.48 L99.00 96.50 L97.84 96.41 L96.75 96.21 L95.73 95.90 L94.78 95.49 L93.90 94.97 L93.09 94.33 L92.36 93.60 L91.69 92.75 L91.10 91.79 L90.57 90.73 L90.12 89.56 L89.74 88.28 L89.43 86.89 L89.19 85.40 L89.02 83.80 L88.92 82.09 L88.90 80.27 L88.94 78.34 L89.06 76.31 L89.25 74.16 L89.50 71.91 L89.83 69.55 L90.23 67.09 L90.70 64.51 L91.24 61.83 L91.86 59.04 L92.54 56.14 L93.30 53.13 L94.12 50.02 L95.02 46.80 L95.99 43.47 L97.03 40.03 L98.13 36.48 L99.32 32.83 L100.57 29.07 L101.89 25.19 L103.28 21.22 L104.75 17.13 L106.29 12.94" /></svg><figcaption>抛物线</figcaption></figure><figure><svg data-cone="hyperbola" viewBox="0 0 210 210" role="img" aria-label="平面截两叶，各留下一支，截线是双曲线。"><path data-part="plane" d="M172.72 190.75 L72.94 154.17 L72.94 9.62 L172.72 46.20Z" />
+<path data-part="surface" d="M32.17 36.35 L32.36 34.10 L33.25 31.87 L34.84 29.68 L37.10 27.55 L40.01 25.49 L43.55 23.54 L47.68 21.70 L52.37 20.00 L57.56 18.46 L63.21 17.08 L69.25 15.88 L75.65 14.87 L82.33 14.07 L89.22 13.48 L96.27 13.10 L103.40 12.94 L110.55 13.00 L117.64 13.28 L124.61 13.78 L131.39 14.49 L137.92 15.41 L144.13 16.52 L149.97 17.82 L155.37 19.29 L160.28 20.92 L164.67 22.70 L168.48 24.60 L171.68 26.62 L174.23 28.72 L176.12 30.88 L177.32 33.10 L177.83 35.34 L177.64 37.59 L176.75 39.82 L175.16 42.02 L172.90 44.15 L105.00 105.00 L35.77 42.98 L33.88 40.81 L32.68 38.60Z M32.17 174.66 L32.36 172.41 L33.25 170.18 L34.84 167.98 L37.10 165.85 L105.00 105.00 L174.23 167.02 L176.12 169.19 L177.32 171.40 L177.83 173.65 L177.64 175.90 L176.75 178.13 L175.16 180.32 L172.90 182.45 L169.99 184.51 L166.45 186.46 L162.32 188.30 L157.63 190.00 L152.44 191.54 L146.79 192.92 L140.75 194.12 L134.35 195.13 L127.67 195.93 L120.78 196.52 L113.73 196.90 L106.60 197.06 L99.45 197.00 L92.36 196.72 L85.39 196.22 L78.61 195.51 L72.08 194.59 L65.87 193.48 L60.03 192.18 L54.63 190.71 L49.72 189.08 L45.33 187.30 L41.52 185.40 L38.32 183.38 L35.77 181.28 L33.88 179.12 L32.68 176.90Z" />
+<path data-part="rim" d="M160.28 20.92 L155.37 19.29 L149.97 17.82 L144.13 16.52 L137.92 15.41 L131.39 14.49 L124.61 13.78 L117.64 13.28 L110.55 13.00 L103.40 12.94 L96.27 13.10 L89.22 13.48 L82.33 14.07 L75.65 14.87 L69.25 15.88 L63.21 17.08 L57.56 18.46 L52.37 20.00 L47.68 21.70 L43.55 23.54 L40.01 25.49 L37.10 27.55 L34.84 29.68 L33.25 31.87 L32.36 34.10 L32.17 36.35 L32.68 38.60 L33.88 40.81 L35.77 42.98 L38.32 45.08 L41.52 47.09 L45.33 49.00 L49.72 50.77 L54.63 52.40 L60.03 53.88 L65.87 55.18 L72.08 56.29 L78.61 57.21 L85.39 57.92 L92.36 58.42 L99.45 58.70 L106.60 58.76 L113.73 58.60 L120.78 58.22 L127.67 57.63 L134.35 56.82 L140.75 55.82 L146.79 54.62 L152.44 53.24 L157.63 51.69 L162.32 49.99 L166.45 48.16 L169.99 46.20 L172.90 44.15 L175.16 42.02 L176.75 39.82 L177.64 37.59 L177.83 35.34 L177.32 33.10 L176.12 30.88 L174.23 28.72 L171.68 26.62 L168.48 24.60 L164.67 22.70 L160.28 20.92Z M160.28 159.23 L155.37 157.60 L149.97 156.12 L144.13 154.82 L137.92 153.71 L131.39 152.79 L124.61 152.08 L117.64 151.58 L110.55 151.30 L103.40 151.24 L96.27 151.40 L89.22 151.78 L82.33 152.37 L75.65 153.18 L69.25 154.18 L63.21 155.38 L57.56 156.76 L52.37 158.31 L47.68 160.01 L43.55 161.84 L40.01 163.80 L37.10 165.85 L34.84 167.98 L33.25 170.18 L32.36 172.41 L32.17 174.66 L32.68 176.90 L33.88 179.12 L35.77 181.28 L38.32 183.38 L41.52 185.40 L45.33 187.30 L49.72 189.08 L54.63 190.71 L60.03 192.18 L65.87 193.48 L72.08 194.59 L78.61 195.51 L85.39 196.22 L92.36 196.72 L99.45 197.00 L106.60 197.06 L113.73 196.90 L120.78 196.52 L127.67 195.93 L134.35 195.13 L140.75 194.12 L146.79 192.92 L152.44 191.54 L157.63 190.00 L162.32 188.30 L166.45 186.46 L169.99 184.51 L172.90 182.45 L175.16 180.32 L176.75 178.13 L177.64 175.90 L177.83 173.65 L177.32 171.40 L176.12 169.19 L174.23 167.02 L171.68 164.92 L168.48 162.91 L164.67 161.00 L160.28 159.23Z" />
+<path data-part="cut" d="M167.74 185.80 L166.34 183.35 L164.93 180.91 L163.53 178.48 L162.13 176.05 L160.72 173.64 L159.32 171.23 L157.92 168.84 L156.51 166.45 L155.11 164.08 L153.71 161.73 L152.30 159.39 L150.90 157.07 L149.50 154.77 L148.09 152.49 L146.69 150.24 L145.29 148.02 L143.88 145.84 L142.48 143.69 L141.08 141.58 L139.67 139.53 L138.27 137.53 L136.87 135.60 L135.46 133.74 L134.06 131.97 L132.66 130.29 L131.25 128.73 L129.85 127.30 L128.45 126.00 L127.04 124.86 L125.64 123.89 L124.24 123.10 L122.83 122.49 L121.43 122.07 L120.03 121.84 L118.62 121.78 L117.22 121.89 L115.82 122.15 L114.41 122.56 L113.01 123.09 L111.61 123.74 L110.20 124.48 L108.80 125.31 L107.40 126.21 L105.99 127.18 L104.59 128.21 L103.19 129.28 L101.78 130.40 L100.38 131.56 L98.98 132.75 L97.57 133.98 L96.17 135.22 L94.77 136.49 L93.36 137.79 L91.96 139.09 L90.56 140.42 L89.15 141.76 L87.75 143.12 L86.35 144.48 L84.94 145.86 L83.54 147.25 L82.14 148.64 L80.73 150.05 L79.33 151.46 L77.93 152.88 M167.74 47.50 L166.34 48.91 L164.93 50.33 L163.53 51.73 L162.13 53.13 L160.72 54.51 L159.32 55.89 L157.92 57.26 L156.51 58.61 L155.11 59.95 L153.71 61.28 L152.30 62.59 L150.90 63.88 L149.50 65.15 L148.09 66.40 L146.69 67.62 L145.29 68.81 L143.88 69.97 L142.48 71.09 L141.08 72.16 L139.67 73.19 L138.27 74.16 L136.87 75.06 L135.46 75.89 L134.06 76.64 L132.66 77.28 L131.25 77.81 L129.85 78.22 L128.45 78.48 L127.04 78.59 L125.64 78.54 L124.24 78.30 L122.83 77.88 L121.43 77.27 L120.03 76.48 L118.62 75.51 L117.22 74.37 L115.82 73.07 L114.41 71.64 L113.01 70.08 L111.61 68.41 L110.20 66.63 L108.80 64.78 L107.40 62.84 L105.99 60.85 L104.59 58.79 L103.19 56.68 L101.78 54.54 L100.38 52.35 L98.98 50.13 L97.57 47.88 L96.17 45.60 L94.77 43.30 L93.36 40.98 L91.96 38.64 L90.56 36.29 L89.15 33.92 L87.75 31.54 L86.35 29.14 L84.94 26.73 L83.54 24.32 L82.14 21.89 L80.73 19.46 L79.33 17.02 L77.93 14.57" /></svg><figcaption>双曲线</figcaption></figure></div><p class="conic-note">橙色平面与蓝色锥面的交线已用深橙色标出。</p><div class="h-controls" data-orbit-controls hidden><span id="cone-instructions">拖动任一图或用方向键转动三图。</span><button type="button" data-restore>复位</button></div></div>
+  </div>
+</section>
+<section class="section" id="ratio">
+  <div class="marker" aria-hidden="true"><span>02</span>距离比</div>
+  <div class="section-body prose"><h2>固定焦点和准线，比较两段距离</h2>
+<p>在平面内固定一点 $F$ 和一条不过 $F$ 的直线 <span class="punctuation-unit">$l$。</span>取一个动点 <span class="punctuation-unit">$P$，</span>从 $P$ 向 $l$ 作垂线，垂足为 <span class="punctuation-unit">$H$。</span>$PF$ 是点到焦点的距离，$PH$ 是点到准线的距离。给定正数 <span class="punctuation-unit">$e$，</span>考察满足下式的所有点：</p>
+<div class="formula-card">$$
+\frac{|PF|}{|PH|}=e.
+$$</div>
+<p>当 $0\lt e\lt 1$ 时，$P$ 到焦点较近，保持这个比值的点组成椭圆；当 $e=1$ 时，两段距离相等，轨迹是抛物线；当 $e&gt;1$ 时，$P$ 到焦点较远，轨迹是双曲线。沿同一条曲线移动，两段距离都可能改变，比值始终等于这条曲线的离心率。</p>
+<p>例如，固定 $F(1,0)$ 和准线 <span class="punctuation-unit">$x=-1$。</span>在竖线 $x=1$ 上取三点，它们到准线的距离都等于 <span class="punctuation-unit">$2$。</span>若三点到 $F$ 的距离依次为 <span class="punctuation-unit">$\frac32$、</span><span class="punctuation-unit">$2$、</span><span class="punctuation-unit">$4$，</span>则对应的距离比依次为 <span class="punctuation-unit">$\frac34$、</span><span class="punctuation-unit">$1$、</span><span class="punctuation-unit">$2$，</span>分别得到椭圆、抛物线和双曲线上的一点。这里只借三个点比较长度，整条曲线由平面内满足相应比值的所有点组成。</p>
+<div class="h-figure conic-comparison"><div class="conic-three"><figure><svg class="conic-graph" role="img" aria-label="椭圆上的点 P 到焦点 F 的距离为二分之三，到准线的距离为二，两段距离之比为四分之三。" viewBox="0 0 245 232">
+<path class="axis" d="M10 116L232 116"/>
+<path class="axis" d="M85 218L85 14"/>
+<path class="axis" d="M227 113.7l5 2.3-5 2.3 M82.7 19l2.3-5 2.3 5"/>
+<text x="230" y="136" text-anchor="middle" fill="var(--muted)">x</text>
+<text x="95" y="19" text-anchor="middle" fill="var(--muted)">y</text>
+<path class="directrix" d="M65 218L65 14"/>
+<text x="56" y="216" text-anchor="middle" fill="var(--green)">ℓ</text>
+<path class="curve" d="M87.8571 116A68.5714 45.3557 0 0 1 225 116A68.5714 45.3557 0 0 1 87.8571 116Z"/>
+<path class="focus-distance" d="M105 116L105 86"/>
+<path class="line-distance" d="M65 86L105 86"/>
+<path class="right-angle" d="M65 92h6v-6"/>
+<circle class="foot" cx="65" cy="86" r="3.2"/>
+<text x="53" y="81" text-anchor="middle" fill="var(--green)">H</text>
+<circle class="dot" cx="105" cy="86" r="3.2"/>
+<text x="96" y="75" text-anchor="middle" fill="var(--blue)">P</text>
+<circle class="focus" cx="105" cy="116" r="3.2"/>
+<text x="116" y="134" text-anchor="middle" fill="var(--amber)">F</text>
+</svg><figcaption>椭圆　$e=\frac34$</figcaption></figure>
+<figure><svg class="conic-graph" role="img" aria-label="抛物线上的点 P 与焦点 F 相距 2 个单位，P 到准线的垂线段 PH 长为 2。" viewBox="0 0 245 232">
+<path class="axis" d="M10 116L232 116"/>
+<path class="axis" d="M85 218L85 14"/>
+<path class="axis" d="M227 113.7l5 2.3-5 2.3 M82.7 19l2.3-5 2.3 5"/>
+<text x="230" y="136" text-anchor="middle" fill="var(--muted)">x</text>
+<text x="95" y="19" text-anchor="middle" fill="var(--muted)">y</text>
+<path class="directrix" d="M65 218L65 14"/>
+<text x="56" y="216" text-anchor="middle" fill="var(--green)">ℓ</text>
+<path class="curve" d="M215.05 14Q-45.05 116 215.05 218"/>
+<path class="focus-distance" d="M105 116L105 76"/>
+<path class="line-distance" d="M65 76L105 76"/>
+<path class="right-angle" d="M65 82h6v-6"/>
+<circle class="foot" cx="65" cy="76" r="3.2"/>
+<text x="53" y="71" text-anchor="middle" fill="var(--green)">H</text>
+<circle class="dot" cx="105" cy="76" r="3.2"/>
+<text x="120" y="83" text-anchor="middle" fill="var(--blue)">P</text>
+<circle class="focus" cx="105" cy="116" r="3.2"/>
+<text x="116" y="134" text-anchor="middle" fill="var(--amber)">F</text>
+</svg><figcaption>抛物线　$e=1$</figcaption></figure>
+<figure><svg class="conic-graph" role="img" aria-label="双曲线上的点 P 与焦点 F 相距 4 个单位，P 到准线的垂线段 PH 长为 2。" viewBox="0 0 245 232">
+<path class="axis" d="M10 116L232 116"/>
+<path class="axis" d="M85 218L85 14"/>
+<path class="axis" d="M227 113.7l5 2.3-5 2.3 M82.7 19l2.3-5 2.3 5"/>
+<text x="230" y="136" text-anchor="middle" fill="var(--muted)">x</text>
+<text x="95" y="19" text-anchor="middle" fill="var(--muted)">y</text>
+<path class="directrix" d="M65 218L65 14"/>
+<text x="56" y="216" text-anchor="middle" fill="var(--green)">ℓ</text>
+<path class="curve" d="M10 171.4527 L10.5103 170.2974 L11.016 169.1422 L11.5171 167.9869 L12.0132 166.8316 L12.5043 165.6764 L12.9901 164.5211 L13.4704 163.3658 L13.9451 162.2106 L14.4139 161.0553 L14.8765 159.9 L15.3328 158.7448 L15.7825 157.5895 L16.2253 156.4342 L16.6611 155.279 L17.0895 154.1237 L17.5102 152.9685 L17.9229 151.8132 L18.3275 150.6579 L18.7235 149.5027 L19.1106 148.3474 L19.4886 147.1921 L19.8571 146.0369 L20.2158 144.8816 L20.5642 143.7263 L20.9022 142.5711 L21.2293 141.4158 L21.5452 140.2605 L21.8495 139.1053 L22.1419 137.95 L22.422 136.7948 L22.6894 135.6395 L22.9439 134.4842 L23.1849 133.329 L23.4123 132.1737 L23.6257 131.0184 L23.8247 129.8632 L24.0091 128.7079 L24.1785 127.5526 L24.3327 126.3974 L24.4714 125.2421 L24.5944 124.0868 L24.7014 122.9316 L24.7923 121.7763 L24.8669 120.6211 L24.925 119.4658 L24.9667 118.3105 L24.9917 117.1553 L25 116 L24.9917 114.8447 L24.9667 113.6895 L24.925 112.5342 L24.8669 111.3789 L24.7923 110.2237 L24.7014 109.0684 L24.5944 107.9132 L24.4714 106.7579 L24.3327 105.6026 L24.1785 104.4474 L24.0091 103.2921 L23.8247 102.1368 L23.6257 100.9816 L23.4123 99.8263 L23.1849 98.671 L22.9439 97.5158 L22.6894 96.3605 L22.422 95.2052 L22.1419 94.05 L21.8495 92.8947 L21.5452 91.7395 L21.2293 90.5842 L20.9022 89.4289 L20.5642 88.2737 L20.2158 87.1184 L19.8571 85.9631 L19.4886 84.8079 L19.1106 83.6526 L18.7235 82.4973 L18.3275 81.3421 L17.9229 80.1868 L17.5102 79.0315 L17.0895 77.8763 L16.6611 76.721 L16.2253 75.5658 L15.7825 74.4105 L15.3328 73.2552 L14.8765 72.1 L14.4139 70.9447 L13.9451 69.7894 L13.4704 68.6342 L12.9901 67.4789 L12.5043 66.3236 L12.0132 65.1684 L11.5171 64.0131 L11.016 62.8578 L10.5103 61.7026 L10 60.5473"/>
+<path class="curve" d="M116.3127 218 L115.1971 215.875 L114.0857 213.75 L112.9786 211.625 L111.8763 209.5 L110.7788 207.375 L109.6865 205.25 L108.5997 203.125 L107.5187 201 L106.4438 198.875 L105.3754 196.75 L104.314 194.625 L103.2599 192.5 L102.2136 190.375 L101.1756 188.25 L100.1464 186.125 L99.1266 184 L98.1168 181.875 L97.1177 179.75 L96.13 177.625 L95.1545 175.5 L94.192 173.375 L93.2435 171.25 L92.3098 169.125 L91.3921 167 L90.4915 164.875 L89.6091 162.75 L88.7464 160.625 L87.9047 158.5 L87.0855 156.375 L86.2903 154.25 L85.521 152.125 L84.7793 150 L84.067 147.875 L83.3862 145.75 L82.739 143.625 L82.1275 141.5 L81.5538 139.375 L81.0202 137.25 L80.529 135.125 L80.0822 133 L79.6821 130.875 L79.3307 128.75 L79.0298 126.625 L78.7811 124.5 L78.5861 122.375 L78.446 120.25 L78.3615 118.125 L78.3333 116 L78.3615 113.875 L78.446 111.75 L78.5861 109.625 L78.7811 107.5 L79.0298 105.375 L79.3307 103.25 L79.6821 101.125 L80.0822 99 L80.529 96.875 L81.0202 94.75 L81.5538 92.625 L82.1275 90.5 L82.739 88.375 L83.3862 86.25 L84.067 84.125 L84.7793 82 L85.521 79.875 L86.2903 77.75 L87.0855 75.625 L87.9047 73.5 L88.7464 71.375 L89.6091 69.25 L90.4915 67.125 L91.3921 65 L92.3098 62.875 L93.2435 60.75 L94.192 58.625 L95.1545 56.5 L96.13 54.375 L97.1177 52.25 L98.1168 50.125 L99.1266 48 L100.1464 45.875 L101.1756 43.75 L102.2136 41.625 L103.2599 39.5 L104.314 37.375 L105.3754 35.25 L106.4438 33.125 L107.5187 31 L108.5997 28.875 L109.6865 26.75 L110.7788 24.625 L111.8763 22.5 L112.9786 20.375 L114.0857 18.25 L115.1971 16.125 L116.3127 14"/>
+<path class="focus-distance" d="M105 116L105 36"/>
+<path class="line-distance" d="M65 36L105 36"/>
+<path class="right-angle" d="M65 42h6v-6"/>
+<circle class="foot" cx="65" cy="36" r="3.2"/>
+<text x="53" y="31" text-anchor="middle" fill="var(--green)">H</text>
+<circle class="dot" cx="105" cy="36" r="3.2"/>
+<text x="120" y="43" text-anchor="middle" fill="var(--blue)">P</text>
+<circle class="focus" cx="105" cy="116" r="3.2"/>
+<text x="116" y="134" text-anchor="middle" fill="var(--amber)">F</text>
+</svg><figcaption>双曲线　$e=2$</figcaption></figure></div><p class="conic-note">三图中，绿色虚线段 $PH$ 都长 2。棕色线段 $PF$ 依次长 $\frac32$、$2$、$4$。</p></div>
+  </div>
+</section>
+<section class="section" id="focal-distance">
+  <div class="marker" aria-hidden="true"><span>03</span>准线</div>
+  <div class="section-body prose"><h2>距离比为什么等于半焦距与半轴长的比</h2>
+<p>先看焦点在横轴上的椭圆。取右焦点 <span class="punctuation-unit">$F(c,0)$，</span>记 <span class="punctuation-unit">$e=\frac ca$。</span>前面从标准方程得到，点 $P(x,y)$ 到右焦点的距离为 <span class="punctuation-unit">$a-ex$。</span>提取因子 <span class="punctuation-unit">$e$，</span>就能看出另一段距离：</p>
+<div class="formula-card">$$
+|PF|=a-ex=e\left(\frac ae-x\right).
+$$</div>
+<p>椭圆上 <span class="punctuation-unit">$x\le a$，</span>而 <span class="punctuation-unit">$0\lt e\lt 1$，</span>所以 <span class="punctuation-unit">$\frac ae&gt;a$。</span>上式括号内的量正是点 $P$ 到直线 $x=\frac ae$ 的距离。这条线就是右焦点对应的准线，因而点到焦点与到准线的距离之比等于 <span class="punctuation-unit">$e=\frac ca$。</span></p>
+<p>横轴上的双曲线也取右焦点 <span class="punctuation-unit">$F(c,0)$，</span>此时 <span class="punctuation-unit">$e=\frac ca&gt;1$。</span>右支上 <span class="punctuation-unit">$x\ge a$，</span>焦半径为 <span class="punctuation-unit">$ex-a$；</span>左支上 <span class="punctuation-unit">$x\le-a$，</span>由左右对称，点到右焦点的距离为 <span class="punctuation-unit">$a-ex$。</span>用绝对值便能同时表示两支：</p>
+<div class="formula-card">$$
+|PF|=|ex-a|=e\left|x-\frac ae\right|.
+$$</div>
+<p>绝对值内是横坐标之差，取绝对值后就是点到准线 $x=\frac ae$ 的距离。两支上的点都满足同一距离比。</p>
+<p>例如在横轴型双曲线中取 <span class="punctuation-unit">$a=2,c=3$，</span>则 <span class="punctuation-unit">$b^2=5$。</span>在两支上分别取 $P_1(-3,\frac52)$ 和 <span class="punctuation-unit">$P_2(3,\frac52)$，</span>它们到右焦点 $F(3,0)$ 的距离分别是 $\frac{13}{2}$ 和 <span class="punctuation-unit">$\frac52$。</span>两点到同一准线 $x=\frac43$ 的垂足重合在 <span class="punctuation-unit">$H(\frac43,\frac52)$，</span>水平距离分别是 $\frac{13}{3}$ 和 <span class="punctuation-unit">$\frac53$。</span>两组距离的比都等于 <span class="punctuation-unit">$\frac32$。</span></p>
+<figure class="h-figure conic-single"><svg class="conic-graph" role="img" aria-label="双曲线两支上同高的点 P₁、P₂ 各自连到右焦点 F，并垂直投影到右准线上的同一个点 H。" viewBox="0 0 390 241"><defs><clipPath id="clip-paired"><rect x="4" y="2" width="382" height="237"/></clipPath></defs><g clip-path="url(#clip-paired)"><path class="axis" d="M10.0 125.0 L377.0 125.0" /><path class="axis" d="M189.0 227.0 L189.0 14.0" /><path class="axis" d="M372 122.7l5 2.3-5 2.3 M186.7 19l2.3-5 2.3 5" /><text x="375" y="145" text-anchor="middle" fill="var(--muted)">x</text><text x="199" y="19" text-anchor="middle" fill="var(--muted)">y</text><path class="directrix" d="M229.0 227.0 L229.0 14.0" /><text x="220" y="225" text-anchor="middle" fill="var(--green)">ℓ</text><path class="curve" d="M79.8 227.0 L81.7 224.4 L83.7 221.8 L85.6 219.2 L87.4 216.6 L89.3 214.0 L91.2 211.4 L93.0 208.8 L94.8 206.2 L96.6 203.6 L98.3 201.0 L100.0 198.4 L101.7 195.8 L103.4 193.2 L105.1 190.6 L106.7 188.0 L108.2 185.4 L109.8 182.8 L111.3 180.2 L112.7 177.6 L114.1 175.0 L115.5 172.5 L116.8 169.9 L118.1 167.3 L119.3 164.7 L120.5 162.1 L121.5 159.5 L122.6 156.9 L123.5 154.3 L124.4 151.7 L125.3 149.1 L126.0 146.5 L126.7 143.9 L127.3 141.3 L127.8 138.7 L128.2 136.1 L128.5 133.5 L128.8 130.9 L128.9 128.3 L129.0 125.7 L129.0 123.1 L128.9 120.5 L128.7 117.9 L128.4 115.3 L128.0 112.7 L127.5 110.1 L127.0 107.5 L126.4 104.9 L125.7 102.3 L124.9 99.7 L124.0 97.1 L123.1 94.5 L122.1 91.9 L121.0 89.3 L119.9 86.7 L118.7 84.1 L117.5 81.5 L116.2 78.9 L114.9 76.3 L113.5 73.7 L112.1 71.1 L110.6 68.5 L109.1 66.0 L107.5 63.4 L105.9 60.8 L104.3 58.2 L102.6 55.6 L101.0 53.0 L99.2 50.4 L97.5 47.8 L95.7 45.2 L93.9 42.6 L92.1 40.0 L90.3 37.4 L88.4 34.8 L86.6 32.2 L84.7 29.6 L82.8 27.0 L80.8 24.4 L78.9 21.8 L76.9 19.2 L75.0 16.6 L73.0 14.0" /><path class="curve" d="M298.2 227.0 L296.3 224.4 L294.3 221.8 L292.4 219.2 L290.6 216.6 L288.7 214.0 L286.8 211.4 L285.0 208.8 L283.2 206.2 L281.4 203.6 L279.7 201.0 L278.0 198.4 L276.3 195.8 L274.6 193.2 L272.9 190.6 L271.3 188.0 L269.8 185.4 L268.2 182.8 L266.7 180.2 L265.3 177.6 L263.9 175.0 L262.5 172.5 L261.2 169.9 L259.9 167.3 L258.7 164.7 L257.5 162.1 L256.5 159.5 L255.4 156.9 L254.5 154.3 L253.6 151.7 L252.7 149.1 L252.0 146.5 L251.3 143.9 L250.7 141.3 L250.2 138.7 L249.8 136.1 L249.5 133.5 L249.2 130.9 L249.1 128.3 L249.0 125.7 L249.0 123.1 L249.1 120.5 L249.3 117.9 L249.6 115.3 L250.0 112.7 L250.5 110.1 L251.0 107.5 L251.6 104.9 L252.3 102.3 L253.1 99.7 L254.0 97.1 L254.9 94.5 L255.9 91.9 L257.0 89.3 L258.1 86.7 L259.3 84.1 L260.5 81.5 L261.8 78.9 L263.1 76.3 L264.5 73.7 L265.9 71.1 L267.4 68.5 L268.9 66.0 L270.5 63.4 L272.1 60.8 L273.7 58.2 L275.4 55.6 L277.0 53.0 L278.8 50.4 L280.5 47.8 L282.3 45.2 L284.1 42.6 L285.9 40.0 L287.7 37.4 L289.6 34.8 L291.4 32.2 L293.3 29.6 L295.2 27.0 L297.2 24.4 L299.1 21.8 L301.1 19.2 L303.0 16.6 L305.0 14.0" /><path class="focus-distance" d="M99.0 50.0 L279.0 125.0" /><path class="line-distance" d="M99.0 50.0 L229.0 50.0" /><path class="focus-distance" d="M279.0 50.0 L279.0 125.0" /><path class="line-distance" d="M279.0 50.0 L229.0 50.0" /><path class="right-angle" d="M229.0 56.0 L223.0 56.0 L223.0 50.0" /><circle class="dot" cx="99.0" cy="50.0" r="3.2"/><text x="75.5" y="54.5" text-anchor="middle" fill="var(--blue)">P₁</text><circle class="dot" cx="279.0" cy="50.0" r="3.2"/><text x="302.3" y="52.3" text-anchor="middle" fill="var(--blue)">P₂</text><circle class="focus" cx="279.0" cy="125.0" r="3.2"/><text x="291" y="143" text-anchor="middle" fill="var(--amber)">F</text><circle class="foot" cx="229.0" cy="50.0" r="3.2"/><text x="218" y="41" text-anchor="middle" fill="var(--green)">H</text></g></svg><figcaption>无论取哪一支上的点，都量到同一个焦点 $F$ 和同一条准线。</figcaption></figure>
+<p>椭圆和双曲线若改用左焦点 <span class="punctuation-unit">$(-c,0)$，</span>相应的准线也要关于纵轴对称，换成 <span class="punctuation-unit">$x=-\frac ae$。</span>抛物线的定义本来就是到焦点和到准线等距，所以它的离心率为 <span class="punctuation-unit">$1$。</span></p>
+  </div>
+</section>
+<section class="section" id="parameter">
+  <div class="marker" aria-hidden="true"><span>04</span>曲线识别</div>
+  <div class="section-body prose"><h2>从含参方程认出曲线</h2>
+<p>设 $t$ 为实数。方程 $(x-1)^2+y^2=t(x+1)^2$ 随 $t$ 改变，表示什么图形？</p>
+<p>沿用焦点 $F(1,0)$ 和直线 <span class="punctuation-unit">$x=-1$。</span>任给一组焦点和准线，都能以焦点到准线的垂线为横轴，取这段垂线段的中点为原点、半长为单位，得到这组坐标。左边是 <span class="punctuation-unit">$|PF|^2$，</span>右边的 $(x+1)^2$ 是 <span class="punctuation-unit">$|PH|^2$。</span>当 $x=-1$ 时，左边为 <span class="punctuation-unit">$4+y^2&gt;0$，</span>右边为零，因此曲线上没有准线上的点。若 <span class="punctuation-unit">$t&gt;0$，</span>两边开平方再相除可得</p>
+<div class="formula-card">$$
+\frac{|PF|}{|PH|}=\sqrt t.
+$$</div>
+<p>所以 $0\lt t\lt 1$ 时是椭圆，$t&gt;1$ 时是双曲线。两者之间的 $t=1$ 给出抛物线；代回原式，展开并消去两边相同的项，恰好得到 <span class="punctuation-unit">$y^2=4x$。</span></p>
+<p>也可以直接看方程。把原点沿横轴移到准线上，令 <span class="punctuation-unit">$u=x+1$，</span>则 <span class="punctuation-unit">$x-1=u-2$。</span>将 $(u-2)^2$ 展开，原方程变为</p>
+<div class="formula-card">$$
+(1-t)u^2-4u+y^2=-4.
+$$</div>
+<p>当 $t\ne1$ 时，两边乘以 <span class="punctuation-unit">$1-t$，</span>再在两边都加上 <span class="punctuation-unit">$4$，</span>含 $u$ 的项便能配成完全平方。</p>
+<div class="formula-card">$$
+[(1-t)u-2]^2+(1-t)y^2=4t.
+$$</div>
+<p>在 $0\lt t\lt 1$ 时，左边两项都是平方的正倍数，右边为正，平移横坐标原点就得到椭圆的标准方程。$t&gt;1$ 时，两项的符号相反，右边仍为正，得到双曲线的方程。</p>
+<p>若 <span class="punctuation-unit">$t=0$，</span>两个平方之和为零，只留下点 <span class="punctuation-unit">$F(1,0)$。</span>若 <span class="punctuation-unit">$t\lt 0$，</span>在准线外右边为负，左边始终非负，而准线上的点已排除，所以没有实点。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose"><h2>核心结论</h2>
+<div class="summary-panel"><p>同一个双圆锥面可以截出椭圆、抛物线和双曲线。在平面内，固定焦点和对应的准线，考察动点到两者的距离之比。比值在 $0$ 与 $1$ 之间、等于 <span class="punctuation-unit">$1$、</span>大于 $1$ 时，分别得到椭圆、抛物线和双曲线。椭圆和双曲线中，这个比值就是 <span class="punctuation-unit">$\frac ca$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="25_由几何条件求动点的轨迹.html">← 上一篇 · 由几何条件求动点的轨迹</a>
+  <a class="pager-home" href="../index.html#h8">H 篇目录</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

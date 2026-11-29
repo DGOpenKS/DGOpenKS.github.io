@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="斜率相同时，用一个点区分平行与重合。两条直线成直角时，它们的斜率之间又有什么关系？">
+  <title>用斜率判断平行与垂直 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="module" src="../assets/line-relations.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#lines">H 篇目录</a>
+  <a class="nav-link" href="01_坐标、方程与图形.html">点与方程</a>
+  <a class="nav-link" href="02_直线的倾斜角与斜率.html">倾斜角与斜率</a>
+  <a class="nav-link" href="03_用斜率判断平行与垂直.html" aria-current="page">平行与垂直</a>
+  <a class="nav-link" href="04_点斜式与斜截式.html">点斜式与斜截式</a>
+  <a class="nav-link" href="05_两点式、截距式与一般式.html">直线方程的形式</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 直线与方程 · 03</span>
+  <h1>用斜率判断平行与垂直</h1>
+  <p class="lead">斜率相同时，用一个点区分平行与重合。两条直线成直角时，它们的斜率之间又有什么关系？</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="parallel">
+  <div class="marker" aria-hidden="true"><span>01</span>平行与重合</div>
+  <div class="section-body prose">
+<h2>斜率相同的两条直线</h2>
+<p>沿一条斜率为 $k$ 的直线，横坐标每增加 <span class="punctuation-unit">$1$，</span>纵坐标就改变 <span class="punctuation-unit">$k$。</span>这段位移 $(1,k)$ 给出了直线的方向。两条直线的斜率相等，说明它们的方向相同，还要看它们是否经过同一个点。</p>
+<p>例如，$y=2x+1$ 与 $y=2x-3$ 都有斜率 <span class="punctuation-unit">$2$。</span>第一条直线经过 <span class="punctuation-unit">$A(0,1)$，</span>第二条直线在 $x=0$ 处的纵坐标却是 <span class="punctuation-unit">$-3$。</span>方向相同，位置不同，两条直线平行。</p>
+<figure class="h-figure" data-line-comparison>
+<svg class="h-plot h-grid-plot" style="--h-view-width: 308; --h-unit: 28" xmlns="http://www.w3.org/2000/svg" viewBox="64 0 308 300" role="img" aria-label="两条斜率为 2 的直线分别经过纵轴上的 1 和负 3，点 A 在第一条直线上。">
+<defs><clipPath id="equal-slopes-area"><rect x="79" y="22" width="268" height="246"/></clipPath></defs>
+<path class="h-grid-lines" d="M102 22V268 M130 22V268 M158 22V268 M186 22V268 M214 22V268 M242 22V268 M270 22V268 M298 22V268 M326 22V268
+    M79 33H347 M79 61H347 M79 89H347 M79 117H347 M79 145H347 M79 173H347 M79 201H347 M79 229H347 M79 257H347"/>
+<path d="M79 145 L347 145" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M214 268 L214 22" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M340 142 L347 145 340 148" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<path d="M211 29 L214 22 217 29" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="354" y="150" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="223" y="23" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="220" y="163" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<g clip-path="url(#equal-slopes-area)"><path d="M74 397 L354 -163" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)" /><g data-second-track><path d="M74 509 L354 -51" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-dasharray="10 6"/></g></g>
+<circle data-second-dot cx="214" cy="229" r="4.5" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="214" cy="117" r="4.5" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="200" y="114" text-anchor="end" font-family="var(--font-math)" font-size="18" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A</text>
+<text class="h-diagram-number" x="202" y="235" text-anchor="end" font-family="var(--font-math)" font-size="15"  fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-intercept-label>−3</text>
+<text class="h-diagram-number" x="241" y="161" text-anchor="middle" font-family="var(--font-math)" font-size="15"  fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+</svg>
+<div class="h-controls" role="group" aria-label="虚线在纵轴上的位置" hidden>
+<span>虚线经过</span><button type="button" data-intercept="-3" aria-pressed="true">$(0,-3)$</button>
+<button type="button" data-intercept="1" aria-pressed="false">点 $A(0,1)$</button>
+</div>
+<figcaption><span data-relation-status aria-live="polite"><span data-relation-note="-3">两条线倾斜方向相同，虚线在点 $A$ 下方与纵轴相交。</span><span data-relation-note="1" hidden>虚线经过点 <span class="punctuation-unit">$A$，</span>与实线沿同一条直线延伸，两线重合。</span></span></figcaption>
+</figure>
+<p>把第二条直线换成 <span class="punctuation-unit">$2y=4x+2$，</span>两边同除以 $2$ 就得到 <span class="punctuation-unit">$y=2x+1$。</span>此时两条线都经过 <span class="punctuation-unit">$A$，</span>方向也相同，因此重合。可见，<strong>斜率相等时，检查其中一条线上的一个点就能区分平行与重合。</strong></p>
+  </div>
+</section>
+<section class="section" id="perpendicular">
+  <div class="marker" aria-hidden="true"><span>02</span>垂直条件</div>
+  <div class="section-body prose">
+<h2>垂直时斜率的乘积等于负一</h2>
+<p>设两条直线的斜率 $k_1,k_2$ 都存在。沿两条直线各向右走一个单位，可取方向向量 <span class="punctuation-unit">$\vec v_1=(1,k_1)$、</span><span class="punctuation-unit">$\vec v_2=(1,k_2)$。</span>两条直线垂直，等价于这两个方向向量的数量积为零。</p>
+<p>把横坐标相乘、纵坐标相乘，再将两项相加，就得到</p>
+<div class="formula-card">$$\vec v_1\cdot\vec v_2=1\cdot1+k_1k_2=1+k_1k_2$$</div>
+<p>令这个结果等于零，便有 <span class="punctuation-unit">$k_1k_2=-1$。</span>反过来，只要斜率的乘积为 <span class="punctuation-unit">$-1$，</span>数量积就为零，两条直线必然垂直。</p>
+<p>仍取 $A(0,1)$ 和 <span class="punctuation-unit">$B(1,3)$。</span>以 $A$ 为中心，把 $\overrightarrow{AB}=(1,2)$ 逆时针转过直角，得到 <span class="punctuation-unit">$\overrightarrow{AE}=(-2,1)$，</span>终点为 <span class="punctuation-unit">$E(-2,2)$。</span>从 $A$ 到 <span class="punctuation-unit">$E$，</span>向左走 <span class="punctuation-unit">$2$、</span>向上走 <span class="punctuation-unit">$1$，</span>所以直线 $AE$ 的斜率为 <span class="punctuation-unit">$\frac{1}{-2}=-\tfrac12$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 430; --h-unit: 44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" role="img" aria-label="从点 A 到 B 的位移为 (1,2)，从 A 到 E 的位移为 (−2,1)，在 A 处形成直角。">
+<path class="h-grid-lines" d="M80 25V266 M124 25V266 M168 25V266 M212 25V266 M256 25V266 M300 25V266 M344 25V266 M388 25V266
+    M42 67H388 M42 111H388 M42 155H388 M42 199H388 M42 243H388"/>
+<path d="M42 199 L388 199" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M212 266 L212 25" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M381 196 L388 199 381 202" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<path d="M209 32 L212 25 215 32" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="398" y="204" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="221" y="26" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="204" y="220" text-anchor="end" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M212 155 L251.53 75.94" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)" /><path d="M256 67 L254.75 78.67 L247.41 75.01 Z" fill="var(--blue)"/>
+<path d="M212 155 L132.94 115.47" fill="none" stroke="var(--amber)" stroke-width="var(--h-emphasis-width)" /><path d="M124 111 L135.67 112.25 L132.01 119.59 Z" fill="var(--amber)"/>
+<path d="M217.37 144.27 L206.63 138.9 L201.27 149.63" fill="none" stroke="var(--body)" stroke-width="var(--h-guide-width)"/>
+<circle cx="212" cy="155" r="3.8" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="223" y="169" text-anchor="start" font-family="var(--font-math)" font-size="18" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A</text>
+<text x="263" y="65" text-anchor="start" font-family="var(--font-math)" font-size="18" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="116" y="107" text-anchor="end" font-family="var(--font-math)" font-size="18" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">E</text>
+<text class="h-diagram-number" x="256" y="223" text-anchor="middle" font-family="var(--font-math)" font-size="15"  fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text class="h-diagram-number" x="124" y="223" text-anchor="middle" font-family="var(--font-math)" font-size="15"  fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">−2</text>
+<text class="h-diagram-number" x="202" y="71" text-anchor="end" font-family="var(--font-math)" font-size="15"  fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text class="h-diagram-number" x="202" y="115" text-anchor="end" font-family="var(--font-math)" font-size="15"  fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text class="h-diagram-number" x="199" y="167" text-anchor="end" font-family="var(--font-math)" font-size="15"  fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+</svg>
+<figcaption>两支箭头在 $A$ 处成直角，对应的斜率满足 <span class="punctuation-unit">$2\times(-\tfrac12)=-1$。</span></figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="vertical">
+  <div class="marker" aria-hidden="true"><span>03</span>竖直线</div>
+  <div class="section-body prose">
+<h2>竖直线与水平线</h2>
+<p>竖直线上的点有相同的横坐标，斜率不存在，不能计算斜率的乘积。两条竖直线若横坐标相同就重合，若横坐标不同就平行。与竖直线垂直的是水平线，它的斜率为 <span class="punctuation-unit">$0$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 430; --h-unit: 50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" role="img" aria-label="两条竖直线分别经过横轴上的负 1、1，一条水平线经过纵轴上的 1，并与两条竖直线垂直。">
+<path class="h-grid-lines" d="M63 32V254 M113 32V254 M163 32V254 M213 32V254 M263 32V254 M313 32V254 M363 32V254
+    M48 65H384 M48 115H384 M48 165H384 M48 215H384"/>
+<path d="M48 165 L384 165" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M213 254 L213 32" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M377 162 L384 165 377 168" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<path d="M210 39 L213 32 216 39" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="394" y="170" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="222" y="33" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="205" y="188" text-anchor="end" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M163 33 L163 253" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)" />
+<path d="M173 115 v-10 h-10" fill="none" stroke="var(--body)" stroke-width="var(--h-guide-width)"/>
+<path d="M263 33 L263 253" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)" />
+<path d="M273 115 v-10 h-10" fill="none" stroke="var(--body)" stroke-width="var(--h-guide-width)"/>
+<path d="M49 115 L383 115" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-dasharray="9 5"/>
+<text class="h-diagram-number" x="156" y="191" text-anchor="end" font-family="var(--font-math)" font-size="15"  fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">−1</text>
+<text class="h-diagram-number" x="270" y="191" text-anchor="start" font-family="var(--font-math)" font-size="15"  fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text class="h-diagram-number" x="203" y="108" text-anchor="end" font-family="var(--font-math)" font-size="15"  fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+</svg>
+<figcaption>两条竖直线 $x=-1$ 与 $x=1$ 平行，水平线 $y=1$ 与它们都垂直。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>先看两条直线的斜率是否都存在。若都存在，斜率相等时再取一点区分平行与重合，斜率乘积等于 $-1$ 时两线垂直。若其中一条竖直，就看另一条线是否竖直或水平。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="02_直线的倾斜角与斜率.html">← 上一篇 · 直线的倾斜角与斜率</a>
+  <a class="pager-home" href="../index.html#lines">H 篇目录</a>
+  <a class="pager-next" href="04_点斜式与斜截式.html">下一篇 · 点斜式与斜截式 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

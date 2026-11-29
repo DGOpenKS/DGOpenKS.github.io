@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="已知两个圆的圆心和半径，怎样判断它们有没有公共点？若有两个交点，连接它们的线段就是公共弦，可以用两圆的方程求出它的端点。">
+  <title>两圆的位置关系与公共弦 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#circles">H 篇目录</a>
+  <a class="nav-link" href="09_圆的标准方程.html">标准方程</a>
+  <a class="nav-link" href="10_圆的一般方程.html">一般方程</a>
+  <a class="nav-link" href="11_由几何条件确定圆.html">三点定圆</a>
+  <a class="nav-link" href="12_直线与圆的位置关系.html">直线与圆</a>
+  <a class="nav-link" href="13_圆的弦长与切线.html">弦长与切线</a>
+  <a class="nav-link" href="14_两圆的位置关系与公共弦.html" aria-current="page">两圆与公共弦</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 圆的方程与位置关系 · 14</span>
+  <h1>两圆的位置关系与公共弦</h1>
+  <p class="lead">已知两个圆的圆心和半径，怎样判断它们有没有公共点？若有两个交点，连接它们的线段就是公共弦，可以用两圆的方程求出它的端点。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="circle-triangle">
+  <div class="marker" aria-hidden="true"><span>01</span>相交条件</div>
+  <div class="section-body prose">
+<h2>两个交点来自连心线两侧的两个三角形</h2>
+<p>连接两圆的圆心 <span class="punctuation-unit">$O_1,O_2$，</span>这段距离称为<strong>圆心距</strong>，记作 <span class="punctuation-unit">$d$。</span>设两个圆的半径分别为 <span class="punctuation-unit">$R,r$，</span>都大于零。两圆相交时，连接两个交点得到的线段叫作<strong>公共弦</strong>。</p>
+<p>先看圆心不同的情形。如果公共点 $P$ 在连心线以外，<span class="punctuation-unit">$O_1P=R$、</span><span class="punctuation-unit">$O_2P=r$，</span>加上 <span class="punctuation-unit">$O_1O_2=d$，</span>正好围成三角形。由三角形两边之和大于第三边、两边之差的绝对值小于第三边，可得</p>
+<div class="formula-card">$$|R-r|\lt d\lt R+r$$</div>
+<p>反过来，只要 $d$ 落在这个范围内，以 $O_1O_2$ 为底边，在它两侧各能作出一个边长为 $R,r,d$ 的三角形。两个顶点分别到 $O_1,O_2$ 的距离都是 <span class="punctuation-unit">$R,r$，</span>所以它们恰是两圆的两个交点。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 360 229" role="img" aria-label="两圆在连心线两侧分别交于 P 和 P′，三角形 O₁PO₂ 的三边分别是半径 R、r 和圆心距 d。">
+<circle cx="128" cy="123" r="86.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="243" cy="123" r="67.000" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<path d="M128 123 L243 123" stroke="var(--muted)" stroke-width="var(--h-guide-width)" fill="none"/>
+<path d="M128 123 L198.14 73.24" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M243 123 L198.14 73.24" stroke="var(--ink)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M128 123 L198.14 172.76" stroke="var(--muted)" stroke-width="var(--h-guide-width)" fill="none" stroke-dasharray="4 4"/>
+<path d="M243 123 L198.14 172.76" stroke="var(--muted)" stroke-width="var(--h-guide-width)" fill="none" stroke-dasharray="4 4"/>
+<path d="M198.14 73.24 L198.14 172.76" stroke="var(--amber)" stroke-width="var(--h-emphasis-width)" fill="none"/>
+<circle cx="128" cy="123" r="3.7" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="243" cy="123" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="198.139" cy="73.2355" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="198.139" cy="172.764" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="123" y="143" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O₁</text>
+<text x="250" y="146" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O₂</text>
+<text x="198.139" y="59.2355" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="203.139" y="198.764" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P′</text>
+<text x="158.07" y="91.1178" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="226.57" y="91.1178" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">r</text>
+<text x="165" y="141" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">d</text>
+</svg>
+<figcaption>把三角形 $O_1PO_2$ 沿连心线翻到另一侧，就得到另一个交点 <span class="punctuation-unit">$P'$。</span>连接这两个交点，棕色线段就是公共弦。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="positions">
+  <div class="marker" aria-hidden="true"><span>02</span>位置关系</div>
+  <div class="section-body prose">
+<h2>比较圆心距与半径的和、差</h2>
+<p>把两个圆从相交的位置拉开。当 $d=R+r$ 时，唯一的公共点在两圆心之间，两圆<strong>外切</strong>。继续拉开，两圆外离。若两圆半径不同，把两圆心拉近到 $d=|R-r|$ 时，小圆从内部接触大圆，两圆<strong>内切</strong>。再靠近，小圆就完全落在大圆内部。</p>
+<div class="h-comparison">
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 198 112" role="img" aria-label="两圆彼此分开。">
+<path d="M66.5 57 L146.5 57" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="66.5" cy="57" r="38.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="146.5" cy="57" r="23.000" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<circle cx="66.5" cy="57" r="2.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="146.5" cy="57" r="2.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+</svg>
+<figcaption><strong>外离</strong>　$d>R+r$<br>无公共点</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 198 112" role="img" aria-label="两个圆在两圆心之间有一个切点。">
+<path d="M76 57 L137 57" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="76" cy="57" r="38.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="137" cy="57" r="23.000" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<circle cx="76" cy="57" r="2.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="137" cy="57" r="2.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="114" cy="57" r="3.2" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+</svg>
+<figcaption><strong>外切</strong>　$d=R+r$<br>一个公共点</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 198 112" role="img" aria-label="两个圆有两个交点。">
+<path d="M84.5 57 L128.5 57" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="84.5" cy="57" r="38.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="128.5" cy="57" r="23.000" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<circle cx="84.5" cy="57" r="2.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="128.5" cy="57" r="2.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<path d="M116.9 37.14 L116.9 76.86" stroke="var(--amber)" stroke-width="2" fill="none"/>
+<circle cx="116.898" cy="76.8592" r="3.2" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="116.898" cy="37.1408" r="3.2" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+</svg>
+<figcaption><strong>相交</strong>　$|R-r|\lt d\lt R+r$<br>两个公共点</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 198 112" role="img" aria-label="小圆位于大圆内，只在一处接触。">
+<path d="M99 57 L114 57" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="99" cy="57" r="38.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="114" cy="57" r="23.000" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<circle cx="99" cy="57" r="2.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="114" cy="57" r="2.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="137" cy="57" r="3.2" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+</svg>
+<figcaption><strong>内切</strong>　$d=|R-r|>0$<br>一个公共点</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 198 112" role="img" aria-label="小圆完全落在大圆内，圆周不接触。">
+<path d="M99 57 L105 57" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="99" cy="57" r="38.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="105" cy="57" r="23.000" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<circle cx="99" cy="57" r="2.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="105" cy="57" r="2.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+</svg>
+<figcaption><strong>内含</strong>　$d\lt |R-r|$<br>无公共点</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 198 112" role="img" aria-label="实线与虚线所示的两个圆完全重合。">
+<path d="M99 57 L99 57" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="99" cy="57" r="38.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)"/>
+<circle cx="99" cy="57" r="38.000" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<circle cx="99" cy="57" r="2.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="99" cy="57" r="2.2" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+</svg>
+<figcaption><strong>重合</strong>　$d=0,\ R=r$<br>无穷多个公共点</figcaption>
+</figure>
+</div>
+<p>圆心重合时可直接看半径。半径不同，两个同心圆内含；半径也相同，两个圆上的点完全相同。</p>
+  </div>
+</section>
+<section class="section" id="common-chord">
+  <div class="marker" aria-hidden="true"><span>03</span>公共弦</div>
+  <div class="section-body prose">
+<h2>相减确定弦所在的直线，代回求端点</h2>
+<p>取两圆 $(x-1)^2+y^2=5$ 和 <span class="punctuation-unit">$(x+1)^2+y^2=5$。</span>它们的圆心分别为 <span class="punctuation-unit">$O_1(1,0)$、</span><span class="punctuation-unit">$O_2(-1,0)$，</span>半径都是 <span class="punctuation-unit">$\sqrt5$。</span>圆心距为 <span class="punctuation-unit">$2$，</span>满足 <span class="punctuation-unit">$0\lt2\lt2\sqrt5$，</span>因此有两个交点。</p>
+<p>每个交点都满足两个方程。用第一式减去第二式，$y^2$ 项和右边的常数分别抵消，得到</p>
+<div class="formula-card">$$(x-1)^2-(x+1)^2=0$$</div>
+<p>展开左边，剩下 <span class="punctuation-unit">$-4x=0$，</span>所以两个交点的横坐标都是 <span class="punctuation-unit">$0$。</span>将 $x=0$ 代回第一个圆的方程，得 <span class="punctuation-unit">$1+y^2=5$，</span>解出 <span class="punctuation-unit">$y=\pm2$。</span>此时两方程的差为零，这两个点也满足第二个圆的方程。</p>
+<p>因此两个交点为 $A(0,2)$ 和 <span class="punctuation-unit">$B(0,-2)$。</span>公共弦 $AB$ 在纵轴上，长度是两端纵坐标之差 <span class="punctuation-unit">$2-(-2)=4$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 360; --h-unit: 42" viewBox="0 0 360 254" role="img" aria-label="等半径两圆的圆心 O₁、O₂ 位于横轴，两交点 A(0,2) 与 B(0,−2) 位于纵轴上。棕色实线段为公共弦。">
+<path class="h-grid-lines" d="M52 21V240 M94 21V240 M136 21V240 M178 21V240 M220 21V240 M262 21V240 M304 21V240
+    M22 46H334 M22 88H334 M22 130H334 M22 172H334 M22 214H334"/>
+<path d="M22 130 L334 130" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M328 127.5 L334 130 L328 132.5" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M178 240 L178 21" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M175.5 27 L178 21 L180.5 27" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<text x="345" y="135" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="192" y="22" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<circle cx="220" cy="130" r="93.915" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="136" cy="130" r="93.915" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 3"/>
+<path d="M178 22.9 L178 237.1" stroke="var(--amber)" stroke-width="var(--h-guide-width)" fill="none" stroke-dasharray="4 3"/>
+<path d="M178 46 L178 214" stroke="var(--amber)" stroke-width="var(--h-emphasis-width)" fill="none"/>
+<circle cx="220" cy="130" r="3.7" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="136" cy="130" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="178" cy="46" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="178" cy="214" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="212" y="153" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O₁</text>
+<text x="148" y="155" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O₂</text>
+<text x="162" y="27" text-anchor="end" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A(0, 2)</text>
+<text x="191" y="246" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">B(0, −2)</text>
+<text class="h-diagram-number" x="170" y="125" text-anchor="end" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+</svg>
+<figcaption>直线 $x=0$ 与纵轴重合。公共弦只取 $A(0,2)$ 到 $B(0,-2)$ 之间的一段，长为 <span class="punctuation-unit">$4$。</span></figcaption>
+</figure>
+<p>一般地，先把两个圆方程的 $x^2,y^2$ 项系数都化成 <span class="punctuation-unit">$1$，</span>再相减，就能消掉二次项。两圆心不同，相减给出一条直线。若两圆同心，含 $x,y$ 的项也会抵消，半径不等时得到矛盾，半径相等时得到恒等式。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>当 $|R-r|\lt d\lt R+r$ 时，两圆有两个交点，它们之间的线段就是公共弦。先用圆心距判断是否相交，再将两个圆的方程化为二次项系数为 $1$ 的形式。两式相减给出弦所在的直线，代回其中一个圆的方程才能求出弦的两个端点。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="13_圆的弦长与切线.html">← 上一篇 · 圆的弦长与切线</a>
+  <a class="pager-home" href="../index.html#circles">H 篇目录</a>
+  <a class="pager-next" href="../H-04_椭圆/15_椭圆的定义与标准方程.html">下一篇 · 椭圆的定义与标准方程 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

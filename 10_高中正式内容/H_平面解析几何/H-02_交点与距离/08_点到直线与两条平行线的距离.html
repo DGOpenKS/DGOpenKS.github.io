@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从一个点到直线，垂线段给出了最短的距离。已知点的坐标和直线的方程，怎样算出这段长度？两条平行线相距多远，也可以用同一个方法求得。">
+  <title>点到直线与两条平行线的距离 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="../assets/plot-labels.js"></script>
+  <script type="module" src="../assets/parallel-distance.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#distance">H 篇目录</a>
+  <a class="nav-link" href="06_两条直线的交点.html">两线交点</a>
+  <a class="nav-link" href="07_两点的距离与中点.html">距离与中点</a>
+  <a class="nav-link" href="08_点到直线与两条平行线的距离.html" aria-current="page">点到直线的距离</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 交点与距离 · 08</span>
+  <h1>点到直线与两条平行线的距离</h1>
+  <p class="lead">从一个点到直线，垂线段给出了最短的距离。已知点的坐标和直线的方程，怎样算出这段长度？两条平行线相距多远，也可以用同一个方法求得。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="normal">
+  <div class="marker" aria-hidden="true"><span>01</span>法向量</div>
+  <div class="section-body prose">
+<h2>直线方程的系数给出垂直方向</h2>
+<p>从线外一点量到直线，要沿垂直方向量。若直线 $l$ 的方程是 <span class="punctuation-unit">$Ax+By+C=0$，</span>怎样从方程里找到这个方向？这里 $A,B$ 不同时为零。</p>
+<p>在 $l$ 上取两个不同的点 <span class="punctuation-unit">$Q(x_1,y_1)$、</span><span class="punctuation-unit">$R(x_2,y_2)$。</span>把它们各自代入方程，用 $R$ 的等式减去 $Q$ 的等式，常数项 $C$ 抵消，得到</p>
+<div class="formula-card">$$A(x_2-x_1)+B(y_2-y_1)=0$$</div>
+<p>左边是 $\vec n=(A,B)$ 与 $\overrightarrow{QR}$ 的数量积。两个向量都非零，数量积为零，说明它们垂直。因此 $\vec n$ 是直线 $l$ 的一个<strong>法向量</strong>。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 380 209" role="img" aria-label="蓝色直线上有两个不同的点 Q、R。蓝箭头从 Q 指向 R。棕色法向量从 R 出发，与直线成直角。">
+<path d="M35 187.5 L338 36" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M84 163 L211.9 99.05" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)"/>
+<path d="M222.63 93.68 L213.78 102.81 L210.02 95.29 Z" fill="var(--blue)"/>
+<path d="M228 91 L259.63 154.27" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)"/>
+<path d="M265 165 L255.88 156.15 L263.39 152.39 Z" fill="var(--amber)"/>
+<path d="M216.37 96.81 L222.19 108.44 L233.81 102.63" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)"/>
+<circle cx="84" cy="163" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="228" cy="91" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="76" y="151" text-anchor="end" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="227" y="73" text-anchor="end" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="335" y="25" text-anchor="start" font-family="var(--font-math)" font-size="22" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">ℓ</text>
+<text x="278" y="168" text-anchor="start" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">n</text>
+<path d="M277 151 L290 151 L286 148" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)"/>
+</svg>
+<figcaption><span class="punctuation-unit">$Q$、</span>$R$ 给出沿线的方向，棕色箭头表示垂直于直线的法向量 <span class="punctuation-unit">$\vec n=(A,B)$。</span></figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="projection">
+  <div class="marker" aria-hidden="true"><span>02</span>垂距</div>
+  <div class="section-body prose">
+<h2>垂线段的长度等于法向投影的绝对值</h2>
+<p>从点 $P_0(x_0,y_0)$ 向 $l$ 作垂线，垂足为 <span class="punctuation-unit">$H$。</span>所求距离就是垂线段 $HP_0$ 的长。在直线上任选一点 <span class="punctuation-unit">$Q$，</span>从 $Q$ 到 $P_0$ 的位移可以分成两段</p>
+<div class="formula-card">$$\overrightarrow{QP_0}=\overrightarrow{QH}+\overrightarrow{HP_0}$$</div>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 380 214" role="img" aria-label="从直线上的 Q 到线外的 P₀，先沿直线走到垂足 H，再沿垂线走到 P₀。棕色垂线段就是所求距离。">
+<path d="M31 192 L342 36.5" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M61 177 L196.69 109.16" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)"/>
+<path d="M206.53 104.24 L198.41 112.6 L194.97 105.71 Z" fill="var(--blue)"/>
+<path d="M211 102 L243.4 166.79" fill="none" stroke="var(--amber)" stroke-width="var(--h-emphasis-width)"/>
+<path d="M248.76 177.53 L239.64 168.67 L247.15 164.92 Z" fill="var(--amber)"/>
+<path d="M61 177 L234.01 181.55" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+<path d="M245 181.84 L233.9 185.4 L234.11 177.7 Z" fill="var(--ink)"/>
+<path d="M199.37 107.81 L205.19 119.44 L216.81 113.63" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)"/>
+<circle cx="61" cy="177" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="211" cy="102" r="4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="251" cy="182" r="4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="52" y="166" text-anchor="end" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="207" y="86" text-anchor="end" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">H</text>
+<text x="261" y="193" text-anchor="start" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">P₀</text>
+<text x="339" y="26" text-anchor="start" font-family="var(--font-math)" font-size="22" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">ℓ</text>
+</svg>
+<figcaption>从 $Q$ 到 $H$ 的位移沿直线。只有从 $H$ 到 $P_0$ 的这一段贡献法向投影。</figcaption>
+</figure>
+<p>用法向量除以它的模，得到单位法向量 <span class="punctuation-unit">$\vec u=\frac{\vec n}{|\vec n|}$。</span>把上面两段位移分别与 $\vec u$ 作数量积。第一段沿直线，投影为零。第二段沿法线，和 $\vec u$ 同向时投影为 <span class="punctuation-unit">$HP_0$，</span>反向时为 <span class="punctuation-unit">$-HP_0$。</span>取绝对值就得到距离</p>
+<div class="formula-card">$$d=\left|\overrightarrow{QP_0}\cdot\vec u\right|$$</div>
+  </div>
+</section>
+<section class="section" id="point-distance">
+  <div class="marker" aria-hidden="true"><span>03</span>距离公式</div>
+  <div class="section-body prose">
+<h2>由点的坐标和直线方程算出垂距</h2>
+<p>从 $Q$ 到 $P_0$ 的位移为 <span class="punctuation-unit">$(x_0-x_1,y_0-y_1)$。</span>用它与 $(A,B)$ 作数量积，再除以法向量的模 <span class="punctuation-unit">$\sqrt{A^2+B^2}$，</span>就相当于投影到单位法向量上。因此</p>
+<div class="formula-card">$$d=\frac{|A(x_0-x_1)+B(y_0-y_1)|}{\sqrt{A^2+B^2}}$$</div>
+<p>展开分子绝对值内的式子，得 <span class="punctuation-unit">$Ax_0+By_0-(Ax_1+By_1)$。</span>由于 $Q$ 在直线上，<span class="punctuation-unit">$Ax_1+By_1=-C$。</span>代回去，便得到<strong>点到直线的距离公式</strong></p>
+<div class="formula-card">$$d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$$</div>
+<p>若 $P_0$ 在直线上，分子为零，距离也为零。即使把直线方程整体乘一个非零数，分子和分母也会同时乘上这个数的绝对值，算出的距离相同。</p>
+  </div>
+</section>
+<section class="section" id="parallel-distance">
+  <div class="marker" aria-hidden="true"><span>04</span>平行线</div>
+  <div class="section-body prose">
+<h2>把两条平行线的距离化成点到直线的距离</h2>
+<p>设 $l_1,l_2$ 是两条不同的平行直线。先把两式的 $x,y$ 系数分别化成相同的 <span class="punctuation-unit">$A,B$，</span>记常数项为 <span class="punctuation-unit">$C_1,C_2$。</span>从 $l_1$ 上任一点 $P(x_0,y_0)$ 向 $l_2$ 作垂线，垂足为 <span class="punctuation-unit">$H$。</span></p>
+<p>由第一条线的方程，<span class="punctuation-unit">$Ax_0+By_0=-C_1$。</span>在 $P$ 到第二条线的距离公式中代入这个等式，分子就只剩两个常数项之差的绝对值</p>
+<div class="formula-card">$$PH=\frac{|C_2-C_1|}{\sqrt{A^2+B^2}}$$</div>
+<p>结果与 $P$ 的位置无关。比如实线 $l_1$ 的方程为 <span class="punctuation-unit">$2x-y+1=0$，</span>虚线 $l_2$ 的方程为 <span class="punctuation-unit">$4x-2y-6=0$。</span>将第二式除以 $2$ 得 <span class="punctuation-unit">$2x-y-3=0$，</span>这时才能用常数项 $1$ 和 $-3$ 计算垂距</p>
+<div class="formula-card">$$PH=\frac{|-3-1|}{\sqrt{2^2+(-1)^2}}=\frac4{\sqrt5}$$</div>
+<figure class="h-figure" data-parallel-distance>
+<svg class="h-plot h-grid-plot" style="--h-view-width: 390; --h-unit: 37" viewBox="0 0 390 273" role="img" aria-label="实线和虚线平行，实线上的点 P 向虚线作垂线，垂足为 H。线段 PH 沿两条平行线的公共法向。">
+<path class="h-grid-lines" d="M30 23V251 M67 23V251 M104 23V251 M141 23V251 M178 23V251 M215 23V251 M252 23V251 M289 23V251 M326 23V251
+    M29 52H351 M29 89H351 M29 126H351 M29 163H351 M29 200H351 M29 237H351"/>
+<path class="h-axis" d="M29 163 L351 163l-6 -3m6 3 -6 3"/>
+<path class="h-axis" d="M141 251 L141 23l-3 6m3 -6 3 6"/>
+<text x="363" y="169" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="154" y="24" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">y</text>
+<text data-distance-origin x="131" y="181" text-anchor="end" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M78.5 251 L192.5 23" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M152.5 251 L266.5 23" fill="none" stroke="var(--ink)" stroke-width="var(--h-curve-width)" stroke-dasharray="8 4"/>
+<text x="73" y="250" text-anchor="end" font-family="var(--font-math)" font-size="21" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">ℓ₁</text>
+<text x="274" y="36" text-anchor="start" font-family="var(--font-math)" font-size="21" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">ℓ₂</text>
+<g data-normal-segment>
+<path d="M141 126 L200.2 155.6" fill="none" stroke="var(--amber)" stroke-width="var(--h-emphasis-width)"/>
+<path d="M192.15 151.58 L196.18 143.53 L204.22 147.55" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)"/>
+<circle cx="141" cy="126" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="200.2" cy="155.6" r="4" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text data-point-p-label x="131" y="120" text-anchor="end" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">P</text>
+<text data-point-h-label x="211" y="165" text-anchor="start" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">H</text>
+</g>
+</svg>
+<div class="h-controls" hidden>
+<label for="distance-x">移动点 $P$</label>
+<input id="distance-x" type="range" min="-0.75" max="0.75" step="0.05" value="0" aria-label="点 P 的横坐标">
+</div>
+<figcaption>实线为 <span class="punctuation-unit">$l_1$，</span>虚线为 <span class="punctuation-unit">$l_2$。</span>点 $P$ 沿实线移动时，垂足 $H$ 同向移动，垂线段 $PH$ 的长度始终为 <span class="punctuation-unit">$\frac{4}{\sqrt{5}}$。</span></figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>求点到直线的距离，把点的坐标代入一般式左端，取绝对值，再除以法向量的模。求平行线间的距离，先统一两式的 $x,y$ 系数，再用常数项之差的绝对值除以同一个模。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="07_两点的距离与中点.html">← 上一篇 · 两点的距离与中点</a>
+  <a class="pager-home" href="../index.html#distance">H 篇目录</a>
+  <a class="pager-next" href="../H-03_圆的方程与位置关系/09_圆的标准方程.html">下一篇 · 圆的标准方程 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

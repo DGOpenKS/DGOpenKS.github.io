@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一条直线与曲线只有一个交点，就一定是相切吗？把直线方程代入曲线方程，先看消元后还剩几次，再由实根判断交点。">
+  <title>直线与圆锥曲线的交点 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#line-conic">H 篇目录</a>
+  <a class="nav-link" href="21_直线与圆锥曲线的交点.html" aria-current="page">交点</a>
+  <a class="nav-link" href="22_交点坐标与弦长.html">弦长</a>
+  <a class="nav-link" href="23_抛物线的焦点弦.html">焦点弦</a>
+  <a class="nav-link" href="24_弦的中点与存在条件.html">弦中点</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 直线与圆锥曲线 · 21</span>
+  <h1>直线与圆锥曲线的交点</h1>
+  <p class="lead">一条直线与曲线只有一个交点，就一定是相切吗？把直线方程代入曲线方程，先看消元后还剩几次，再由实根判断交点。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="common">
+  <div class="marker" aria-hidden="true"><span>01</span>公共解</div>
+  <div class="section-body prose">
+<h2>一个实根怎样确定一个交点</h2>
+<p>直线和曲线的交点必须同时满足两个方程。若直线为 <span class="punctuation-unit">$y=kx+m$，</span>把它代入曲线方程，就只剩 $x$ 一个未知数。每求得一个实根 <span class="punctuation-unit">$x$，</span>代回直线方程便得到唯一的 <span class="punctuation-unit">$y$，</span>从而确定一个交点。对于竖直线 <span class="punctuation-unit">$x=s$，</span>直接代入并求 $y$ 即可。</p>
+<p>以椭圆 $\frac{x^2}{9}+\frac{y^2}{4}=1$ 为例。水平线 $y=m$ 上的点有同一个纵坐标，把它代入椭圆方程，整理得</p>
+<div class="formula-card">$$x^2=9\left(1-\frac{m^2}{4}\right)$$</div>
+<p>当 $m=1$ 时，右边为正，横坐标有一正一负两个值。把直线上移到 <span class="punctuation-unit">$m=2$，</span>右边变成零，两个交点合在上顶点 <span class="punctuation-unit">$(0,2)$。</span>继续上移到 <span class="punctuation-unit">$m=3$，</span>右边为负，便没有实数解。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 360 244" role="img" aria-label="椭圆与水平直线 y=1 有两个交点，y=2 在椭圆上顶点相切，y=3 与椭圆相离。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 150H336m-5 -3 5 3 -5 3 M162 232V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="347" y="156" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="172" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<ellipse cx="162" cy="150" rx="102" ry="68" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M37.9 48 L284.4 48" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="290.4" y="53" text-anchor="start" font-size="15" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">y = 3</text>
+<path d="M37.9 82 L284.4 82" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round"/>
+<text x="290.4" y="87" text-anchor="start" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">y = 2</text>
+<path d="M37.9 116 L284.4 116" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round"/>
+<text x="290.4" y="121" text-anchor="start" font-size="15" fill="var(--green)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">y = 1</text>
+<circle cx="73.665" cy="116" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="250.335" cy="116" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="162" cy="82" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="152" y="169" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">O</text>
+</g></svg>
+<figcaption>从下到上看，直线 $y=1$ 穿过椭圆，$y=2$ 恰好经过上顶点，$y=3$ 已经移到椭圆外。</figcaption>
+</figure>
+<p>一般地，消元后若得到 <span class="punctuation-unit">$Ax^2+Bx+C=0$，</span>且 <span class="punctuation-unit">$A\ne0$，</span>就用判别式 <span class="punctuation-unit">$\Delta=B^2-4AC$。</span>当 $\Delta>0$ 时有两个不同的实根，对应两个交点。当 $\Delta=0$ 时两个根重合，对应一个切点。当 $\Delta\lt0$ 时没有实根，直线与曲线相离。</p>
+  </div>
+</section>
+<section class="section" id="one-point">
+  <div class="marker" aria-hidden="true"><span>02</span>一个交点</div>
+  <div class="section-body prose">
+<h2>经过同一个顶点的两条直线</h2>
+<p>看抛物线 <span class="punctuation-unit">$y^2=4x$。</span>两条坐标轴都经过顶点 <span class="punctuation-unit">$O(0,0)$，</span>也都只在这个点与曲线相遇。</p>
+<div class="h-comparison">
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 266 211" role="img" aria-label="直线 x=0 与抛物线在顶点 O 相切。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 108H242m-5 -3 5 3 -5 3 M88 199V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="253" y="114" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="98" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M150.72 197.6 Q25.28 108 150.72 18.4" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M88 194.4 L88 23.2" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<circle cx="88" cy="108" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="77" y="129" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--amber)">O</text>
+</g></svg>
+<figcaption>$x=0$ 给出 <span class="punctuation-unit">$y^2=0$，</span>原点是切点。</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 266 211" role="img" aria-label="水平线 y=0 经过顶点 O，平移到 y=2 后经过 (1, 2)，两条水平线各有一个交点。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 108H242m-5 -3 5 3 -5 3 M88 199V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="253" y="114" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="98" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M150.72 197.6 Q25.28 108 150.72 18.4" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M35.2 108 L224 108" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M35.2 44 L224 44" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="120" cy="44" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="129" y="61" text-anchor="start" font-size="15" fill="var(--green)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">(1, 2)</text>
+<circle cx="88" cy="108" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="77" y="129" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--amber)">O</text>
+</g></svg>
+<figcaption>$y=0$ 给出 <span class="punctuation-unit">$4x=0$。</span>平移到 <span class="punctuation-unit">$y=2$，</span>仍只有一个交点。</figcaption>
+</figure>
+</div>
+<p>把竖直线 $x=0$ 代入，得到 <span class="punctuation-unit">$y^2=0$，</span>零是二重根，因此 $y$ 轴是顶点处的切线。把水平线 $y=0$ 代入，得到 <span class="punctuation-unit">$4x=0$，</span>这是一次方程。平移到 $y=2$ 时，得到 <span class="punctuation-unit">$4x=4$，</span>交点移到 <span class="punctuation-unit">$(1,2)$。</span>可见水平方向上的单个交点来自降次。</p>
+  </div>
+</section>
+<section class="section" id="asymptote">
+  <div class="marker" aria-hidden="true"><span>03</span>降次</div>
+  <div class="section-body prose">
+<h2>直线平行于双曲线的渐近线时会怎样</h2>
+<p>将直线 $y=kx+1$ 代入双曲线 <span class="punctuation-unit">$x^2-y^2=1$，</span>得到 <span class="punctuation-unit">$x^2-(kx+1)^2=1$。</span>展开并移项，得</p>
+<div class="formula-card">$$(1-k^2)x^2-2kx-2=0$$</div>
+<p>当 $k=1$ 时，二次项消失，剩下 <span class="punctuation-unit">$-2x-2=0$，</span>解得 <span class="punctuation-unit">$x=-1$。</span>当 $k=-1$ 时，剩下 <span class="punctuation-unit">$2x-2=0$，</span>解得 <span class="punctuation-unit">$x=1$。</span>分别代回直线方程，两个例子中的交点恰好都在 $x$ 轴上。</p>
+<div class="h-comparison">
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 260 215" role="img" aria-label="直线 y=x+1 与双曲线交于 (−1,0)，它平行于渐近线 y=x。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 113H236m-5 -3 5 3 -5 3 M126 203V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="247" y="119" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="136" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M29.698 203.1 L31.611 201.052 L33.519 199.005 L35.42 196.957 L37.315 194.909 L39.202 192.861 L41.083 190.814 L42.955 188.766 L44.819 186.718 L46.674 184.67 L48.519 182.623 L50.354 180.575 L52.177 178.527 L53.989 176.48 L55.787 174.432 L57.571 172.384 L59.341 170.336 L61.094 168.289 L62.829 166.241 L64.545 164.193 L66.24 162.145 L67.912 160.098 L69.56 158.05 L71.18 156.002 L72.771 153.955 L74.33 151.907 L75.854 149.859 L77.34 147.811 L78.783 145.764 L80.18 143.716 L81.527 141.668 L82.818 139.62 L84.05 137.573 L85.215 135.525 L86.31 133.477 L87.326 131.43 L88.259 129.382 L89.102 127.334 L89.848 125.286 L90.492 123.239 L91.027 121.191 L91.449 119.143 L91.754 117.095 L91.938 115.048 L92 113 L91.938 110.952 L91.754 108.905 L91.449 106.857 L91.027 104.809 L90.492 102.761 L89.848 100.714 L89.102 98.666 L88.259 96.618 L87.326 94.57 L86.31 92.523 L85.215 90.475 L84.05 88.427 L82.818 86.38 L81.527 84.332 L80.18 82.284 L78.783 80.236 L77.34 78.189 L75.854 76.141 L74.33 74.093 L72.771 72.045 L71.18 69.998 L69.56 67.95 L67.912 65.902 L66.24 63.855 L64.545 61.807 L62.829 59.759 L61.094 57.711 L59.341 55.664 L57.571 53.616 L55.787 51.568 L53.989 49.52 L52.177 47.473 L50.354 45.425 L48.519 43.377 L46.674 41.33 L44.819 39.282 L42.955 37.234 L41.083 35.186 L39.202 33.139 L37.315 31.091 L35.42 29.043 L33.519 26.995 L31.611 24.948 L29.698 22.9" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M222.302 203.1 L220.389 201.052 L218.481 199.005 L216.58 196.957 L214.685 194.909 L212.798 192.861 L210.917 190.814 L209.045 188.766 L207.181 186.718 L205.326 184.67 L203.481 182.623 L201.646 180.575 L199.823 178.527 L198.011 176.48 L196.213 174.432 L194.429 172.384 L192.659 170.336 L190.906 168.289 L189.171 166.241 L187.455 164.193 L185.76 162.145 L184.088 160.098 L182.44 158.05 L180.82 156.002 L179.229 153.955 L177.67 151.907 L176.146 149.859 L174.66 147.811 L173.217 145.764 L171.82 143.716 L170.473 141.668 L169.182 139.62 L167.95 137.573 L166.785 135.525 L165.69 133.477 L164.674 131.43 L163.741 129.382 L162.898 127.334 L162.152 125.286 L161.508 123.239 L160.973 121.191 L160.551 119.143 L160.246 117.095 L160.062 115.048 L160 113 L160.062 110.952 L160.246 108.905 L160.551 106.857 L160.973 104.809 L161.508 102.761 L162.152 100.714 L162.898 98.666 L163.741 96.618 L164.674 94.57 L165.69 92.523 L166.785 90.475 L167.95 88.427 L169.182 86.38 L170.473 84.332 L171.82 82.284 L173.217 80.236 L174.66 78.189 L176.146 76.141 L177.67 74.093 L179.229 72.045 L180.82 69.998 L182.44 67.95 L184.088 65.902 L185.76 63.855 L187.455 61.807 L189.171 59.759 L190.906 57.711 L192.659 55.664 L194.429 53.616 L196.213 51.568 L198.011 49.52 L199.823 47.473 L201.646 45.425 L203.481 43.377 L205.326 41.33 L207.181 39.282 L209.045 37.234 L210.917 35.186 L212.798 33.139 L214.685 31.091 L216.58 29.043 L218.481 26.995 L220.389 24.948 L222.302 22.9" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M39.3 199.7 L212.7 26.3" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M12.1 192.9 L182.1 22.9" fill="none" stroke="var(--amber)" stroke-width="2.1" stroke-linejoin="round"/>
+<circle cx="92" cy="113" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="81" y="105" text-anchor="end" font-size="14" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">(−1, 0)</text>
+</g></svg>
+<figcaption>实线 $y=x+1$ 经过 <span class="punctuation-unit">$(-1,0)$，</span>虚线 $y=x$ 是与它平行的渐近线。</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 260 215" role="img" aria-label="直线 y=−x+1 与双曲线交于 (1,0)，它平行于渐近线 y=−x。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 113H236m-5 -3 5 3 -5 3 M126 203V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="247" y="119" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="136" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M29.698 203.1 L31.611 201.052 L33.519 199.005 L35.42 196.957 L37.315 194.909 L39.202 192.861 L41.083 190.814 L42.955 188.766 L44.819 186.718 L46.674 184.67 L48.519 182.623 L50.354 180.575 L52.177 178.527 L53.989 176.48 L55.787 174.432 L57.571 172.384 L59.341 170.336 L61.094 168.289 L62.829 166.241 L64.545 164.193 L66.24 162.145 L67.912 160.098 L69.56 158.05 L71.18 156.002 L72.771 153.955 L74.33 151.907 L75.854 149.859 L77.34 147.811 L78.783 145.764 L80.18 143.716 L81.527 141.668 L82.818 139.62 L84.05 137.573 L85.215 135.525 L86.31 133.477 L87.326 131.43 L88.259 129.382 L89.102 127.334 L89.848 125.286 L90.492 123.239 L91.027 121.191 L91.449 119.143 L91.754 117.095 L91.938 115.048 L92 113 L91.938 110.952 L91.754 108.905 L91.449 106.857 L91.027 104.809 L90.492 102.761 L89.848 100.714 L89.102 98.666 L88.259 96.618 L87.326 94.57 L86.31 92.523 L85.215 90.475 L84.05 88.427 L82.818 86.38 L81.527 84.332 L80.18 82.284 L78.783 80.236 L77.34 78.189 L75.854 76.141 L74.33 74.093 L72.771 72.045 L71.18 69.998 L69.56 67.95 L67.912 65.902 L66.24 63.855 L64.545 61.807 L62.829 59.759 L61.094 57.711 L59.341 55.664 L57.571 53.616 L55.787 51.568 L53.989 49.52 L52.177 47.473 L50.354 45.425 L48.519 43.377 L46.674 41.33 L44.819 39.282 L42.955 37.234 L41.083 35.186 L39.202 33.139 L37.315 31.091 L35.42 29.043 L33.519 26.995 L31.611 24.948 L29.698 22.9" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M222.302 203.1 L220.389 201.052 L218.481 199.005 L216.58 196.957 L214.685 194.909 L212.798 192.861 L210.917 190.814 L209.045 188.766 L207.181 186.718 L205.326 184.67 L203.481 182.623 L201.646 180.575 L199.823 178.527 L198.011 176.48 L196.213 174.432 L194.429 172.384 L192.659 170.336 L190.906 168.289 L189.171 166.241 L187.455 164.193 L185.76 162.145 L184.088 160.098 L182.44 158.05 L180.82 156.002 L179.229 153.955 L177.67 151.907 L176.146 149.859 L174.66 147.811 L173.217 145.764 L171.82 143.716 L170.473 141.668 L169.182 139.62 L167.95 137.573 L166.785 135.525 L165.69 133.477 L164.674 131.43 L163.741 129.382 L162.898 127.334 L162.152 125.286 L161.508 123.239 L160.973 121.191 L160.551 119.143 L160.246 117.095 L160.062 115.048 L160 113 L160.062 110.952 L160.246 108.905 L160.551 106.857 L160.973 104.809 L161.508 102.761 L162.152 100.714 L162.898 98.666 L163.741 96.618 L164.674 94.57 L165.69 92.523 L166.785 90.475 L167.95 88.427 L169.182 86.38 L170.473 84.332 L171.82 82.284 L173.217 80.236 L174.66 78.189 L176.146 76.141 L177.67 74.093 L179.229 72.045 L180.82 69.998 L182.44 67.95 L184.088 65.902 L185.76 63.855 L187.455 61.807 L189.171 59.759 L190.906 57.711 L192.659 55.664 L194.429 53.616 L196.213 51.568 L198.011 49.52 L199.823 47.473 L201.646 45.425 L203.481 43.377 L205.326 41.33 L207.181 39.282 L209.045 37.234 L210.917 35.186 L212.798 33.139 L214.685 31.091 L216.58 29.043 L218.481 26.995 L220.389 24.948 L222.302 22.9" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M212.7 199.7 L39.3 26.3" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M239.9 192.9 L69.9 22.9" fill="none" stroke="var(--amber)" stroke-width="2.1" stroke-linejoin="round"/>
+<circle cx="160" cy="113" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="171" y="105" text-anchor="start" font-size="14" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">(1, 0)</text>
+</g></svg>
+<figcaption>实线 $y=-x+1$ 经过 <span class="punctuation-unit">$(1,0)$，</span>虚线 $y=-x$ 是与它平行的渐近线。</figcaption>
+</figure>
+</div>
+<p>再看左图的渐近线 $y=x$ 本身。代入双曲线方程，左边变成 <span class="punctuation-unit">$x^2-x^2$，</span>得到 <span class="punctuation-unit">$0=1$，</span>因此没有交点。</p>
+<p>这一步也给出了次数判断的最后一种情形。若 <span class="punctuation-unit">$A=B=0$，</span>要检查剩下的常数等式。$C\ne0$ 时无解。若化成 <span class="punctuation-unit">$0=0$，</span>就要回查原方程和消元步骤，因为非退化的椭圆、双曲线和抛物线都不包含一整条直线。</p>
+  </div>
+</section>
+<section class="section" id="slope-range">
+  <div class="marker" aria-hidden="true"><span>04</span>斜率范围</div>
+  <div class="section-body prose">
+<h2>转动同一条直线会遇到哪些位置</h2>
+<p>继续看过点 $(0,1)$ 的直线 <span class="punctuation-unit">$y=kx+1$。</span>刚才单独检查了 <span class="punctuation-unit">$k=\pm1$。</span>其余斜率都保留二次项。判别式中，一次项系数的平方是 <span class="punctuation-unit">$4k^2$，</span>二次项系数与常数项的乘积是 <span class="punctuation-unit">$-2(1-k^2)$。</span>因此</p>
+<div class="formula-card">$$\Delta=4k^2+8(1-k^2)=8-4k^2.$$</div>
+<p>当 $|k|&lt;\sqrt2$ 且 $k\ne\pm1$ 时，判别式为正，直线截出两个交点。增大 $|k|$ 到 <span class="punctuation-unit">$\sqrt2$，</span>两根合并，直线相切；继续增大，判别式为负，直线与双曲线相离。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 345 255" role="img" aria-label="过点 (0,1) 的三条直线中，水平线截双曲线于两点，斜率为根号二的直线在 T 处相切，斜率为 2 的虚线相离。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 137H321m-5 -3 5 3 -5 3 M176 243V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="332" y="143" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="186" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M58.52 245.1 L61.416 241.946 L64.297 238.791 L67.164 235.637 L70.014 232.483 L72.847 229.329 L75.66 226.174 L78.453 223.02 L81.223 219.866 L83.968 216.711 L86.686 213.557 L89.374 210.403 L92.031 207.249 L94.651 204.094 L97.232 200.94 L99.771 197.786 L102.261 194.631 L104.7 191.477 L107.079 188.323 L109.395 185.169 L111.639 182.014 L113.805 178.86 L115.882 175.706 L117.863 172.551 L119.737 169.397 L121.492 166.243 L123.117 163.089 L124.6 159.934 L125.928 156.78 L127.088 153.626 L128.068 150.471 L128.857 147.317 L129.446 144.163 L129.826 141.009 L129.992 137.854 L129.943 134.7 L129.678 131.546 L129.201 128.391 L128.52 125.237 L127.642 122.083 L126.578 118.929 L125.339 115.774 L123.939 112.62 L122.389 109.466 L120.703 106.311 L118.892 103.157 L116.968 100.003 L114.942 96.849 L112.823 93.694 L110.62 90.54 L108.342 87.386 L105.996 84.231 L103.589 81.077 L101.126 77.923 L98.613 74.769 L96.054 71.614 L93.455 68.46 L90.817 65.306 L88.146 62.151 L85.444 58.997 L82.713 55.843 L79.956 52.689 L77.176 49.534 L74.373 46.38 L71.551 43.226 L68.71 40.071 L65.852 36.917 L62.978 33.763 L60.09 30.609 L57.188 27.454 L54.274 24.3" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M293.48 245.1 L290.584 241.946 L287.703 238.791 L284.836 235.637 L281.986 232.483 L279.153 229.329 L276.34 226.174 L273.547 223.02 L270.777 219.866 L268.032 216.711 L265.314 213.557 L262.626 210.403 L259.969 207.249 L257.349 204.094 L254.768 200.94 L252.229 197.786 L249.739 194.631 L247.3 191.477 L244.921 188.323 L242.605 185.169 L240.361 182.014 L238.195 178.86 L236.118 175.706 L234.137 172.551 L232.263 169.397 L230.508 166.243 L228.883 163.089 L227.4 159.934 L226.072 156.78 L224.912 153.626 L223.932 150.471 L223.143 147.317 L222.554 144.163 L222.174 141.009 L222.008 137.854 L222.057 134.7 L222.322 131.546 L222.799 128.391 L223.48 125.237 L224.358 122.083 L225.422 118.929 L226.661 115.774 L228.061 112.62 L229.611 109.466 L231.297 106.311 L233.108 103.157 L235.032 100.003 L237.058 96.849 L239.177 93.694 L241.38 90.54 L243.658 87.386 L246.004 84.231 L248.411 81.077 L250.874 77.923 L253.387 74.769 L255.946 71.614 L258.545 68.46 L261.183 65.306 L263.854 62.151 L266.556 58.997 L269.287 55.843 L272.044 52.689 L274.824 49.534 L277.627 46.38 L280.449 43.226 L283.29 40.071 L286.148 36.917 L289.022 33.763 L291.91 30.609 L294.812 27.454 L297.726 24.3" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M33.4 91 L311.7 91" fill="none" stroke="var(--green)" stroke-width="1.85" stroke-linejoin="round"/>
+<path d="M68.661 242.8 L223.164 24.3" fill="none" stroke="var(--amber)" stroke-width="1.85" stroke-linejoin="round"/>
+<path d="M100.1 242.8 L209.35 24.3" fill="none" stroke="var(--purple)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="110.946" cy="91" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="241.054" cy="91" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="110.946" cy="183" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="89.55" y="188.6" text-anchor="middle" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">T</text>
+<circle cx="176" cy="91" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="153" y="79" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">(0, 1)</text>
+</g></svg>
+<figcaption>水平线有两个交点。转到 $k=\sqrt2$ 时，棕线在 $T$ 处相切；取 <span class="punctuation-unit">$k=2$，</span>紫色虚线与两支曲线都没有交点。</figcaption>
+</figure>
+<p>所以恰好一个交点对应四个斜率。其中 $k=\pm\sqrt2$ 给出切线，$k=\pm1$ 给出平行于渐近线的直线。竖直方向没有斜率，过 $(0,1)$ 的竖直线为 <span class="punctuation-unit">$x=0$，</span>代入双曲线也没有交点。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>先联立，再看消元所得方程的次数。二次方程有两个不同实根时，直线截出两个交点。有二重根时，直线相切。如果降为一次，唯一实根只确定一个交点，不能单凭交点个数判断相切。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../H-06_抛物线/20_抛物线的几何性质.html">← 上一篇 · 抛物线的几何性质</a>
+  <a class="pager-home" href="../index.html#line-conic">H 篇目录</a>
+  <a class="pager-next" href="22_交点坐标与弦长.html">下一篇 · 交点坐标与弦长 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

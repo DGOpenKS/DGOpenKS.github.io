@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个二次方程能表示什么图形？先看平方项，再配方找出圆心的位置。配方后等号右边的数，决定了方程表示圆、一个点，还是空集。">
+  <title>圆的一般方程 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="../assets/plot-labels.js"></script>
+  <script type="module" src="../assets/circle-parameter.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#circles">H 篇目录</a>
+  <a class="nav-link" href="09_圆的标准方程.html">标准方程</a>
+  <a class="nav-link" href="10_圆的一般方程.html" aria-current="page">一般方程</a>
+  <a class="nav-link" href="11_由几何条件确定圆.html">三点定圆</a>
+  <a class="nav-link" href="12_直线与圆的位置关系.html">直线与圆</a>
+  <a class="nav-link" href="13_圆的弦长与切线.html">弦长与切线</a>
+  <a class="nav-link" href="14_两圆的位置关系与公共弦.html">两圆与公共弦</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 圆的方程与位置关系 · 10</span>
+  <h1>圆的一般方程</h1>
+  <p class="lead">一个二次方程能表示什么图形？先看平方项，再配方找出圆心的位置。配方后等号右边的数，决定了方程表示圆、一个点，还是空集。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="quadratic">
+  <div class="marker" aria-hidden="true"><span>01</span>二次项</div>
+  <div class="section-body prose">
+<h2>从标准方程读出二次项的特征</h2>
+<p>对圆的标准方程 <span class="punctuation-unit">$(x-a)^2+(y-b)^2=r^2$，</span>分别展开两个平方项，得到 $x^2-2ax+a^2$ 和 <span class="punctuation-unit">$y^2-2by+b^2$。</span>把 $r^2$ 移到左边，合并常数项，就有</p>
+<div class="formula-card">$$x^2+y^2+Dx+Ey+F=0$$</div>
+<p>其中 <span class="punctuation-unit">$D=-2a$，</span><span class="punctuation-unit">$E=-2b$，</span><span class="punctuation-unit">$F=a^2+b^2-r^2$。</span>展开时只出现了 $x^2$ 和 $y^2$ 两个二次项，系数都是 <span class="punctuation-unit">$1$，</span>没有 $xy$ 项。</p>
+<p>检查给定的二次方程时，先看它有没有 $xy$ 项，再看 $x^2$ 和 $y^2$ 的系数。若没有 $xy$ 项，且两个平方项的系数相同又非零，就可以两边同除以这个系数，写成上面的形式。接下来用配方判断它表示什么图形。</p>
+  </div>
+</section>
+<section class="section" id="complete-square">
+  <div class="marker" aria-hidden="true"><span>02</span>配方</div>
+  <div class="section-body prose">
+<h2>配方找回圆心和半径</h2>
+<p>把常数项移到右边，得到 <span class="punctuation-unit">$x^2+Dx+y^2+Ey=-F$。</span>要让前两项和后两项各组成一个完全平方，等式两边都要加上 $\frac{D^2}{4}$ 和 <span class="punctuation-unit">$\frac{E^2}{4}$。</span></p>
+<p>把右边配方后的值记为 <span class="punctuation-unit">$s$。</span>左边的两个完全平方分别记录了横、纵坐标的偏移。</p>
+<div class="formula-card">$$\left(x+\tfrac D2\right)^2+\left(y+\tfrac E2\right)^2=s$$</div>
+<p>右边三项是 <span class="punctuation-unit">$-F+\frac{D^2}{4}+\frac{E^2}{4}$。</span>将它们通分，得到</p>
+<div class="formula-card">$$s=\frac{D^2+E^2-4F}{4}$$</div>
+<p>两个完全平方的和就是点 $M(x,y)$ 到 $C\left(-\frac{D}{2},-\frac{E}{2}\right)$ 的距离平方。当 $s>0$ 时，$C$ 是圆心，半径为 <span class="punctuation-unit">$\sqrt{s}$。</span>若 <span class="punctuation-unit">$s=0$，</span>只有点 $C$ 满足方程；若 $s$ 为负数，平面内没有满足方程的点。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 356 223" role="img" aria-label="点 M 在圆上，圆心 C 到 M 的线段是半径。">
+<circle cx="166" cy="114" r="75" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" />
+<path d="M166 114L226 69" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)"/>
+<circle cx="166" cy="114" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<circle cx="226" cy="69" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<text x="160" y="135" text-anchor="end" fill="var(--blue)" font-size="17" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round">C</text>
+<text x="234" y="64" text-anchor="start" fill="var(--blue)" font-size="17" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round">M(x, y)</text>
+<text x="191" y="84" text-anchor="end" fill="var(--amber)" font-size="19" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round">r</text>
+</svg>
+<figcaption>配方后，左边给出 <span class="punctuation-unit">$CM^2$。</span>右边为正时，它的算术平方根就是图中半径 $CM$ 的长度。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="parameter">
+  <div class="marker" aria-hidden="true"><span>03</span>常数项</div>
+  <div class="section-body prose">
+<h2>改变常数项时，圆怎样缩成一个点</h2>
+<p>在 $x^2+y^2-2x+4y+m=0$ 中只改变常数项 <span class="punctuation-unit">$m$。</span>把 $m$ 移到右边，再在两边同时加上 $1$ 和 <span class="punctuation-unit">$4$，</span>左边恰好组成两个完全平方。</p>
+<div class="formula-card">$$(x-1)^2+(y+2)^2=5-m$$</div>
+<p>当 $m\lt 5$ 时，圆心始终是 <span class="punctuation-unit">$(1,-2)$，</span>半径为 <span class="punctuation-unit">$\sqrt{5-m}$。</span>增大 <span class="punctuation-unit">$m$，</span>半径就缩短。到 $m=5$ 时距离为零，只剩点 <span class="punctuation-unit">$(1,-2)$。</span>当 $m>5$ 时，右边成为负数，方程的解集为空集。</p>
+<figure class="h-figure" data-circle-parameter>
+<svg class="h-plot h-grid-plot" style="--h-view-width: 360; --h-unit: 35" viewBox="0 0 360 279" role="img" aria-label="平面直角坐标系中，方程的常数项改变时，图形由圆缩为一个点，最后成为空集。">
+<path class="h-grid-lines" d="M37 35V260 M72 35V260 M107 35V260 M142 35V260 M177 35V260 M212 35V260 M247 35V260 M282 35V260 M317 35V260
+    M31 49H328 M31 84H328 M31 119H328 M31 154H328 M31 189H328 M31 224H328 M31 259H328"/>
+<path d="M31 84H332m-6 -3 6 3 -6 3 M142 264V25m-3 6 3 -6 3 6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="342" y="90" text-anchor="middle" fill="var(--muted)" font-size="17" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round">x</text>
+<text x="154" y="26" text-anchor="middle" fill="var(--muted)" font-size="17" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round">y</text>
+<text x="155" y="71" text-anchor="start" fill="var(--muted)" font-size="14" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" data-label="origin">O</text>
+<text class="h-diagram-number" x="177" y="107" text-anchor="middle" fill="var(--muted)" font-size="15" font-family="var(--font-math)" font-style="normal" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" data-label="one">1</text>
+<text class="h-diagram-number" x="155" y="141" text-anchor="start" fill="var(--muted)" font-size="15" font-family="var(--font-math)" font-style="normal" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" data-label="minus-two">−2</text>
+<circle cx="177" cy="154" r="70" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" data-radius-circle/>
+<path d="M177 154L233 112" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" data-radius-line/>
+<g data-center-mark>
+<circle cx="177" cy="154" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<text x="186" y="174" text-anchor="start" fill="var(--blue)" font-size="17" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round">C</text>
+</g>
+</svg>
+<div class="h-controls" hidden>
+  <label for="circle-constant">常数项 $m$</label>
+  <input id="circle-constant" type="range" min="1" max="7" step="0.25" value="1">
+  <output for="circle-constant">1</output>
+</div>
+<figcaption><span data-description>距离平方为 4，圆的半径为 2。</span></figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>二次方程整理成 $x^2+y^2+Dx+Ey+F=0$ 后，只有 $D^2+E^2-4F>0$ 时才表示圆。配方给出圆心 $\left(-\frac{D}{2},-\frac{E}{2}\right)$ 和半径 <span class="punctuation-unit">$\frac{\sqrt{D^2+E^2-4F}}{2}$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="09_圆的标准方程.html">← 上一篇 · 圆的标准方程</a>
+  <a class="pager-home" href="../index.html#circles">H 篇目录</a>
+  <a class="pager-next" href="11_由几何条件确定圆.html">下一篇 · 由几何条件确定圆 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个脉冲先到右站，再到左站，两个到达时刻之差能把声源限制在哪里？从声源到两站的距离差出发，可以推出双曲线的方程，并看清该取哪一支。">
+  <title>双曲线的定义与标准方程 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<!-- 来源 10_高中正式内容/G_几何坐标与空间关系/G-17_双曲线/01_双曲线的定义与标准方程.md · SHA-256 b3401a5ad94de1b98bd95cda020397add5c7b02e2d23804b48a1e35dcccddabe -->
+
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#hyperbola">H 篇目录</a>
+  <a class="nav-link" href="17_双曲线的定义与标准方程.html" aria-current="page">定义与方程</a>
+  <a class="nav-link" href="18_双曲线的几何性质.html">几何性质</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 双曲线 · 17</span>
+  <h1>双曲线的定义与标准方程</h1>
+  <p class="lead">一个脉冲先到右站，再到左站，两个到达时刻之差能把声源限制在哪里？从声源到两站的距离差出发，可以推出双曲线的方程，并看清该取哪一支。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="foci">
+  <div class="marker" aria-hidden="true"><span>01</span>距离差</div>
+  <div class="section-body prose">
+<h2>同一个距离差怎样画出两支曲线</h2>
+<p>平面上有两个不同的定点 <span class="punctuation-unit">$F_1,F_2$，</span>称为<strong>焦点</strong>，两焦点间的距离叫作<strong>焦距</strong>，记为 <span class="punctuation-unit">$2c$。</span>动点 $P$ 到两焦点的距离分别为 <span class="punctuation-unit">$r_1,r_2$。</span>当这两段距离之差的绝对值等于常数 <span class="punctuation-unit">$2a$，</span>且 $0\lt 2a\lt 2c$ 时，点 $P$ 的轨迹叫作<strong>双曲线</strong>。</p>
+<div class="formula-card">$$|r_1-r_2|=2a$$</div>
+<p>以两焦点的中点为原点，取 <span class="punctuation-unit">$F_1(-c,0)$、</span><span class="punctuation-unit">$F_2(c,0)$。</span>在右半平面，到左焦点更远，<span class="punctuation-unit">$r_1-r_2=2a$；</span>在左半平面，到右焦点更远，<span class="punctuation-unit">$r_2-r_1=2a$。</span>这两个条件各给出一支。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 350 222" role="img" aria-label="双曲线的两支关于纵轴对称，右支上的 P 到左焦点 F₁ 的距离 r₁ 大于它到右焦点 F₂ 的距离 r₂，P′ 在左支。">
+<!-- Model: a=1.8, b=1.35, c=2.25; right P and its reflection have opposite signed focal differences. -->
+<path d="M10 111 L337 111" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 212 L175 12" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M332 108.4 L337 111 L332 113.6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M172.4 17 L175 12 L177.6 17" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="337" y="128" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="188" y="18" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="158" y="125" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M28.54 203.4 L30.83 201.35 L33.11 199.29 L35.38 197.24 L37.62 195.19 L39.85 193.13 L42.06 191.08 L44.25 189.03 L46.42 186.97 L48.56 184.92 L50.68 182.87 L52.78 180.81 L54.85 178.76 L56.9 176.71 L58.91 174.65 L60.9 172.6 L62.86 170.55 L64.78 168.49 L66.66 166.44 L68.51 164.39 L70.32 162.33 L72.09 160.28 L73.82 158.23 L75.5 156.17 L77.13 154.12 L78.71 152.07 L80.25 150.01 L81.72 147.96 L83.14 145.91 L84.49 143.85 L85.79 141.8 L87.01 139.75 L88.17 137.69 L89.26 135.64 L90.27 133.59 L91.2 131.53 L92.06 129.48 L92.83 127.43 L93.51 125.37 L94.11 123.32 L94.63 121.27 L95.05 119.21 L95.38 117.16 L95.61 115.11 L95.75 113.05 L95.8 111 L95.75 108.95 L95.61 106.89 L95.38 104.84 L95.05 102.79 L94.63 100.73 L94.11 98.68 L93.51 96.63 L92.83 94.57 L92.06 92.52 L91.2 90.47 L90.27 88.41 L89.26 86.36 L88.17 84.31 L87.01 82.25 L85.79 80.2 L84.49 78.15 L83.14 76.09 L81.72 74.04 L80.25 71.99 L78.71 69.93 L77.13 67.88 L75.5 65.83 L73.82 63.77 L72.09 61.72 L70.32 59.67 L68.51 57.61 L66.66 55.56 L64.78 53.51 L62.86 51.45 L60.9 49.4 L58.91 47.35 L56.9 45.29 L54.85 43.24 L52.78 41.19 L50.68 39.13 L48.56 37.08 L46.42 35.03 L44.25 32.97 L42.06 30.92 L39.85 28.87 L37.62 26.81 L35.38 24.76 L33.11 22.71 L30.83 20.65 L28.54 18.6" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321.46 203.4 L319.17 201.35 L316.89 199.29 L314.62 197.24 L312.38 195.19 L310.15 193.13 L307.94 191.08 L305.75 189.03 L303.58 186.97 L301.44 184.92 L299.32 182.87 L297.22 180.81 L295.15 178.76 L293.1 176.71 L291.09 174.65 L289.1 172.6 L287.14 170.55 L285.22 168.49 L283.34 166.44 L281.49 164.39 L279.68 162.33 L277.91 160.28 L276.18 158.23 L274.5 156.17 L272.87 154.12 L271.29 152.07 L269.75 150.01 L268.28 147.96 L266.86 145.91 L265.51 143.85 L264.21 141.8 L262.99 139.75 L261.83 137.69 L260.74 135.64 L259.73 133.59 L258.8 131.53 L257.94 129.48 L257.17 127.43 L256.49 125.37 L255.89 123.32 L255.37 121.27 L254.95 119.21 L254.62 117.16 L254.39 115.11 L254.25 113.05 L254.2 111 L254.25 108.95 L254.39 106.89 L254.62 104.84 L254.95 102.79 L255.37 100.73 L255.89 98.68 L256.49 96.63 L257.17 94.57 L257.94 92.52 L258.8 90.47 L259.73 88.41 L260.74 86.36 L261.83 84.31 L262.99 82.25 L264.21 80.2 L265.51 78.15 L266.86 76.09 L268.28 74.04 L269.75 71.99 L271.29 69.93 L272.87 67.88 L274.5 65.83 L276.18 63.77 L277.91 61.72 L279.68 59.67 L281.49 57.61 L283.34 55.56 L285.22 53.51 L287.14 51.45 L289.1 49.4 L291.09 47.35 L293.1 45.29 L295.15 43.24 L297.22 41.19 L299.32 39.13 L301.44 37.08 L303.58 35.03 L305.75 32.97 L307.94 30.92 L310.15 28.87 L312.38 26.81 L314.62 24.76 L316.89 22.71 L319.17 20.65 L321.46 18.6" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 111 L292.04 46.37" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M274 111 L292.04 46.37" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="76" cy="111" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="76" y="131" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₁</text>
+<circle cx="274" cy="111" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="278" y="131" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₂</text>
+<circle cx="292.04" cy="46.37" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="282.04" y="35.37" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<circle cx="57.96" cy="46.37" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="69.96" y="36.37" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P′</text>
+<text x="163" y="76.38" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">r₁</text>
+<text x="298.02" y="80.69" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">r₂</text>
+</svg>
+<figcaption>点 $P$ 到左焦点的距离较长。把它关于 $y$ 轴对称到左支的 <span class="punctuation-unit">$P'$，</span>两段距离互换，距离差的绝对值相同。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="equation">
+  <div class="marker" aria-hidden="true"><span>02</span>标准方程</div>
+  <div class="section-body prose">
+<h2>从右支的距离条件消去根号</h2>
+<p>设 $P(x,y)$ 在右支。两点间的距离公式给出</p>
+<div class="formula-card">$$\begin{aligned}r_1^2&=(x+c)^2+y^2,\\r_2^2&=(x-c)^2+y^2.\end{aligned}$$</div>
+<p>两式相减，$y^2$ 抵消，得到 <span class="punctuation-unit">$r_1^2-r_2^2=4cx$。</span>再把右支的条件写成 <span class="punctuation-unit">$r_1=r_2+2a$，</span>平方后，两段距离的平方差也可写成</p>
+<div class="formula-card">$$r_1^2-r_2^2=4ar_2+4a^2.$$</div>
+<p>令两个结果相等，同除以 $4$ 再移项，得到 <span class="punctuation-unit">$ar_2=cx-a^2$。</span>将两边平方，把 $r_2^2$ 换回坐标式，就消去了最后一个距离量。</p>
+<div class="formula-card">$$a^2\big[(x-c)^2+y^2\big]=(cx-a^2)^2.$$</div>
+<p>展开两边，约去相同的交叉项 <span class="punctuation-unit">$-2a^2cx$，</span>把含坐标的项移到左边，得到</p>
+<div class="formula-card">$$(c^2-a^2)x^2-a^2y^2=a^2(c^2-a^2).$$</div>
+<p>因为 <span class="punctuation-unit">$c>a>0$，</span>可以取正数 <span class="punctuation-unit">$b$，</span>使 <span class="punctuation-unit">$b^2=c^2-a^2$。</span>两边同除以 <span class="punctuation-unit">$a^2b^2$，</span>得焦点在 $x$ 轴上的<strong>标准方程</strong></p>
+<div class="formula-card">$$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1.$$</div>
+<p>其中 <span class="punctuation-unit">$a,b>0$，</span><span class="punctuation-unit">$c^2=a^2+b^2$。</span>方程中 $x$ 只以平方出现，将右支关于 $y$ 轴对称，就得到同样满足方程的左支。</p>
+  </div>
+</section>
+<section class="section" id="check">
+  <div class="marker" aria-hidden="true"><span>03</span>反向检验</div>
+  <div class="section-body prose">
+<h2>方程上的点是否都满足距离条件</h2>
+<p>推导中用了两次平方，还要检查方程有没有多算点。由 <span class="punctuation-unit">$\frac{x^2}{a^2}=1+\frac{y^2}{b^2}\ge1$，</span>方程上的点只可能在 $x\ge a$ 或 $x\le-a$ 的区域。</p>
+<p>先取 <span class="punctuation-unit">$x\ge a$。</span>将 $y^2=b^2\bigl(\frac{x^2}{a^2}-1\bigr)$ 代入 <span class="punctuation-unit">$r_2^2=(x-c)^2+y^2$，</span>利用 $b^2=c^2-a^2$ 合并同类项，就能配成完全平方。</p>
+<div class="formula-card">$$\begin{aligned}r_2^2&=\frac{c^2x^2}{a^2}-2cx+a^2\\&=\left(\frac{cx}{a}-a\right)^2.\end{aligned}$$</div>
+<p>此时 <span class="punctuation-unit">$\frac{cx}{a}\ge c>a$，</span>开平方时括号内为正。同样整理 <span class="punctuation-unit">$r_1^2$，</span>一次项的符号变为正，于是</p>
+<div class="formula-card">$$r_1=\frac{cx}{a}+a,\qquad r_2=\frac{cx}{a}-a.$$</div>
+<p>两式相减正好得到 <span class="punctuation-unit">$r_1-r_2=2a$。</span>若 <span class="punctuation-unit">$x\le-a$，</span>将点关于 $y$ 轴对称到右支，两个距离互换，便有 <span class="punctuation-unit">$r_2-r_1=2a$。</span>因此方程恰好表示定义中的两支。</p>
+  </div>
+</section>
+<section class="section" id="direction">
+  <div class="marker" aria-hidden="true"><span>04</span>焦点方向</div>
+  <div class="section-body prose">
+<h2>正项指出焦点所在的坐标轴</h2>
+<p>把焦点改为 <span class="punctuation-unit">$F_1(0,-c)$、</span><span class="punctuation-unit">$F_2(0,c)$，</span>两支也随之改为向上、向下张开。交换横纵坐标在推导中的位置，就得到</p>
+<div class="formula-card">$$\frac{y^2}{a^2}-\frac{x^2}{b^2}=1.$$</div>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 305 252" role="img" aria-label="焦点在纵轴上的双曲线，F₁ 在下，F₂ 在上。">
+<!-- Model: y²/a² − x²/b² = 1 with a=1.3, b=1.2. -->
+<path d="M10 126 L292 126" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M152.5 242 L152.5 12" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M287 123.4 L292 126 L287 128.6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M149.9 17 L152.5 12 L155.1 17" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="292" y="143" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="165.5" y="18" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="135.5" y="140" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M68.14 229.89 L70.01 228.1 L71.89 226.33 L73.76 224.57 L75.64 222.82 L77.51 221.08 L79.39 219.35 L81.26 217.63 L83.14 215.93 L85.01 214.24 L86.89 212.56 L88.76 210.9 L90.64 209.26 L92.51 207.63 L94.39 206.03 L96.26 204.44 L98.13 202.87 L100.01 201.33 L101.88 199.8 L103.76 198.31 L105.63 196.84 L107.51 195.4 L109.38 193.99 L111.26 192.61 L113.13 191.26 L115.01 189.95 L116.88 188.68 L118.76 187.45 L120.63 186.27 L122.51 185.13 L124.38 184.04 L126.25 183 L128.13 182.01 L130 181.08 L131.88 180.22 L133.75 179.41 L135.63 178.67 L137.5 178 L139.38 177.4 L141.25 176.88 L143.13 176.43 L145 176.06 L146.88 175.77 L148.75 175.57 L150.63 175.44 L152.5 175.4 L154.37 175.44 L156.25 175.57 L158.12 175.77 L160 176.06 L161.87 176.43 L163.75 176.88 L165.62 177.4 L167.5 178 L169.37 178.67 L171.25 179.41 L173.12 180.22 L175 181.08 L176.87 182.01 L178.75 183 L180.62 184.04 L182.49 185.13 L184.37 186.27 L186.24 187.45 L188.12 188.68 L189.99 189.95 L191.87 191.26 L193.74 192.61 L195.62 193.99 L197.49 195.4 L199.37 196.84 L201.24 198.31 L203.12 199.8 L204.99 201.33 L206.87 202.87 L208.74 204.44 L210.61 206.03 L212.49 207.63 L214.36 209.26 L216.24 210.9 L218.11 212.56 L219.99 214.24 L221.86 215.93 L223.74 217.63 L225.61 219.35 L227.49 221.08 L229.36 222.82 L231.24 224.57 L233.11 226.33 L234.99 228.1 L236.86 229.89" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M68.14 22.11 L70.01 23.9 L71.89 25.67 L73.76 27.43 L75.64 29.18 L77.51 30.92 L79.39 32.65 L81.26 34.37 L83.14 36.07 L85.01 37.76 L86.89 39.44 L88.76 41.1 L90.64 42.74 L92.51 44.37 L94.39 45.97 L96.26 47.56 L98.13 49.13 L100.01 50.67 L101.88 52.2 L103.76 53.69 L105.63 55.16 L107.51 56.6 L109.38 58.01 L111.26 59.39 L113.13 60.74 L115.01 62.05 L116.88 63.32 L118.76 64.55 L120.63 65.73 L122.51 66.87 L124.38 67.96 L126.25 69 L128.13 69.99 L130 70.92 L131.88 71.78 L133.75 72.59 L135.63 73.33 L137.5 74 L139.38 74.6 L141.25 75.12 L143.13 75.57 L145 75.94 L146.88 76.23 L148.75 76.43 L150.63 76.56 L152.5 76.6 L154.37 76.56 L156.25 76.43 L158.12 76.23 L160 75.94 L161.87 75.57 L163.75 75.12 L165.62 74.6 L167.5 74 L169.37 73.33 L171.25 72.59 L173.12 71.78 L175 70.92 L176.87 69.99 L178.75 69 L180.62 67.96 L182.49 66.87 L184.37 65.73 L186.24 64.55 L188.12 63.32 L189.99 62.05 L191.87 60.74 L193.74 59.39 L195.62 58.01 L197.49 56.6 L199.37 55.16 L201.24 53.69 L203.12 52.2 L204.99 50.67 L206.87 49.13 L208.74 47.56 L210.61 45.97 L212.49 44.37 L214.36 42.74 L216.24 41.1 L218.11 39.44 L219.99 37.76 L221.86 36.07 L223.74 34.37 L225.61 32.65 L227.49 30.92 L229.36 29.18 L231.24 27.43 L233.11 25.67 L234.99 23.9 L236.86 22.11" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="152.5" cy="58.77" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="166.5" y="53.77" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₂</text>
+<circle cx="152.5" cy="193.23" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="168.5" y="198.23" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₁</text>
+</svg>
+<figcaption>焦点改在 $y$ 轴上，两支沿这条轴向上、向下张开。</figcaption>
+</figure>
+<p>两种标准方程中，正项的分母都是 <span class="punctuation-unit">$a^2$。</span>正项含 <span class="punctuation-unit">$x^2$，</span>焦点就在 $x$ 轴上；正项含 <span class="punctuation-unit">$y^2$，</span>焦点就在 $y$ 轴上。</p>
+  </div>
+</section>
+<section class="section" id="boundary">
+  <div class="marker" aria-hidden="true"><span>05</span>取值范围</div>
+  <div class="section-body prose">
+<h2>距离差能取多大</h2>
+<p>设两段距离之差的绝对值为 <span class="punctuation-unit">$K$。</span>由 $PF_1\le PF_2+F_1F_2$ 及 <span class="punctuation-unit">$PF_2\le PF_1+F_1F_2$，</span>均可看出，较远的那段比较近的那段至多长一个焦距。因此 <span class="punctuation-unit">$K\le 2c$。</span></p>
+<p>当 $K=0$ 时，到两焦点等距的点都在线段 $F_1F_2$ 的垂直平分线上。当 $K=2c$ 时，一段距离等于另一段加上整个焦距，动点必须和两焦点共线，位于焦点连线段的外侧或端点。</p>
+<div class="h-comparison"><figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 215 112" role="img" aria-label="焦点连线的垂直平分线。">
+<!-- Model: distinct foci at (−1.5,0), (1.5,0). -->
+<path d="M10 56 L205 56" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M107.5 98.6 L107.5 13.4" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M107.5 49.4 L114.1 49.4 L114.1 56" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62.5" cy="56" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="62.5" y="75" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₁</text>
+<circle cx="152.5" cy="56" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="152.5" y="75" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₂</text>
+</svg>
+<figcaption><span class="punctuation-unit">$K=0$，</span>轨迹是垂直平分线。</figcaption>
+</figure><figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 215 112" role="img" aria-label="从两焦点分别向外延伸的两条射线，包含两个焦点。">
+<!-- Model: distinct foci at (−1.5,0), (1.5,0). -->
+<path d="M10 56 L205 56" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62.5 56 L10.9 56" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M15.9 58.6 L10.9 56 L15.9 53.4" fill="none" stroke="var(--blue)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M152.5 56 L204.1 56" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M199.1 53.4 L204.1 56 L199.1 58.6" fill="none" stroke="var(--blue)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62.5" cy="56" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="62.5" y="75" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₁</text>
+<circle cx="152.5" cy="56" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="152.5" y="75" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₂</text>
+</svg>
+<figcaption><span class="punctuation-unit">$K=2c$，</span>轨迹是两条射线。</figcaption>
+</figure></div>
+<p>所以 $0\lt K\lt 2c$ 时才得到双曲线。若 <span class="punctuation-unit">$K>2c$，</span>平面上没有满足条件的点。</p>
+  </div>
+</section>
+<section class="section" id="signal">
+  <div class="marker" aria-hidden="true"><span>06</span>信号定位</div>
+  <div class="section-body prose">
+<h2>由两个接收站的时间差确定声源所在的一支</h2>
+<p>在同一水平面内，两个水下接收站 $F_1,F_2$ 相距 $10$ 千米。声源 $P$ 发出一个脉冲，声音以每秒 $1.5$ 千米匀速沿直线传播。若右站 $F_2$ 比左站 $F_1$ 早 $4$ 秒收到脉冲，声源可能在哪里？</p>
+<p>声音传到左站多用了 $4$ 秒，所以到左站的路程比到右站长 $1.5\times4=6$ 千米，即 <span class="punctuation-unit">$|PF_1|-|PF_2|=6$。</span>取两站中点为原点、从左站指向右站的方向为 $x$ 轴正方向，以千米为单位，则 <span class="punctuation-unit">$F_1(-5,0)$、</span><span class="punctuation-unit">$F_2(5,0)$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 344 248" role="img" aria-label="右站 F₂ 先收到脉冲，声源点 P 在右支。较长的线段 PF₁ 比 PF₂ 长 6 千米。">
+<path d="M 25.7 124 L 318.3 124" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 172 231.8 L 172 16.2" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 313.3 121.6 L 318.3 124.0 L 313.3 126.4" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 169.6 21.2 L 172.0 16.2 L 174.4 21.2" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316.3" y="116" text-anchor="middle" fill="var(--muted)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">x</text>
+<text x="184" y="21.2" text-anchor="middle" fill="var(--muted)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">y</text>
+<path d="M 79.6 230.69 L 82.18 226.7 L 84.67 222.81 L 87.07 219.03 L 89.37 215.35 L 91.58 211.77 L 93.7 208.29 L 95.74 204.89 L 97.7 201.59 L 99.57 198.37 L 101.37 195.23 L 103.09 192.17 L 104.74 189.18 L 106.31 186.26 L 107.81 183.41 L 109.25 180.63 L 110.61 177.9 L 111.91 175.23 L 113.14 172.62 L 114.31 170.07 L 115.42 167.56 L 116.46 165.1 L 117.45 162.68 L 118.37 160.31 L 119.24 157.97 L 120.05 155.67 L 120.8 153.41 L 121.5 151.18 L 122.15 148.98 L 122.74 146.8 L 123.27 144.65 L 123.76 142.52 L 124.19 140.41 L 124.57 138.32 L 124.9 136.25 L 125.17 134.19 L 125.4 132.14 L 125.57 130.09 L 125.7 128.06 L 125.77 126.03 L 125.8 124 L 125.77 121.97 L 125.7 119.94 L 125.57 117.91 L 125.4 115.86 L 125.17 113.81 L 124.9 111.75 L 124.57 109.68 L 124.19 107.59 L 123.76 105.48 L 123.27 103.35 L 122.74 101.2 L 122.15 99.02 L 121.5 96.82 L 120.8 94.59 L 120.05 92.33 L 119.24 90.03 L 118.37 87.69 L 117.45 85.32 L 116.46 82.9 L 115.42 80.44 L 114.31 77.93 L 113.14 75.38 L 111.91 72.77 L 110.61 70.1 L 109.25 67.37 L 107.81 64.59 L 106.31 61.74 L 104.74 58.82 L 103.09 55.83 L 101.37 52.77 L 99.57 49.63 L 97.7 46.41 L 95.74 43.11 L 93.7 39.71 L 91.58 36.23 L 89.37 32.65 L 87.07 28.97 L 84.67 25.19 L 82.18 21.3 L 79.6 17.31" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M 264.4 230.69 L 261.82 226.7 L 259.33 222.81 L 256.93 219.03 L 254.63 215.35 L 252.42 211.77 L 250.3 208.29 L 248.26 204.89 L 246.3 201.59 L 244.43 198.37 L 242.63 195.23 L 240.91 192.17 L 239.26 189.18 L 237.69 186.26 L 236.19 183.41 L 234.75 180.63 L 233.39 177.9 L 232.09 175.23 L 230.86 172.62 L 229.69 170.07 L 228.58 167.56 L 227.54 165.1 L 226.55 162.68 L 225.63 160.31 L 224.76 157.97 L 223.95 155.67 L 223.2 153.41 L 222.5 151.18 L 221.85 148.98 L 221.26 146.8 L 220.73 144.65 L 220.24 142.52 L 219.81 140.41 L 219.43 138.32 L 219.1 136.25 L 218.83 134.19 L 218.6 132.14 L 218.43 130.09 L 218.3 128.06 L 218.23 126.03 L 218.2 124 L 218.23 121.97 L 218.3 119.94 L 218.43 117.91 L 218.6 115.86 L 218.83 113.81 L 219.1 111.75 L 219.43 109.68 L 219.81 107.59 L 220.24 105.48 L 220.73 103.35 L 221.26 101.2 L 221.85 99.02 L 222.5 96.82 L 223.2 94.59 L 223.95 92.33 L 224.76 90.03 L 225.63 87.69 L 226.55 85.32 L 227.54 82.9 L 228.58 80.44 L 229.69 77.93 L 230.86 75.38 L 232.09 72.77 L 233.39 70.1 L 234.75 67.37 L 236.19 64.59 L 237.69 61.74 L 239.26 58.82 L 240.91 55.83 L 242.63 52.77 L 244.43 49.63 L 246.3 46.41 L 248.26 43.11 L 250.3 39.71 L 252.42 36.23 L 254.63 32.65 L 256.93 28.97 L 259.33 25.19 L 261.82 21.3 L 264.4 17.31" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 95 124 L 229.75 77.8" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 249 124 L 229.75 77.8" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95.0" cy="124.0" r="3.4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="89" y="144" text-anchor="middle" fill="var(--amber)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">F₁</text>
+<circle cx="249.0" cy="124.0" r="3.4" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="256" y="145" text-anchor="middle" fill="var(--green)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">F₂</text>
+<circle cx="229.75" cy="77.8" r="3.4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="225.75" y="63.8" text-anchor="middle" fill="var(--blue)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">P</text>
+<text x="163" y="142" text-anchor="middle" fill="var(--muted)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">O</text>
+</svg>
+<figcaption>蓝色右支上的点都离 $F_2$ 更近。虚线左支对应左站先收到脉冲的情形。</figcaption>
+</figure>
+<p>距离差给出 <span class="punctuation-unit">$2a=6$，</span>两站间距给出 <span class="punctuation-unit">$2c=10$。</span>于是 <span class="punctuation-unit">$a=3$、</span><span class="punctuation-unit">$c=5$，</span>再由 $b^2=c^2-a^2=16$ 得到</p>
+<div class="formula-card">$$\frac{x^2}{9}-\frac{y^2}{16}=1,\qquad x\ge3.$$</div>
+<p>方程给出了左右两支，先收到脉冲的是右站，所以只取靠近右站的那一支。若只知道两站相差 $4$ 秒，却不知道哪站先收到，则两支上的点都符合观测。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>07</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>双曲线固定了到两焦点的距离差的绝对值。已知哪一段更长，就能确定相应的一支。标准方程中的正项指出焦点轴，$2a$ 给出距离差的绝对值，$c^2=a^2+b^2$ 决定半焦距。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../H-04_椭圆/16_椭圆的几何性质.html">← 上一篇 · 椭圆的几何性质</a>
+  <a class="pager-home" href="../index.html#hyperbola">H 篇目录</a>
+  <a class="pager-next" href="18_双曲线的几何性质.html">下一篇 · 双曲线的几何性质 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

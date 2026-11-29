@@ -1,0 +1,150 @@
+/* 平面解析几何：正文版式由 learning-page-system.css 提供。 */
+.h-article .section-body { line-break: strict; }
+.h-article .punctuation-unit { white-space: nowrap; }
+.h-article .summary-panel p { margin: 0; }
+.h-article .formula-card { text-align: center; }
+.h-article mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.h-article mjx-container[jax="CHTML"] mjx-mo > mjx-c.mjx-c2225::before,
+.h-article mjx-container[jax="CHTML"] mjx-mo > mjx-c.mjx-c2226::before {
+  transform: skewX(-20deg);
+  transform-origin: center;
+}
+
+/* Geometry in SVG user units; line weights stay legible when comparison plots shrink. */
+.h-figure {
+  --h-plot-paper: var(--soft);
+  --h-axis-width: 1.2px;
+  --h-grid-width: .75px;
+  --h-guide-width: 1.5px;
+  --h-curve-width: 2.65px;
+  --h-emphasis-width: 3.2px;
+  min-width: 0;
+  margin: 1.55rem 0;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+.h-plot {
+  display: block;
+  width: 100%;
+  max-width: 31rem;
+  height: auto;
+  margin-inline: auto;
+}
+.h-plot,
+.h-figure .conic-graph,
+.h-figure [data-cone] {
+  background-color: var(--h-plot-paper);
+  border-radius: var(--radius-sm);
+}
+.h-plot :is(path, line, polyline, polygon, ellipse, circle),
+.conic-graph :is(path, circle) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.h-plot text,
+.conic-graph text {
+  font-family: var(--font-math);
+  paint-order: stroke;
+  stroke: var(--h-plot-paper);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.h-plot .h-diagram-note {
+  font-family: var(--font-sans);
+  font-style: normal;
+}
+.h-plot .h-diagram-number { font-style: normal; }
+.h-figure > figcaption,
+.h-figure > .conic-note {
+  margin: .8rem 0 0;
+  padding: .7rem .2rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  font-size: .94rem;
+  line-height: 1.65;
+  text-align: start;
+}
+.h-figure [hidden] { display: none !important; }
+.h-figure :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.h-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem 1rem;
+  margin-top: .9rem;
+}
+.h-figure button {
+  min-height: 44px;
+  padding: .4rem .9rem;
+  color: var(--blue-deep);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  cursor: pointer;
+}
+.h-figure button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+.h-figure input[type="range"] {
+  width: min(12rem, 100%);
+  min-height: 44px;
+  max-width: 100%;
+  accent-color: var(--blue);
+  vertical-align: middle;
+}
+.h-figure output { font-variant-numeric: tabular-nums; }
+.h-figure .h-controls label { font-weight: 650; }
+.h-point-handle { cursor: grab; touch-action: none; }
+.h-point-handle:active { cursor: grabbing; }
+.h-axis { fill: none; stroke: var(--muted); stroke-width: var(--h-axis-width); }
+.h-tick { font: 13px var(--font-math); }
+.h-tick:not([fill]), .h-axis-name:not([fill]) { fill: var(--muted); }
+.h-axis-name, .h-point-label { font: italic 16px var(--font-math); }
+.h-point-label { paint-order: stroke; stroke: var(--h-plot-paper); stroke-width: 2.5px; stroke-linejoin: round; }
+
+.h-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.55rem;
+}
+.h-comparison .h-figure { display: flex; flex-direction: column; margin: 0; }
+.h-comparison .h-figure > figcaption { margin-top: auto; }
+.h-comparison .h-figure > .h-plot { margin-bottom: .7rem; }
+.h-comparison .h-plot { max-width: 16rem; }
+
+/* A coordinate unit occupies the same screen distance in every gridded diagram. */
+.h-article {
+  --h-grid-cell: min(42px, calc((100vw - 4rem) / 11));
+}
+.h-grid-plot,
+.h-grid-comparison .h-grid-plot {
+  width: calc(var(--h-grid-cell) * var(--h-view-width) / var(--h-unit));
+  max-width: 100%;
+}
+.h-grid-lines {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: var(--h-grid-width);
+  pointer-events: none;
+}
+.h-grid-plot text { font-size: calc(var(--h-unit) * .43px); }
+.h-grid-comparison {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--h-grid-cell) * 8.5 + 3rem)), 1fr));
+}
+@media (max-width: 480px) {
+  .h-grid-plot text { font-size: calc(var(--h-unit) * .5px); }
+}
+@media (max-width: 640px) {
+  .h-figure { padding: .65rem .45rem .9rem; }
+}
+@media print {
+  .h-figure { break-inside: avoid; }
+  .h-figure .h-controls, .h-figure button, .h-figure input[type="range"] { display: none !important; }
+}

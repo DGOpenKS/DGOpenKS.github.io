@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="直线穿过圆时，怎样求出圆内那一段的长度？直线与圆相切时，又怎样求出它的方程？这两个问题都可以从圆心向直线作垂线来解决。">
+  <title>圆的弦长与切线 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#circles">H 篇目录</a>
+  <a class="nav-link" href="09_圆的标准方程.html">标准方程</a>
+  <a class="nav-link" href="10_圆的一般方程.html">一般方程</a>
+  <a class="nav-link" href="11_由几何条件确定圆.html">三点定圆</a>
+  <a class="nav-link" href="12_直线与圆的位置关系.html">直线与圆</a>
+  <a class="nav-link" href="13_圆的弦长与切线.html" aria-current="page">弦长与切线</a>
+  <a class="nav-link" href="14_两圆的位置关系与公共弦.html">两圆与公共弦</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 圆的方程与位置关系 · 13</span>
+  <h1>圆的弦长与切线</h1>
+  <p class="lead">直线穿过圆时，怎样求出圆内那一段的长度？直线与圆相切时，又怎样求出它的方程？这两个问题都可以从圆心向直线作垂线来解决。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="half-chord">
+  <div class="marker" aria-hidden="true"><span>01</span>弦长</div>
+  <div class="section-body prose">
+<h2>从半条弦求整条弦的长度</h2>
+<p>一条直线与圆交于不同的两点 <span class="punctuation-unit">$A,B$，</span>线段 $AB$ 就是这个圆的一条<strong>弦</strong>。设半径为 <span class="punctuation-unit">$r$，</span>圆心 $O$ 到直线的距离为 <span class="punctuation-unit">$d$。</span>当 $0\lt d\lt r$ 时，从 $O$ 向弦所在的直线作垂线，垂足为 <span class="punctuation-unit">$H$。</span></p>
+<p>因为 <span class="punctuation-unit">$OA=OB=r$，</span>圆心在 $AB$ 的垂直平分线上，所以垂足 $H$ 同时也是弦的中点。在直角三角形 $OHA$ 中，用斜边 $OA$ 的平方减去 $OH$ 的平方，就得到 <span class="punctuation-unit">$AH^2=r^2-d^2$。</span>取正的平方根，再把半弦长加倍，得到</p>
+<div class="formula-card">$$|AB|=2AH=2\sqrt{r^2-d^2}$$</div>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 360 211" role="img" aria-label="圆心 O 向弦 AB 作垂线，垂足 H 是中点。直角三角形 OHA 的斜边 OA 为半径 r，直角边 OH 长 d。">
+<circle cx="181" cy="107" r="82.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M63 151 L297 151" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="5 4" fill="none"/>
+<path d="M181 107 L250.2 151" stroke="var(--blue)" stroke-width="var(--h-guide-width)" fill="none"/>
+<path d="M181 107 L111.8 151" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M181 107 L181 151" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M111.8 151 L250.2 151" stroke="var(--amber)" stroke-width="var(--h-emphasis-width)" fill="none"/>
+<path d="M181 143 L173 143 L173 151" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="181" cy="107" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="181" cy="151" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="111.805" cy="151" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="250.195" cy="151" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="181" y="97" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<text x="181" y="173" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">H</text>
+<text x="98.805" y="168" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A</text>
+<text x="262.195" y="168" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="143" y="122" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">r</text>
+<text x="190" y="134" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">d</text>
+<text x="304" y="146" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ℓ</text>
+</svg>
+<figcaption>在直角三角形 $OHA$ 中，$OA$ 是半径，$OH$ 是圆心到直线的距离，$AH$ 是半条弦。</figcaption>
+</figure>
+<p>当直线经过圆心时，<span class="punctuation-unit">$d=0$，</span>弦就是直径。把 $d=0$ 代入同一公式，弦长恰好是 <span class="punctuation-unit">$2r$。</span></p>
+  </div>
+</section>
+<section class="section" id="chord-example">
+  <div class="marker" aria-hidden="true"><span>02</span>弦长计算</div>
+  <div class="section-body prose">
+<h2>由圆和直线的方程求弦长</h2>
+<p>圆 $(x-1)^2+(y-1)^2=2$ 的圆心是 <span class="punctuation-unit">$O(1,1)$，</span>半径是 <span class="punctuation-unit">$\sqrt2$。</span>要算它被直线 $\ell$ 截得的弦有多长，先从直线方程 $3x+4y-2=0$ 求圆心到直线的距离。将圆心坐标代入点到直线的距离公式，得</p>
+<div class="formula-card">$$OH=\frac{|3+4-2|}{\sqrt{3^2+4^2}}=1$$</div>
+<p>因为 <span class="punctuation-unit">$1\lt\sqrt2$，</span>直线与圆有两个交点。半弦长是 <span class="punctuation-unit">$AH=\sqrt{2-1^2}=1$，</span>所以整条弦长为 <span class="punctuation-unit">$2$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 358; --h-unit: 56" viewBox="0 0 358 240" role="img" aria-label="圆心 O(1,1)，半径为根号二。斜弦 AB 所在的直线是 3x+4y−2=0，垂足 H 位于 A、B 中点，OH 长 1。">
+<path class="h-grid-lines" d="M71 21V222 M127 21V222 M183 21V222 M239 21V222 M295 21V222
+    M30 62H325 M30 118H325 M30 174H325"/>
+<path d="M30 174 L325 174" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M319 171.5 L325 174 L319 176.5" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M127 222 L127 21" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M124.5 27 L127 21 L129.5 27" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<text x="338" y="179" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="145" y="30" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<circle cx="183" cy="118" r="79.196" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M54.2 91.4 L227.8 221.6" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="5 4" fill="none"/>
+<path d="M183 118 L104.6 129.2" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M183 118 L149.4 162.8" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M104.6 129.2 L194.2 196.4" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M143.8 158.6 L148 153 L153.6 157.2" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="183" cy="118" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="104.6" cy="129.2" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="194.2" cy="196.4" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="149.4" cy="162.8" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="163" y="103" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O(1, 1)</text>
+<text x="89.6" y="97.2" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A</text>
+<text x="190" y="229" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="183" y="168" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">H</text>
+<text x="143.8" y="113.6" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">r</text>
+<text class="h-diagram-number" x="103" y="168" text-anchor="end" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="238" y="219" text-anchor="middle" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ℓ</text>
+</svg>
+<figcaption>蓝色线段是半径，<span class="punctuation-unit">$r=|OA|=\sqrt2$。</span>垂线段 $OH$ 长 <span class="punctuation-unit">$1$。</span>由它们先算出 <span class="punctuation-unit">$AH$，</span>再得到整条弦 $AB$ 的长度。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="at-point">
+  <div class="marker" aria-hidden="true"><span>03</span>已知切点</div>
+  <div class="section-body prose">
+<h2>半径决定圆上一点的切线方向</h2>
+<p>在单位圆 $x^2+y^2=1$ 上取点 <span class="punctuation-unit">$T\bigl(-\frac35,\frac45\bigr)$。</span>过 $T$ 的切线垂直于半径 <span class="punctuation-unit">$OT$，</span>所以半径向量 $\overrightarrow{OT}$ 就是切线的一个法向量。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 310 238" role="img" aria-label="单位圆在 T 处的半径 OT 与经过 T、Q 的切线垂直。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 132H286m-5 -3 5 3 -5 3 M148 226V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="297" y="138" text-anchor="middle" font-size="16" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">x</text>
+<text x="158" y="15" text-anchor="middle" font-size="16" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">y</text>
+<circle cx="148" cy="132" r="78" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M148 132 L101.2 69.6" fill="none" stroke="var(--green)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M23.2 128.1 L185.44 6.42" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M105.88 75.84 L112.12 71.16 L107.44 64.92" fill="none" stroke="var(--ink)" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="148" cy="132" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="159" y="151" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">O</text>
+<circle cx="101.2" cy="69.6" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="90.2" y="60.6" text-anchor="middle" font-size="16" fill="var(--green)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">T</text>
+<circle cx="171.4" cy="16.95" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="187.4" y="25.95" text-anchor="middle" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">Q</text>
+</g></svg>
+<figcaption>固定切点 $T$ 后，直线 $TQ$ 的法向量可直接从半径 $OT$ 读出。</figcaption>
+</figure>
+<p>设切线上任意一点为 <span class="punctuation-unit">$Q(x,y)$。</span>由 <span class="punctuation-unit">$\overrightarrow{OT}\cdot\overrightarrow{TQ}=0$，</span>两向量对应坐标相乘并相加，得到</p>
+<div class="formula-card">$$-\frac35\left(x+\frac35\right)+\frac45\left(y-\frac45\right)=0.$$</div>
+<p>展开后，两项常数之和是 <span class="punctuation-unit">$-1$。</span>两边乘以 <span class="punctuation-unit">$5$，</span>切线的方程便是 <span class="punctuation-unit">$-3x+4y=5$。</span>由此也可看出，给定圆上的切点，切线只有一条。</p>
+  </div>
+</section>
+<section class="section" id="tangents">
+  <div class="marker" aria-hidden="true"><span>04</span>切线</div>
+  <div class="section-body prose">
+<h2>求经过圆外一点的两条切线</h2>
+<p>当圆心到直线的距离等于半径时，垂足就是唯一的公共点，即切点。经过切点的半径与切线垂直。反过来，在圆上一点作垂直于该点半径的直线，就得到过这一点的切线。</p>
+<p>例如，从圆外的点 $P(1,2)$ 向单位圆 $x^2+y^2=1$ 引切线。先看竖直线 <span class="punctuation-unit">$x=1$。</span>它经过 <span class="punctuation-unit">$P$，</span>原点 $O$ 到它的距离等于半径 <span class="punctuation-unit">$1$，</span>所以它是一条切线，切点为 <span class="punctuation-unit">$T_1(1,0)$。</span></p>
+<p>其余过 $P$ 的直线都有斜率，可写成 <span class="punctuation-unit">$y-2=k(x-1)$。</span>移项得到 <span class="punctuation-unit">$kx-y+2-k=0$。</span>要使直线与圆相切，圆心到它的距离必须等于 <span class="punctuation-unit">$1$，</span>即</p>
+<div class="formula-card">$$\frac{|2-k|}{\sqrt{k^2+1}}=1$$</div>
+<p>两边都非负，平方得 <span class="punctuation-unit">$(2-k)^2=k^2+1$。</span>展开后两边的 $k^2$ 抵消，余下 <span class="punctuation-unit">$4-4k=1$，</span>解得 <span class="punctuation-unit">$k=\tfrac34$。</span>代回点斜式，另一条切线的方程为</p>
+<div class="formula-card">$$y=\tfrac34x+\tfrac54$$</div>
+<p>过 $O$ 且垂直于这条切线的直线是 <span class="punctuation-unit">$y=-\tfrac43x$。</span>联立两式求得切点 <span class="punctuation-unit">$T_2(-\tfrac35,\tfrac45)$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 354; --h-unit: 59" viewBox="0 0 354 254" role="img" aria-label="单位圆外的点 P(1,2) 连到切点 T₁(1,0) 和 T₂(−3/5,4/5)。两条棕色切线各垂直于对应的半径。">
+<path class="h-grid-lines" d="M51 19V240 M110 19V240 M169 19V240 M228 19V240 M287 19V240
+    M44 47H318 M44 106H318 M44 165H318 M44 224H318"/>
+<path d="M44 165 L318 165" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M312 162.5 L318 165 L312 167.5" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M169 240 L169 19" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M166.5 25 L169 19 L171.5 25" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<text x="333" y="170" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="186" y="33" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<circle cx="169" cy="165" r="59.000" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M228 21 L228 234" stroke="var(--amber)" stroke-width="2.1" fill="none"/>
+<path d="M48.05 181.96 L258.68 23.99" stroke="var(--amber)" stroke-width="2.1" fill="none"/>
+<path d="M169 165 L228 165" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M169 165 L133.6 117.8" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M228 157 L220 157 L220 165" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<path d="M140 113 L144.8 119.4 L138.4 124.2" stroke="var(--muted)" stroke-width="var(--h-axis-width)" fill="none"/>
+<circle cx="169" cy="165" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="228" cy="47" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="228" cy="165" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="133.6" cy="117.8" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="244" y="69" text-anchor="start" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P(1, 2)</text>
+<text x="237" y="212" text-anchor="start" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">T₁(1, 0)</text>
+<text x="124.6" y="109.8" text-anchor="end" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">T₂</text>
+<text x="160" y="193" text-anchor="end" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+</svg>
+<figcaption>竖直切线经过 <span class="punctuation-unit">$T_1(1,0)$。</span>斜切线经过 <span class="punctuation-unit">$T_2(-\tfrac35,\tfrac45)$。</span>两条蓝色半径都与各自的切线垂直。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>圆心到弦的垂线平分弦。已知半径 $r$ 和圆心到弦所在直线的距离 <span class="punctuation-unit">$d$，</span>弦长就是 <span class="punctuation-unit">$2\sqrt{r^2-d^2}$。</span>当 $d=r$ 时，垂足成为切点。求经过圆外一点的切线，可以用这个距离条件确定斜率，并单独检查竖直线。给定切点时，经过该点的半径直接给出切线的法向量。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="12_直线与圆的位置关系.html">← 上一篇 · 直线与圆的位置关系</a>
+  <a class="pager-home" href="../index.html#circles">H 篇目录</a>
+  <a class="pager-next" href="14_两圆的位置关系与公共弦.html">下一篇 · 两圆的位置关系与公共弦 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

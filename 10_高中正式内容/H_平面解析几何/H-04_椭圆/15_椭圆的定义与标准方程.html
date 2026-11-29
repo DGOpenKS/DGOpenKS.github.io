@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一根拉紧的绳能画出椭圆。笔尖到两个定点的距离之和保持不变，把这两段距离写成坐标式，就能推导出椭圆的标准方程。">
+  <title>椭圆的定义与标准方程 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<!-- Source: 10_高中正式内容/G_几何坐标与空间关系/G-16_椭圆/01_椭圆的定义与标准方程.md; SHA256: a2fbca312a1f152c0007ff36b1277fbac4d39249721f41882af4519a921cc711 -->
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#ellipse">H 篇目录</a>
+  <a class="nav-link" href="15_椭圆的定义与标准方程.html" aria-current="page">定义与方程</a>
+  <a class="nav-link" href="16_椭圆的几何性质.html">几何性质</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 椭圆 · 15</span>
+  <h1>椭圆的定义与标准方程</h1>
+  <p class="lead">一根拉紧的绳能画出椭圆。笔尖到两个定点的距离之和保持不变，把这两段距离写成坐标式，就能推导出椭圆的标准方程。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="foci">
+  <div class="marker" aria-hidden="true"><span>01</span>焦点</div>
+  <div class="section-body prose">
+<h2>椭圆上的点到两个焦点的距离之和固定</h2>
+<p>把一根绳的两端固定在两个不同的点 $F_1,F_2$ 上，绳长超过两点间的距离。用笔尖 $P$ 把绳拉紧，沿纸面移动。笔尖靠近一个定点时，到另一个定点的那段绳就变长，两段绳的总长始终相同。</p>
+<p>这样的点 $P$ 的轨迹叫作<strong>椭圆</strong>，两个定点叫作<strong>焦点</strong>。把绳长记为 <span class="punctuation-unit">$2a$，</span>两焦点之间的距离叫作<strong>焦距</strong>，记为 <span class="punctuation-unit">$2c$。</span>椭圆的定义可以写成</p>
+<div class="formula-card">$$|PF_1|+|PF_2|=2a,\qquad a>c>0.$$</div>
+<p>图中绳长为 <span class="punctuation-unit">$10$，</span>两焦点相距 <span class="punctuation-unit">$8$。</span>拖动点 $P$ 或移动滑杆，可以看到同一个和怎样由两段不同的长度组成。</p>
+<figure class="h-figure" id="string-model">
+<svg class="h-plot" viewBox="0 0 344 226" role="img" aria-label="椭圆上的点 P 与两个焦点 F₁、F₂ 相连。移动 P 时，两条线段的长度之和保持为 10。">
+<line x1="13.6" y1="117" x2="330.4" y2="117" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="172" y1="220.2" x2="172" y2="13.8" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M324.4 114.2L330.4 117L324.4 119.8M169.2 19.8L172 13.8L174.8 19.8" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="328.4" y="108" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >x</text>
+<text x="184" y="21.8" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >y</text>
+<ellipse cx="172" cy="117" rx="120" ry="72" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="76" y1="117" x2="232" y2="54.65" stroke="var(--green)" stroke-width="var(--h-curve-width)" id="leg-left"/>
+<line x1="268" y1="117" x2="232" y2="54.65" stroke="var(--amber)" stroke-width="var(--h-curve-width)" id="leg-right"/>
+<circle cx="76" cy="117" r="3.8" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="86" y="141" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--green)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" data-label="left-focus">F₁</text>
+<circle cx="268" cy="117" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="258" y="141" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" data-label="right-focus">F₂</text>
+<text x="164" y="134" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" data-label="origin">O</text>
+<g id="moving-point" class="h-point-handle" transform="translate(232 54.65)"><circle r="18" fill="transparent"/><circle r="6.2" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.8"/><text text-anchor="start" id="moving-label" x="10" y="-8" fill="var(--blue)" class="h-point-label">P</text></g>
+</svg>
+<div class="h-controls"><label for="point-position">移动点 $P$</label><input id="point-position" type="range" min="0" max="359" value="60" aria-describedby="distance-caption"></div>
+<figcaption id="distance-caption">绿色线段 $PF_1$ 与橙色线段 $PF_2$ 的长度之和为 <span class="punctuation-unit"><output id="string-sum" for="point-position">7.00 + 3.00 = 10</output>。</span></figcaption>
+</figure>
+<p>绳长必须大于焦距。两段距离之和至少等于 <span class="punctuation-unit">$|F_1F_2|$。</span>当绳长恰好等于焦距时，笔尖只能落在线段 $F_1F_2$ 上，包括两个端点。绳长再短，就没有满足条件的点了。</p>
+  </div>
+</section>
+<section class="section" id="equation">
+  <div class="marker" aria-hidden="true"><span>02</span>标准方程</div>
+  <div class="section-body prose">
+<h2>把两段距离写成坐标式</h2>
+<p>沿用上图，以两焦点的中点 $O$ 为原点，以焦点连线为 $x$ 轴。于是 <span class="punctuation-unit">$F_1(-c,0)$、</span><span class="punctuation-unit">$F_2(c,0)$。</span>设笔尖的坐标为 <span class="punctuation-unit">$P(x,y)$，</span>把 $|PF_1|,|PF_2|$ 分别记为 <span class="punctuation-unit">$r_1,r_2$。</span>两点间的距离公式给出</p>
+<div class="formula-card">$$\begin{aligned}r_1&=\sqrt{(x+c)^2+y^2},\\r_2&=\sqrt{(x-c)^2+y^2}.\end{aligned}$$</div>
+<p>要消去根式，先求 <span class="punctuation-unit">$r_1^2-r_2^2$。</span>两个平方中都有 <span class="punctuation-unit">$y^2$，</span>相减后它们抵消，留下</p>
+<div class="formula-card">$$\begin{aligned}r_1^2-r_2^2&=(x+c)^2-(x-c)^2\\&=4cx.\end{aligned}$$</div>
+<p>再从绳长 $r_1+r_2=2a$ 得到 <span class="punctuation-unit">$r_1=2a-r_2$。</span>用它计算同一个平方差，又有</p>
+<div class="formula-card">$$\begin{aligned}r_1^2-r_2^2&=(2a-r_2)^2-r_2^2\\&=4a^2-4ar_2.\end{aligned}$$</div>
+<p>令两个结果相等，整理得 <span class="punctuation-unit">$ar_2=a^2-cx$。</span>现在只剩一个根式。两边平方，代入 <span class="punctuation-unit">$r_2^2=(x-c)^2+y^2$，</span>得到</p>
+<div class="formula-card">$$a^2\big[(x-c)^2+y^2\big]=(a^2-cx)^2.$$</div>
+<p>展开两边，都有一项 <span class="punctuation-unit">$-2a^2cx$。</span>消去这一项，再把含 $x^2,y^2$ 的项移到左边，得到</p>
+<div class="formula-card">$$(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2).$$</div>
+<p>因为 <span class="punctuation-unit">$a>c>0$，</span>可以取 <span class="punctuation-unit">$b=\sqrt{a^2-c^2}$。</span>把 $a^2-c^2$ 换成 <span class="punctuation-unit">$b^2$，</span>两边同除以 <span class="punctuation-unit">$a^2b^2$，</span>就得到焦点在 $x$ 轴上的<strong>椭圆标准方程</strong></p>
+<div class="formula-card">$$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad a>b>0.$$</div>
+  </div>
+</section>
+<section class="section" id="distance-check">
+  <div class="marker" aria-hidden="true"><span>03</span>距离检验</div>
+  <div class="section-body prose">
+<h2>方程上的点都能使两段距离相加得到绳长</h2>
+<p>推导中两边都平方过。要确认方程恰好表示椭圆，还要把方程上的点代回原来的距离条件。</p>
+<p>由标准方程，<span class="punctuation-unit">$|x|\le a$，</span>并且 <span class="punctuation-unit">$y^2=b^2\left(1-\frac{x^2}{a^2}\right)$。</span>把它代入 <span class="punctuation-unit">$r_2^2=(x-c)^2+y^2$，</span>再用 $b^2=a^2-c^2$ 合并同类项，就得到一个完全平方：</p>
+<div class="formula-card">$$\begin{aligned}
+r_2^2&=(x-c)^2+b^2\left(1-\frac{x^2}{a^2}\right)\\
+&=a^2-2cx+\frac{c^2x^2}{a^2}\\
+&=\left(a-\frac{cx}{a}\right)^2.
+\end{aligned}$$</div>
+<p>因为 <span class="punctuation-unit">$\left|\frac{cx}{a}\right|\le c\lt a$，</span>所以 $a-\frac{cx}{a}$ 和 $a+\frac{cx}{a}$ 都是正数。取正平方根，并对 $r_1$ 作同样的计算，得到</p>
+<div class="formula-card">$$r_1=a+\frac{cx}{a},\qquad r_2=a-\frac{cx}{a}.$$</div>
+<p>两式相加，含 $x$ 的两项正好抵消，距离和就是 <span class="punctuation-unit">$2a$。</span>因此方程上的每个点都满足椭圆的定义。</p>
+  </div>
+</section>
+<section class="section" id="vertical">
+  <div class="marker" aria-hidden="true"><span>04</span>焦点方向</div>
+  <div class="section-body prose">
+<h2>焦点所在的轴决定较大分母的位置</h2>
+<p>如果两焦点分别在 $F_1(0,-c)$ 和 <span class="punctuation-unit">$F_2(0,c)$，</span>焦点连线就成了 $y$ 轴。前面的距离和不变，把推导中的 $x,y$ 互换便得到</p>
+<div class="formula-card">$$\frac{x^2}{b^2}+\frac{y^2}{a^2}=1,\qquad a>b>0.$$</div>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 320 246" role="img" aria-label="焦点 F₁ 和 F₂ 位于 y 轴上。椭圆沿纵轴伸展。">
+<line x1="26.8" y1="125" x2="293.2" y2="125" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="160" y1="236.93" x2="160" y2="13.08" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M287.2 122.2L293.2 125L287.2 127.8M157.2 19.08L160 13.08L162.8 19.08" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="291.2" y="116" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >x</text>
+<text x="170" y="21.08" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >y</text>
+<ellipse cx="160" cy="125" rx="55.5" ry="92.5" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<text x="150" y="140" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >O</text>
+<circle cx="160" cy="199" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="169" y="204" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₁</text>
+<circle cx="160" cy="51" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="169" y="58" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₂</text>
+</svg>
+<figcaption>较大的分母在 $y^2$ 下方，两焦点排列在纵轴上。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>两焦点相距 <span class="punctuation-unit">$2c$，</span>到它们的距离和恒为 <span class="punctuation-unit">$2a$，</span>且 <span class="punctuation-unit">$a>c>0$，</span>这样的点组成椭圆。标准方程中的两个分母满足 <span class="punctuation-unit">$b^2=a^2-c^2$。</span>较大的分母 $a^2$ 在哪一个坐标项下，焦点就在哪一条轴上。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../H-03_圆的方程与位置关系/14_两圆的位置关系与公共弦.html">← 上一篇 · 两圆的位置关系与公共弦</a>
+  <a class="pager-home" href="../index.html#ellipse">H 篇目录</a>
+  <a class="pager-next" href="16_椭圆的几何性质.html">下一篇 · 椭圆的几何性质 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+<script src="../assets/plot-labels.js"></script>
+<script>
+(() => {
+  const figure = document.getElementById('string-model');
+  const svg = figure.querySelector('svg');
+  const curve = svg.querySelector('ellipse');
+  const handle = document.getElementById('moving-point');
+  const slider = document.getElementById('point-position');
+  const label = document.getElementById('moving-label');
+  const leftLeg = document.getElementById('leg-left');
+  const rightLeg = document.getElementById('leg-right');
+  const sum = document.getElementById('string-sum');
+  const cx = curve.cx.baseVal.value;
+  const cy = curve.cy.baseVal.value;
+  const rx = curve.rx.baseVal.value;
+  const ry = curve.ry.baseVal.value;
+  const units = rx / 5;
+  const {around, place} = window.HPlotLabels;
+  const leftFocus = svg.querySelector('[data-label="left-focus"]');
+  const rightFocus = svg.querySelector('[data-label="right-focus"]');
+  const origin = svg.querySelector('[data-label="origin"]');
+  let activePointer = null;
+
+  function show(degrees) {
+    const angle = degrees * Math.PI / 180;
+    const x = cx + rx * Math.cos(angle);
+    const y = cy - ry * Math.sin(angle);
+    handle.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+    for (const leg of [leftLeg, rightLeg]) {
+      leg.setAttribute('x2', x);
+      leg.setAttribute('y2', y);
+    }
+    const above = y <= cy;
+    const side = x >= cx ? 1 : -1;
+    const focusY = cy + (above ? 25 : -12);
+    place(svg, [
+      {label, candidates: [[10 * side, above ? -8 : 17, side > 0 ? 'start' : 'end'], ...around(0, 0, 10, 22), ...around(0, 0, 16, 28)]},
+      {label: leftFocus, candidates: [[leftLeg.x1.baseVal.value, focusY, 'middle'], ...around(leftLeg.x1.baseVal.value, cy, 10, 24), ...around(leftLeg.x1.baseVal.value, cy, 16, 31)]},
+      {label: rightFocus, candidates: [[rightLeg.x1.baseVal.value, focusY, 'middle'], ...around(rightLeg.x1.baseVal.value, cy, 10, 24), ...around(rightLeg.x1.baseVal.value, cy, 16, 31)]},
+      {label: origin, candidates: [[cx - 8, cy + 17, 'end'], ...around(cx, cy)]}
+    ]);
+    const distance = leg => (Math.hypot(x - leg.x1.baseVal.value, y - cy) / units).toFixed(2);
+    const left = distance(leftLeg);
+    const right = distance(rightLeg);
+    sum.value = left + ' + ' + right + ' = 10';
+    slider.setAttribute('aria-valuetext', '到左焦点的距离约为 ' + left + '，到右焦点的距离约为 ' + right + '，距离和为 10');
+  }
+
+  function drag(event) {
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const dx = (local.x - cx) / rx;
+    const dy = (cy - local.y) / ry;
+    if (Math.hypot(dx, dy) < 0.01) return;
+    const degrees = (Math.round(Math.atan2(dy, dx) * 180 / Math.PI) + 360) % 360;
+    slider.value = degrees;
+    show(degrees);
+  }
+
+  slider.addEventListener('input', () => show(Number(slider.value)));
+  handle.addEventListener('pointerdown', event => {
+    if (activePointer !== null || event.button !== 0) return;
+    activePointer = event.pointerId;
+    handle.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  handle.addEventListener('pointermove', event => {
+    if (activePointer === event.pointerId) drag(event);
+  });
+  handle.addEventListener('lostpointercapture', () => { activePointer = null; });
+  show(Number(slider.value));
+})();
+</script>
+</body>
+</html>

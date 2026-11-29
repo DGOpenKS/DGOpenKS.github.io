@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="过同一个点可以画出许多条直线。倾斜角用角度区分它们的方向，斜率用横、纵坐标的改变量描述同一个方向。">
+  <title>直线的倾斜角与斜率 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="module" src="../assets/inclination.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#lines">H 篇目录</a>
+  <a class="nav-link" href="01_坐标、方程与图形.html">点与方程</a>
+  <a class="nav-link" href="02_直线的倾斜角与斜率.html" aria-current="page">倾斜角与斜率</a>
+  <a class="nav-link" href="03_用斜率判断平行与垂直.html">平行与垂直</a>
+  <a class="nav-link" href="04_点斜式与斜截式.html">点斜式与斜截式</a>
+  <a class="nav-link" href="05_两点式、截距式与一般式.html">直线方程的形式</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 直线与方程 · 02</span>
+  <h1>直线的倾斜角与斜率</h1>
+  <p class="lead">过同一个点可以画出许多条直线。倾斜角用角度区分它们的方向，斜率用横、纵坐标的改变量描述同一个方向。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="angle">
+  <div class="marker" aria-hidden="true"><span>01</span>倾斜角</div>
+  <div class="section-body prose">
+<h2>用角度表示直线的方向</h2>
+<p>一条直线与 $x$ 轴相交时，以交点为顶点，从 $x$ 轴正方向逆时针转到与直线首次重合的位置。转过的角叫作直线的<strong>倾斜角</strong>，记作 <span class="punctuation-unit">$\alpha$。</span>水平直线的倾斜角规定为 <span class="punctuation-unit">$0^\circ$。</span></p>
+<p>直线向两端延伸，转过半周就与原来的直线重合。因此倾斜角的范围是 <span class="punctuation-unit">$0^\circ\leqslant\alpha&lt;180^\circ$，</span>用弧度表示就是 <span class="punctuation-unit">$0\leqslant\alpha&lt;\pi$。</span></p>
+<figure class="h-figure" id="angle-figure">
+<svg class="h-plot" viewBox="0 -7 406 257" role="img" aria-labelledby="angle-title angle-desc">
+  <title id="angle-title">直线与横轴正方向的夹角</title>
+  <desc id="angle-desc">蓝色直线过原点，向右上方倾斜。橙色弧从横轴正方向逆时针转过 45 度到达直线。</desc>
+  <defs>
+    <clipPath id="angle-frame"><rect x="22" y="20" width="356" height="210"/></clipPath>
+  </defs>
+  <path class="h-axis" d="M19 132H382m-6 -3 6 3 -6 3 M200 234V14m-3 6 3 -6 3 6"/>
+  <path data-angle-sector d="M200 132h48A48 48 0 0 0 233.941 98.059Z" fill="var(--amber-line)" fill-opacity=".42"/>
+  <g clip-path="url(#angle-frame)">
+    <path data-angle-line d="M102 230L312 20" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+  </g>
+  <path data-angle-arc d="M248 132A48 48 0 0 0 233.941 98.059" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none"/>
+  <circle cx="200" cy="132" r="3.1" fill="var(--ink)"/>
+  <g font-family="var(--font-math)" font-style="italic" font-size="18" fill="var(--ink)">
+    <text x="390" y="148" fill="var(--muted)">x</text><text x="212" y="14" fill="var(--muted)">y</text>
+    <text data-angle-origin x="209" y="152">O</text>
+    <text data-angle-symbol x="231.4" y="125" text-anchor="middle" fill="var(--amber)">α</text>
+  </g>
+</svg>
+<div class="h-controls" data-angle-controls hidden>
+  <label for="h-inclination">倾斜角</label>
+  <input id="h-inclination" type="range" min="0" max="179" step="1" value="45" aria-valuetext="45 度">
+  <output for="h-inclination" data-angle-value>45°</output>
+  <button type="button" data-angle-reset>复位</button>
+</div>
+<figcaption data-angle-caption>从原点沿横轴正方向逆时针转过 45°，直线向右上方倾斜。</figcaption>
+</figure>
+<p>从左向右看，上升的直线对应锐角，下降的直线对应钝角。直线恰好竖直时，倾斜角为 <span class="punctuation-unit">$90^\circ$。</span></p>
+  </div>
+</section>
+<section class="section" id="slope">
+  <div class="marker" aria-hidden="true"><span>02</span>两点斜率</div>
+  <div class="section-body prose">
+<h2>用两点的坐标差求斜率</h2>
+<p>对于非竖直直线，倾斜角的正切值 $k=\tan\alpha$ 叫作直线的<strong>斜率</strong>。它表示沿直线向右走一个单位时，纵坐标改变多少。</p>
+<p>仍取前一篇中的 $A(0,1)$ 与 <span class="punctuation-unit">$B(1,3)$。</span>从 $A$ 水平向右到 <span class="punctuation-unit">$D(1,1)$，</span>再竖直向上到 <span class="punctuation-unit">$B$，</span>两段的长度依次是 $1$ 和 <span class="punctuation-unit">$2$。</span>因为 $AD$ 平行于 $x$ 轴且从 $A$ 指向 $D$ 的方向向右，$\angle DAB$ 就等于直线 $AB$ 的倾斜角。在直角三角形 $ADB$ 中，对边长除以邻边长给出</p>
+<div class="formula-card">$$k=\tan\alpha=\frac{DB}{AD}=\frac{3-1}{1-0}=2$$</div>
+<figure class="h-figure" id="slope-triangle">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 400; --h-unit: 58" viewBox="0 0 400 255" role="img" aria-labelledby="slope-title slope-desc">
+  <title id="slope-title">从 A 到 B 的横向和纵向改变量</title>
+  <desc id="slope-desc">蓝线过 A(0,1) 和 B(1,3)。橙色水平边从 A 到 D(1,1)，长 1。橙色竖直边从 D 到 B，长 2。倾斜角标在 A，直角标在 D。</desc>
+  <path class="h-grid-lines" d="M42 18V239 M100 18V239 M158 18V239 M216 18V239 M274 18V239 M332 18V239
+    M23 45H373 M23 103H373 M23 161H373 M23 219H373"/>
+  <path class="h-axis" d="M19 219H379m-6 -3 6 3 -6 3 M158 242V12m-3 6 3 -6 3 6"/>
+  <path d="M158 161H216V45Z" fill="var(--amber-line)" fill-opacity=".23"/>
+  <path d="M117.5 242L230 17" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+  <path d="M158 161H216V45" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none"/>
+  <path d="M207 161V152H216" stroke="var(--amber)" stroke-width="1.3" fill="none"/>
+  <path d="M182 161A24 24 0 0 0 168.733 139.534" stroke="var(--amber)" stroke-width="var(--h-guide-width)" fill="none"/>
+  <g fill="var(--blue)" stroke="white" stroke-width="1.5"><circle cx="158" cy="161" r="4.5"/><circle cx="216" cy="45" r="4.5"/></g>
+  <circle cx="216" cy="161" r="3.9" fill="var(--amber)" stroke="white" stroke-width="1.3"/>
+  <g font-size="16" font-family="var(--font-math)" fill="var(--ink)">
+    <text x="146" y="150" text-anchor="end" fill="var(--blue)">A (0, 1)</text><text x="232" y="52" fill="var(--blue)">B (1, 3)</text><text x="235" y="170" fill="var(--amber)">D (1, 1)</text>
+    <g font-size="18" font-style="italic"><text x="381" y="239" fill="var(--muted)">x</text><text x="176" y="35" fill="var(--muted)">y</text><text text-anchor="start" x="170" y="246" fill="var(--muted)">O</text><text x="187" y="147" fill="var(--amber)">α</text></g>
+  </g>
+  <g font-size="16" font-family="system-ui, sans-serif" fill="var(--amber-deep)">
+    <text class="h-diagram-note" x="201" y="204" text-anchor="middle" fill="var(--amber)">向右 1</text><text class="h-diagram-note" x="228" y="110" fill="var(--amber)">向上 2</text>
+  </g>
+</svg>
+<figcaption>沿直线从 $A$ 到 <span class="punctuation-unit">$B$，</span>横坐标增加 <span class="punctuation-unit">$1$，</span>纵坐标增加 <span class="punctuation-unit">$2$。</span></figcaption>
+</figure>
+<p>一般地，设两点为 <span class="punctuation-unit">$A(x_1,y_1)$、</span><span class="punctuation-unit">$B(x_2,y_2)$，</span>且 <span class="punctuation-unit">$x_1\ne x_2$。</span>从 $A$ 到 $B$ 的横向改变量为 <span class="punctuation-unit">$x_2-x_1$，</span>纵向改变量为 <span class="punctuation-unit">$y_2-y_1$。</span>这段位移与倾斜角的终边同向或反向，正切值相同。因此斜率可以直接写成</p>
+<div class="formula-card">$$k=\frac{y_2-y_1}{x_2-x_1},\qquad x_1\ne x_2$$</div>
+<p>交换两点，分子和分母同时变号，比值不变。从左往右取点时，分母为正。因此直线上升时斜率为正，下降时斜率为负。</p>
+  </div>
+</section>
+<section class="section" id="axis-lines">
+  <div class="marker" aria-hidden="true"><span>03</span>特殊方向</div>
+  <div class="section-body prose">
+<h2>水平线与竖直线</h2>
+<p>把上图中的两条直角边分别延长。水平直线 $AD$ 上的两点纵坐标相同，斜率为 <span class="punctuation-unit">$\frac{1-1}{1-0}=0$。</span>竖直直线 $DB$ 上的两点横坐标相同，代入两点公式，分母就变为 <span class="punctuation-unit">$1-1=0$，</span>所以竖直直线的斜率不存在。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 400 236" role="img" aria-labelledby="axis-lines-title">
+  <title id="axis-lines-title">直线 AD 水平，直线 DB 竖直，两线在 D 相交。A、D 的纵坐标都是 1，D、B 的横坐标都是 1。</title>
+  <path class="h-axis" d="M44 184H356m-6 -3 6 3 -6 3 M155 218V14m-3 6 3 -6 3 6"/>
+  <path d="M48 141H350" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+  <path d="M198 20V216" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-dasharray="8 4"/>
+  <g fill="var(--blue)" stroke="white" stroke-width="1.4"><circle cx="155" cy="141" r="4.5"/><circle cx="198" cy="141" r="4.5"/></g>
+  <circle cx="198" cy="55" r="4.5" fill="var(--amber)" stroke="white" stroke-width="1.4"/>
+  <g class="h-point-label"><text x="137" y="132" fill="var(--blue)">A</text><text x="206" y="158" fill="var(--blue)">D</text><text x="207" y="54" fill="var(--amber)">B</text><text x="139" y="201" fill="var(--muted)">O</text><text x="361" y="190" fill="var(--muted)">x</text><text x="164" y="22" fill="var(--muted)">y</text></g>
+</svg>
+<figcaption>$AD$ 上各点的纵坐标都是 <span class="punctuation-unit">$1$，</span>$DB$ 上各点的横坐标都是 <span class="punctuation-unit">$1$。</span></figcaption></figure>
+<p>这与倾斜角的定义一致。水平线对应 <span class="punctuation-unit">$\tan 0^\circ=0$，</span>竖直线的倾斜角为 <span class="punctuation-unit">$90^\circ$，</span>$\tan 90^\circ$ 没有定义。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>每条直线都有倾斜角。求斜率时，先比较两个不同点的横坐标。横坐标不同，用纵坐标差除以横坐标差。横坐标相同，两点确定一条竖直线，斜率不存在。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="01_坐标、方程与图形.html">← 上一篇 · 坐标、方程与图形</a>
+  <a class="pager-home" href="../index.html#lines">H 篇目录</a>
+  <a class="pager-next" href="03_用斜率判断平行与垂直.html">下一篇 · 用斜率判断平行与垂直 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="过焦点的直线截出一条弦时，焦点把弦分成两段。利用抛物线的等距条件，可以直接从两个端点的横坐标求出弦长。">
+  <title>抛物线的焦点弦 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#line-conic">H 篇目录</a>
+  <a class="nav-link" href="21_直线与圆锥曲线的交点.html">交点</a>
+  <a class="nav-link" href="22_交点坐标与弦长.html">弦长</a>
+  <a class="nav-link" href="23_抛物线的焦点弦.html" aria-current="page">焦点弦</a>
+  <a class="nav-link" href="24_弦的中点与存在条件.html">弦中点</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 直线与圆锥曲线 · 23</span>
+  <h1>抛物线的焦点弦</h1>
+  <p class="lead">过焦点的直线截出一条弦时，焦点把弦分成两段。利用抛物线的等距条件，可以直接从两个端点的横坐标求出弦长。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="chord">
+  <div class="marker" aria-hidden="true"><span>01</span>焦点弦</div>
+  <div class="section-body prose">
+<h2>焦点为什么在两个端点之间</h2>
+<p>一条过焦点 $F$ 的直线与抛物线交于两个不同的点 <span class="punctuation-unit">$A,B$，</span>连接它们的线段 $AB$ 叫作<strong>焦点弦</strong>。对抛物线 $y^2=2px$（<span class="punctuation-unit">$p>0$），</span>焦点为 <span class="punctuation-unit">$F\left(\frac p2,0\right)$。</span>对称轴只在顶点 $O$ 与曲线相交，截不出弦。</p>
+<div class="h-comparison">
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 355 279" role="img" aria-label="过焦点 F 的斜线在横轴上下分别与抛物线交于 A、B。横轴本身只在顶点 O 与曲线相交。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 153H331m-5 -3 5 3 -5 3 M127 267V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="342" y="159" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="137" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M196.902 262.65 Q45.037 143.54 223.106 24.43" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M147.15 231.793 L205.944 29.057" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M170 153 L203.2 38.517" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M151.265 217.603 L170 153" fill="none" stroke="var(--purple)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<circle cx="203.2" cy="38.517" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="151.265" cy="217.603" r="3.7" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="170" cy="153" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="213.2" y="53.52" text-anchor="start" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">A</text>
+<text x="163.265" y="217.603" text-anchor="start" font-size="16" fill="var(--purple)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">B</text>
+<text x="180" y="171" text-anchor="start" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">F</text>
+<text x="117" y="172" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">O</text>
+</g></svg>
+<figcaption>过 $F$ 的斜线交曲线于 <span class="punctuation-unit">$A,B$，</span>而经过 $F$ 的对称轴 $OF$ 只在顶点 $O$ 与曲线相交。</figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 355 279" role="img" aria-label="竖直线通过焦点 F，上下两个交点 A 和 B 位于同一条竖线上。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 153H331m-5 -3 5 3 -5 3 M127 267V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="342" y="159" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="137" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M196.902 262.65 Q45.037 143.54 223.106 24.43" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M170 262.65 L170 26.15" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M170 153 L170 67" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M170 239 L170 153" fill="none" stroke="var(--purple)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<circle cx="170" cy="67" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="182" y="79" text-anchor="start" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">A</text>
+<circle cx="170" cy="239" r="3.7" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="182" y="237" text-anchor="start" font-size="16" fill="var(--purple)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">B</text>
+<circle cx="170" cy="153" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="182" y="173" text-anchor="start" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">F</text>
+<text x="117" y="172" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">O</text>
+</g></svg>
+<figcaption>竖直线 $x=\frac p2$ 也过焦点，仍有上下两个交点。</figcaption>
+</figure>
+</div>
+<p>除了水平的对称轴，经过 $F$ 的直线都可以写成 <span class="punctuation-unit">$x=my+\frac p2$。</span>把横坐标 $x$ 写成纵坐标 $y$ 的函数，取 $m=0$ 就得到竖直线。把这个 $x$ 代入抛物线方程，得到 <span class="punctuation-unit">$y^2=2p\left(my+\frac p2\right)$，</span>移项得</p>
+<div class="formula-card">$$y^2-2pmy-p^2=0$$</div>
+<p>判别式 <span class="punctuation-unit">$4p^2(m^2+1)>0$，</span>所以有两个不同的实根。两根的积为 <span class="punctuation-unit">$-p^2\lt0$，</span>因此两个端点分居 $x$ 轴上下。线段 $AB$ 必穿过 $x$ 轴，而这条直线与 $x$ 轴的交点正是 <span class="punctuation-unit">$F$，</span>所以 <span class="punctuation-unit">$|AB|=|AF|+|FB|$。</span></p>
+  </div>
+</section>
+<section class="section" id="directrix">
+  <div class="marker" aria-hidden="true"><span>02</span>准线距离</div>
+  <div class="section-body prose">
+<h2>把弦的两段分别换成水平距离</h2>
+<p>设 <span class="punctuation-unit">$A(x_1,y_1)$、</span><span class="punctuation-unit">$B(x_2,y_2)$。</span>从两点向准线 $l:x=-\frac p2$ 作垂线，垂足分别为 <span class="punctuation-unit">$H_1,H_2$。</span>由抛物线的定义，<span class="punctuation-unit">$|AF|=|AH_1|$，</span><span class="punctuation-unit">$|BF|=|BH_2|$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 355 279" role="img" aria-label="抛物线焦点 F 位于弦 AB 上。从 A、B 向准线 l 作水平垂线，垂足分别为 H₁、H₂，同色的实线段和虚线段等长。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 153H331m-5 -3 5 3 -5 3 M127 267V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="342" y="159" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="137" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M196.902 262.65 Q45.037 143.54 223.106 24.43" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M84 260.5 L84 24" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="74" y="260" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">l</text>
+<path d="M84 38.517 L203.2 38.517" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M92 38.517v8h-8" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<circle cx="84" cy="38.517" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="76" y="42.517" text-anchor="end" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">H₁</text>
+<path d="M84 217.603 L151.265 217.603" fill="none" stroke="var(--purple)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M92 217.603v-8h-8" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<circle cx="84" cy="217.603" r="3.7" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="76" y="221.603" text-anchor="end" font-size="16" fill="var(--purple)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">H₂</text>
+<path d="M170 153 L203.2 38.517" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M151.265 217.603 L170 153" fill="none" stroke="var(--purple)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<circle cx="203.2" cy="38.517" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="151.265" cy="217.603" r="3.7" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="170" cy="153" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="217.4" y="48.72" text-anchor="start" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">A</text>
+<text x="163.265" y="217.603" text-anchor="start" font-size="16" fill="var(--purple)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">B</text>
+<text x="180" y="171" text-anchor="start" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">F</text>
+<text x="117" y="172" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">O</text>
+</g></svg>
+<figcaption>橙色的 $AF$ 与 $AH_1$ 等长，紫色的 $BF$ 与 $BH_2$ 等长。两条水平虚线的长度之和就是整条弦长。</figcaption>
+</figure>
+<p>两条垂线段都是水平的。点 $A$ 的横坐标为 <span class="punctuation-unit">$x_1\ge0$，</span>垂足的横坐标为 <span class="punctuation-unit">$-\frac p2$，</span>因此 <span class="punctuation-unit">$|AH_1|=x_1+\frac p2$。</span>同理，<span class="punctuation-unit">$|BH_2|=x_2+\frac p2$。</span>把这两段长度相加，便得到</p>
+<div class="formula-card">$$\begin{aligned}|AB|&=\left(x_1+\frac p2\right)+\left(x_2+\frac p2\right)\\&=x_1+x_2+p\end{aligned}$$</div>
+<p>式中的 $p$ 来自两个半段 <span class="punctuation-unit">$\frac p2$。</span>因此，只要知道两个端点的横坐标之和，就能求弦长。</p>
+  </div>
+</section>
+<section class="section" id="example">
+  <div class="marker" aria-hidden="true"><span>03</span>斜弦</div>
+  <div class="section-body prose">
+<h2>由两根之和求一条焦点弦的长度</h2>
+<p>对抛物线 <span class="punctuation-unit">$y^2=4x$，</span>有 <span class="punctuation-unit">$2p=4$，</span>所以 <span class="punctuation-unit">$p=2$，</span>焦点为 <span class="punctuation-unit">$F(1,0)$。</span>直线 $y=x-1$ 经过 <span class="punctuation-unit">$F$，</span>方向与对称轴不同，截出一条焦点弦。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 355 267" role="img" aria-label="直线 y=x−1 经过焦点 F(1,0)，与抛物线 y²=4x 在 x 轴上下交于 A 和 B。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 181H331m-5 -3 5 3 -5 3 M81 255V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="342" y="187" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="91" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M118.429 251.29 Q-6.687 133.81 286.426 16.33" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M75.772 219.228 L276.638 18.362" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M114 181 L273.338 21.662" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M86.662 208.338 L114 181" fill="none" stroke="var(--purple)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<circle cx="273.338" cy="21.662" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="86.662" cy="208.338" r="3.7" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<circle cx="114" cy="181" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="283.34" y="36.66" text-anchor="start" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">A</text>
+<text x="102.86" y="212.54" text-anchor="start" font-size="16" fill="var(--purple)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">B</text>
+<text x="124" y="199" text-anchor="start" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">F</text>
+<text x="71" y="200" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">O</text>
+</g></svg>
+<figcaption>直线 $y=x-1$ 在 $F(1,0)$ 处穿过 $x$ 轴，$A,B$ 是这条直线与抛物线的两个交点。</figcaption>
+</figure>
+<p>把 $y=x-1$ 代入，得 <span class="punctuation-unit">$(x-1)^2=4x$。</span>展开并移项，两个端点的横坐标满足</p>
+<div class="formula-card">$$x^2-6x+1=0$$</div>
+<p>一次项的系数为 <span class="punctuation-unit">$-6$，</span>二次项的系数为 <span class="punctuation-unit">$1$，</span>由根与系数的关系得 <span class="punctuation-unit">$x_1+x_2=6$。</span>把这个和与 $p=2$ 代入弦长公式，即得 <span class="punctuation-unit">$|AB|=6+2=8$。</span></p>
+  </div>
+</section>
+<section class="section" id="minimum">
+  <div class="marker" aria-hidden="true"><span>04</span>通径</div>
+  <div class="section-body prose">
+<h2>哪一条焦点弦最短</h2>
+<p>保持焦点不动，转动过它的直线。仍写作 <span class="punctuation-unit">$x=my+\frac p2$，</span>其中 $m=0$ 对应竖直弦。前面得到的方程 $y^2-2pmy-p^2=0$ 给出 <span class="punctuation-unit">$y_1+y_2=2pm$。</span></p>
+<p>将两个端点的横坐标相加，得 <span class="punctuation-unit">$x_1+x_2=m(y_1+y_2)+p$。</span>把纵坐标之和换成 <span class="punctuation-unit">$2pm$，</span>横坐标之和便是 <span class="punctuation-unit">$2pm^2+p$。</span>代入焦点弦长公式，得到</p>
+<div class="formula-card">$$|AB|=x_1+x_2+p=2p(1+m^2).$$</div>
+<p>因为 <span class="punctuation-unit">$m^2\ge0$，</span>最小弦长为 <span class="punctuation-unit">$2p$，</span>只在 $m=0$ 时取得。此时弦垂直于对称轴。过焦点且垂直于对称轴的弦叫作<strong>通径</strong>。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 332 245" role="img" aria-label="通径 AB 与对称轴在焦点 F 处垂直，AF 和 BF 均长 p。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 123H308m-5 -3 5 3 -5 3 M79 233V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="319" y="129" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="89" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<path d="M147.267 231.36 Q10.733 123 147.267 14.64" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M122 209 L122 37" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M122 114 H131 V123" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<circle cx="122" cy="123" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="109" y="142" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">F</text>
+<circle cx="122" cy="37" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="110" y="31" text-anchor="middle" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">A</text>
+<circle cx="122" cy="209" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="109" y="221" text-anchor="middle" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">B</text>
+<circle cx="79" cy="123" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="66" y="141" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">O</text>
+<text x="136" y="85" text-anchor="middle" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">p</text>
+<text x="136" y="171" text-anchor="middle" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">p</text>
+</g></svg>
+<figcaption>在通径上，两个端点的横坐标都是 <span class="punctuation-unit">$\frac p2$，</span>从焦点 $F$ 向上、向下各走 $p$ 就到达端点。</figcaption>
+</figure>
+<p>将 $x=\frac p2$ 代入 <span class="punctuation-unit">$y^2=2px$，</span>两端的纵坐标恰好是 $p$ 与 <span class="punctuation-unit">$-p$，</span>两者相差 <span class="punctuation-unit">$2p$。</span></p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>对向右开口的抛物线 <span class="punctuation-unit">$y^2=2px$，</span>过焦点且不同于对称轴的直线截出焦点弦。焦点在两个端点之间，所以弦长等于两端点到准线的距离之和，即 <span class="punctuation-unit">$|AB|=x_1+x_2+p$。</span>其中通径垂直于对称轴，是最短的焦点弦，长为 <span class="punctuation-unit">$2p$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="22_交点坐标与弦长.html">← 上一篇 · 交点坐标与弦长</a>
+  <a class="pager-home" href="../index.html#line-conic">H 篇目录</a>
+  <a class="pager-next" href="24_弦的中点与存在条件.html">下一篇 · 弦的中点与存在条件 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

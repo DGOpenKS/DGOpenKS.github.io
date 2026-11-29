@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="知道直线经过的一个点和它的斜率，怎样写出整条直线的方程？把已知点换成直线与纵轴的交点，方程的写法也随之简化。">
+  <title>点斜式与斜截式 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#lines">H 篇目录</a>
+  <a class="nav-link" href="01_坐标、方程与图形.html">点与方程</a>
+  <a class="nav-link" href="02_直线的倾斜角与斜率.html">倾斜角与斜率</a>
+  <a class="nav-link" href="03_用斜率判断平行与垂直.html">平行与垂直</a>
+  <a class="nav-link" href="04_点斜式与斜截式.html" aria-current="page">点斜式与斜截式</a>
+  <a class="nav-link" href="05_两点式、截距式与一般式.html">直线方程的形式</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 直线与方程 · 04</span>
+  <h1>点斜式与斜截式</h1>
+  <p class="lead">知道直线经过的一个点和它的斜率，怎样写出整条直线的方程？把已知点换成直线与纵轴的交点，方程的写法也随之简化。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="point-slope">
+  <div class="marker" aria-hidden="true"><span>01</span>点斜式</div>
+  <div class="section-body prose">
+<h2>从定点出发写出坐标的变化</h2>
+<p>直线 $l$ 经过定点 <span class="punctuation-unit">$P_0(x_0,y_0)$，</span>斜率为 <span class="punctuation-unit">$k$。</span>取线上另一个点 <span class="punctuation-unit">$P(x,y)$。</span>直线不竖直，所以 <span class="punctuation-unit">$x\ne x_0$。</span>用纵坐标的改变量除以横坐标的改变量，得到 <span class="punctuation-unit">$\dfrac{y-y_0}{x-x_0}=k$。</span></p>
+<p>两边同乘 <span class="punctuation-unit">$x-x_0$，</span>就得到直线的<strong>点斜式</strong>。</p>
+<div class="formula-card">$$y-y_0=k(x-x_0)$$</div>
+<figure class="h-figure" >
+<svg class="h-plot h-grid-plot" style="--h-view-width: 408; --h-unit: 39" viewBox="0 0 408 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="过定点 P₀ 的直线 l。沿水平、竖直两个方向从 P₀ 走到 P，虚线分别标出两个坐标差。">
+<defs>
+  <clipPath id="ps-frame"><rect x="26" y="24" width="353" height="230"/></clipPath>
+</defs>
+<path class="h-grid-lines" d="M49 24V254 M88 24V254 M127 24V254 M166 24V254 M205 24V254 M244 24V254 M283 24V254 M322 24V254 M361 24V254
+    M26 31H379 M26 70H379 M26 109H379 M26 148H379 M26 187H379 M26 226H379"/>
+<path class="h-axis" d="M26 226 H379 m-7 -3 7 3 -7 3 M88 254 V24 m-3 7 3 -7 3 7"/>
+<text x="386" y="231" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x</text>
+<text x="96" y="25" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y</text>
+<text x="80" y="245" fill="var(--muted)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >O</text>
+<path d="M-29 280.6 L478 -23.6" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"  clip-path="url(#ps-frame)"/>
+<path d="M127 187 L322 187 L322 70" stroke="var(--amber)" stroke-width="var(--h-guide-width)" fill="none"  stroke-dasharray="5 4"/>
+<circle cx="127" cy="187" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<circle cx="322" cy="70" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<text text-anchor="start" x="136" y="213" fill="var(--blue)" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >P₀(x₀, y₀)</text>
+<text x="310" y="58" fill="var(--blue)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >P(x, y)</text>
+<text x="224.5" y="179" fill="var(--amber)" text-anchor="middle" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x − x₀</text>
+<text x="331" y="133.5" fill="var(--amber)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y − y₀</text>
+<text x="361" y="34.6" fill="var(--blue)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >l</text>
+</svg>
+<figcaption>从 $P_0$ 到 <span class="punctuation-unit">$P$，</span>横坐标改变 <span class="punctuation-unit">$x-x_0$，</span>纵坐标改变 <span class="punctuation-unit">$y-y_0$。</span></figcaption>
+</figure>
+<p>定点 $P_0$ 也满足这个方程，因为代入后两边都等于零。反过来，满足方程的点中，$x=x_0$ 时只能得到 <span class="punctuation-unit">$P_0$；</span>$x\ne x_0$ 时，由坐标差算出的斜率必为 <span class="punctuation-unit">$k$。</span>过定点且斜率为 $k$ 的直线只有一条，因此这些点恰好组成 <span class="punctuation-unit">$l$。</span></p>
+  </div>
+</section>
+<section class="section" id="slope-intercept">
+  <div class="marker" aria-hidden="true"><span>02</span>斜截式</div>
+  <div class="section-body prose">
+<h2>把纵轴上的交点作为定点</h2>
+<p>若直线与 $y$ 轴交于 <span class="punctuation-unit">$(0,b)$，</span>点斜式就变为 <span class="punctuation-unit">$y-b=k(x-0)$。</span>两边加上 <span class="punctuation-unit">$b$，</span>便得到<strong>斜截式</strong>。</p>
+<div class="formula-card">$$y=kx+b$$</div>
+<p>令 $x=0$ 就有 <span class="punctuation-unit">$y=b$。</span>因此 $b$ 是交点的<strong>纵坐标</strong>，称为纵截距，可以为正、为负，也可以为零。</p>
+<p>例如，已知直线经过 <span class="punctuation-unit">$P_0(2,-1)$，</span>斜率为 <span class="punctuation-unit">$3$。</span>把定点和斜率代入点斜式，得到 <span class="punctuation-unit">$y+1=3(x-2)$。</span>展开右边得 <span class="punctuation-unit">$y+1=3x-6$，</span>两边减 $1$ 即得 <span class="punctuation-unit">$y=3x-7$。</span>从这个写法可以直接读出纵轴上的交点 <span class="punctuation-unit">$(0,-7)$。</span></p>
+<figure class="h-figure" >
+<svg class="h-plot h-grid-plot" style="--h-view-width: 275; --h-unit: 25" viewBox="52 0 275 307" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="斜率为 3 的直线经过 P₀(2,−1) 及纵轴上的点 (0,−7)，从 P₀ 向右 1、向上 3 又回到直线上。">
+<defs>
+  <clipPath id="ex-frame"><rect x="66" y="24" width="235" height="259"/></clipPath>
+</defs>
+<path class="h-grid-lines" d="M90 24V283 M115 24V283 M140 24V283 M165 24V283 M190 24V283 M215 24V283 M240 24V283 M265 24V283 M290 24V283
+    M66 35H301 M66 60H301 M66 85H301 M66 110H301 M66 135H301 M66 160H301 M66 185H301 M66 210H301 M66 235H301 M66 260H301"/>
+<path class="h-axis" d="M66 85 H301 m-7 -3 7 3 -7 3 M140 283 V24 m-3 7 3 -7 3 7"/>
+<text x="309" y="90" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x</text>
+<text x="148" y="25" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y</text>
+<text x="132" y="78" fill="var(--muted)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >O</text>
+<path d="M90 410 L265 -115" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)" fill="none"  clip-path="url(#ex-frame)"/>
+<path d="M190 110 L215 110 L215 35" stroke="var(--amber)" stroke-width="var(--h-guide-width)" fill="none"  stroke-dasharray="5 4"/>
+<circle cx="190" cy="110" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<circle cx="140" cy="260" r="4.6" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<circle cx="215" cy="35" r="3" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<text text-anchor="start" x="198" y="139" fill="var(--blue)" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >P₀(2, −1)</text>
+<text x="128" y="266" fill="var(--green)" text-anchor="end" font-size="17" font-family="var(--font-math)" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >(0, −7)</text>
+<text class="h-diagram-number" x="202.5" y="103" fill="var(--amber)" text-anchor="middle" font-size="17" font-family="var(--font-math)" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >1</text>
+<text class="h-diagram-number" x="224" y="77.5" fill="var(--amber)" text-anchor="start" font-size="17" font-family="var(--font-math)" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >3</text>
+</svg>
+<figcaption>图上从 $P_0$ 向右走 <span class="punctuation-unit">$1$、</span>向上走 $3$ 就回到直线上。沿这条线找到它与纵轴的交点，可读出纵截距 <span class="punctuation-unit">$-7$。</span></figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="axis-parallel">
+  <div class="marker" aria-hidden="true"><span>03</span>特殊方向</div>
+  <div class="section-body prose">
+<h2>过同一点的水平线与竖直线</h2>
+<p>过 $P_0$ 的水平线斜率为 <span class="punctuation-unit">$0$，</span>代入点斜式就有 <span class="punctuation-unit">$y-y_0=0$，</span>即 <span class="punctuation-unit">$y=y_0$。</span>竖直线上各点的横坐标都等于 <span class="punctuation-unit">$x_0$，</span>它的方程直接写作 <span class="punctuation-unit">$x=x_0$。</span>此时横坐标的改变量为零，斜率不存在。</p>
+<figure class="h-figure" >
+<svg class="h-plot h-grid-plot" style="--h-view-width: 408; --h-unit: 45" viewBox="0 0 408 237" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="过同一定点 P₀ 的水平线和竖直线，水平线各点纵坐标相同，竖直线各点横坐标相同。">
+<defs>
+  <clipPath id="ax-frame"><rect x="26" y="24" width="353" height="189"/></clipPath>
+</defs>
+<path class="h-grid-lines" d="M52 24V213 M97 24V213 M142 24V213 M187 24V213 M232 24V213 M277 24V213 M322 24V213 M367 24V213
+    M26 41H379 M26 86H379 M26 131H379 M26 176H379"/>
+<path class="h-axis" d="M26 176 H379 m-7 -3 7 3 -7 3 M97 213 V24 m-3 7 3 -7 3 7"/>
+<text x="386" y="181" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x</text>
+<text x="105" y="25" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y</text>
+<text x="89" y="198" fill="var(--muted)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >O</text>
+<path d="M7 131 L412 131" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"  clip-path="url(#ax-frame)"/>
+<path d="M232 266 L232 -49" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none"  stroke-dasharray="7 4" clip-path="url(#ax-frame)"/>
+<circle cx="232" cy="131" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<text x="242" y="122" fill="var(--blue)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >P₀</text>
+<text x="243" y="67.5" fill="var(--amber)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x = x₀</text>
+<text x="299.5" y="153" fill="var(--blue)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y = y₀</text>
+</svg>
+<figcaption>实线上的点都和 $P_0$ 一样高，虚线上的点都和 $P_0$ 有相同的横坐标。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>已知一点和斜率，用 $y-y_0=k(x-x_0)$ 把两种坐标变化联系起来。把定点选在纵轴上，就得到 <span class="punctuation-unit">$y=kx+b$，</span>其中 $b$ 是纵截距。竖直线直接用固定的横坐标表示。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="03_用斜率判断平行与垂直.html">← 上一篇 · 用斜率判断平行与垂直</a>
+  <a class="pager-home" href="../index.html#lines">H 篇目录</a>
+  <a class="pager-next" href="05_两点式、截距式与一般式.html">下一篇 · 两点式、截距式与一般式 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="平面上的点到两个定点等距时，会落在一条直线上。如果把一段距离改成另一段的两倍，动点还沿直线走吗？">
+  <title>由几何条件求动点的轨迹 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<!-- 来源 10_高中正式内容/H_平面解析几何/H-08_轨迹与曲线/25_由几何条件求动点的轨迹.md · SHA-256 22b17db1be5bf4927dd118f8b8673edec8203f8461df7259b3c5bd330959ad5c -->
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#h8">H 篇目录</a>
+  <a class="nav-link" href="25_由几何条件求动点的轨迹.html" aria-current="page">动点轨迹</a>
+  <a class="nav-link" href="26_三种圆锥曲线的共同特征.html">共同特征</a>
+</div></nav>
+<header class="hero"><span class="eyebrow">H · 轨迹与曲线 · 25</span>
+  <h1>由几何条件求动点的轨迹</h1><p class="lead">平面上的点到两个定点等距时，会落在一条直线上。如果把一段距离改成另一段的两倍，动点还沿直线走吗？</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="ratio">
+  <div class="marker" aria-hidden="true"><span>01</span>距离比</div>
+  <div class="section-body prose">
+<h2>同一对定点可以确定两种轨迹</h2>
+<p>取 <span class="punctuation-unit">$A(0,0)$、</span><span class="punctuation-unit">$B(3,0)$，</span>设动点为 <span class="punctuation-unit">$P(x,y)$。</span>若 <span class="punctuation-unit">$|PA|=|PB|$，</span>它在 $AB$ 的垂直平分线上，轨迹是直线 <span class="punctuation-unit">$x=\frac32$。</span></p>
+<p>现在把条件改成 <span class="punctuation-unit">$|PA|=2|PB|$。</span>距离非负，两边平方与原条件等价。用坐标写出距离的平方，得到</p>
+<div class="formula-card">$$x^2+y^2=4\bigl[(x-3)^2+y^2\bigr].$$</div>
+<p>展开右边，将各项移到同一侧并同除以 <span class="punctuation-unit">$3$，</span>得 <span class="punctuation-unit">$x^2-8x+y^2+12=0$。</span>给含 $x$ 的两项配方，得到</p>
+<div class="formula-card">$$(x-4)^2+y^2=4.$$</div>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 344 230" role="img" aria-label="A 和 B 的垂直平分线为灰色虚线，到 A 与 B 的距离比为二的点组成右侧蓝圆。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 116H320m-5 -3 5 3 -5 3 M38 218V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="331" y="122" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="48" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<circle cx="206" cy="116" r="84" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<path d="M101 209.24 L101 21.92" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M38 116 L206 32" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M164 116 L206 32" fill="none" stroke="var(--green)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<circle cx="38" cy="116" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="29" y="138" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">A</text>
+<circle cx="164" cy="116" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="164" y="137" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">B</text>
+<circle cx="206" cy="32" r="3.7" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="219" y="24" text-anchor="middle" font-size="16" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">P</text>
+</g></svg>
+<figcaption>虚线上的点到 $A,B$ 等距；蓝圆上的点到 $A$ 的距离始终是到 $B$ 的两倍。</figcaption>
+</figure>
+<p>这是圆心为 <span class="punctuation-unit">$(4,0)$、</span>半径为 $2$ 的圆。例如 $P(4,2)$ 到 $A,B$ 的距离分别是 $2\sqrt5$ 和 <span class="punctuation-unit">$\sqrt5$。</span>要确认整圆都是轨迹，还需反过来看：圆上的每一点都满足上面的平方等式，两边取非负平方根就回到 <span class="punctuation-unit">$|PA|=2|PB|$。</span></p>
+  </div>
+</section>
+
+<section class="section" id="midpoint">
+  <div class="marker" aria-hidden="true"><span>02</span>相关点</div>
+  <div class="section-body prose">
+<h2>线段的一端沿圆运动，中点怎样移动</h2>
+<p>沿用刚得到的圆。让 $P$ 在圆上移动，同时要求 $A,B,P$ 构成三角形。于是 $P$ 可以经过上下两段圆弧，不能取圆与 $x$ 轴的两个交点 $(2,0)$ 和 <span class="punctuation-unit">$(6,0)$。</span></p>
+<p>取线段 $AP$ 的中点 <span class="punctuation-unit">$M$。</span>这次要找的是 $M$ 的轨迹，所以把 $M$ 的坐标记为 <span class="punctuation-unit">$(u,v)$。</span>由于 $A$ 是原点，$P$ 的坐标就能反写成 <span class="punctuation-unit">$(2u,2v)$。</span>代入 $P$ 所在圆的方程，得到</p>
+<div class="formula-card">$$(2u-4)^2+(2v)^2=4.$$</div>
+<p>把左边两项共同的因数 $4$ 约去，得到 <span class="punctuation-unit">$(u-2)^2+v^2=1$。</span>这给出了中点所在的圆，但原来的三角形条件还要一起传过来。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 348 234" role="img" aria-label="点 P 沿大圆移动，线段 AP 的中点 M 随之沿小圆移动。每个圆与横轴的两个交点都是空心点，表示这些位置不能取到。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 118H324m-5 -3 5 3 -5 3 M33 222V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="335" y="124" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="43" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<circle id="parent-locus" cx="217" cy="118" r="92" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<circle cx="125" cy="118" r="46" fill="none" stroke="var(--green)" stroke-width="var(--h-curve-width)"/>
+<circle cx="125" cy="118" r="4.14" fill="var(--h-plot-paper)" stroke="var(--blue)" stroke-width="1.7"/>
+<circle cx="309" cy="118" r="4.14" fill="var(--h-plot-paper)" stroke="var(--blue)" stroke-width="1.7"/>
+<circle cx="79" cy="118" r="4.14" fill="var(--h-plot-paper)" stroke="var(--green)" stroke-width="1.7"/>
+<circle cx="171" cy="118" r="4.14" fill="var(--h-plot-paper)" stroke="var(--green)" stroke-width="1.7"/>
+<text x="24" y="138" text-anchor="middle" font-size="16" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4">A</text>
+<text x="179" y="142" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--green)" id="label-b">B</text>
+<circle cx="33" cy="118" r="3.7" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<g id="moving-pair"><line id="ap" x1="33" y1="118" x2="217" y2="26" stroke="var(--amber)" stroke-width="1.9"/>
+<g id="point-handle" class="h-point-handle">
+<circle id="drag-target" cx="217" cy="26" r="25" fill="transparent"/>
+<circle id="point-p" cx="217" cy="26" r="4.7" fill="var(--blue)" stroke="var(--blue)" stroke-width="1.8"/><text id="label-p" x="227" y="18" font-size="16" fill="var(--blue)">P</text>
+</g>
+<circle id="point-m" cx="125" cy="72" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="1.8"/><text id="label-m" fill="var(--green)" x="118" y="61" text-anchor="end" font-size="16">M</text></g>
+</g></svg>
+<div class="h-controls" id="motion-controls" hidden><label for="sample-angle">拖动 $P$ 或调节角度</label><input id="sample-angle" type="range" min="0" max="360" step="1" value="90"></div>
+<figcaption>大圆上的 $P$ 带动小圆上的中点 <span class="punctuation-unit">$M$。</span>两圆各有两个空心点，对应 $A,B,P$ 共线时排除的位置。 <output id="motion-status" for="sample-angle"></output></figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="marker" aria-hidden="true"><span>03</span>取值范围</div>
+  <div class="section-body prose">
+<h2>方程描出的圆上还应去掉哪两个点</h2>
+<p>当 $P$ 取 $(2,0)$ 或 $(6,0)$ 时，$A,B,P$ 共线。对应的中点 $(1,0)$ 和 $(3,0)$ 也必须去掉。因此 $M$ 的完整轨迹是</p>
+<div class="formula-card">$$(u-2)^2+v^2=1,\qquad v\ne0.$$</div>
+<p>反过来，在这个圆上任取一个纵坐标非零的点 <span class="punctuation-unit">$M(u,v)$，</span>将它相对原点的两个坐标加倍，就得到大圆上的 <span class="punctuation-unit">$P(2u,2v)$。</span>此时 $P$ 在 $x$ 轴之外，且 $M$ 确实平分 <span class="punctuation-unit">$AP$，</span>所以剩下的每一点都能取到。</p>
+  </div>
+</section>
+
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>求轨迹，先认清要追踪哪个点，再把它必须满足的几何条件写成坐标等式。若动点由另一个点带动，就把已知点的坐标用所求点表示，再代入已知方程。最后回到原条件，检查所得图形上哪些点确实能取到。</p></div>
+  </div>
+</section>
+
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../H-07_直线与圆锥曲线/24_弦的中点与存在条件.html">← 上一篇 · 弦的中点与存在条件</a>
+  <a class="pager-home" href="../index.html#h8">H 篇目录</a>
+  <a class="pager-next" href="26_三种圆锥曲线的共同特征.html">下一篇 · 三种圆锥曲线的共同特征 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+<script src="../assets/plot-labels.js"></script>
+<script src="../assets/midpoint-locus.js"></script>
+</body>
+</html>

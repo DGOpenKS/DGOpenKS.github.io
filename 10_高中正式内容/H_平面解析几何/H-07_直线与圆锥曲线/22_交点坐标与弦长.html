@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一条直线与圆锥曲线相交于两点，就截出一条弦。怎样从两个方程找到弦的端点？如果只想知道弦有多长，能否省去分别求端点的计算？">
+  <title>交点坐标与弦长 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<!-- Source: 10_高中正式内容/G_几何坐标与空间关系/G-19_直线与圆锥曲线的位置关系/02_交点坐标与弦长.md; SHA256: 584d8e8d970c8f87ac45e2885cc68dad145aa979c742e2ae0e1b1f47b16522c5 -->
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#line-conic">H 篇目录</a>
+  <a class="nav-link" href="21_直线与圆锥曲线的交点.html">交点</a>
+  <a class="nav-link" href="22_交点坐标与弦长.html" aria-current="page">弦长</a>
+  <a class="nav-link" href="23_抛物线的焦点弦.html">焦点弦</a>
+  <a class="nav-link" href="24_弦的中点与存在条件.html">弦中点</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 直线与圆锥曲线 · 22</span>
+  <h1>交点坐标与弦长</h1>
+  <p class="lead">一条直线与圆锥曲线相交于两点，就截出一条弦。怎样从两个方程找到弦的端点？如果只想知道弦有多长，能否省去分别求端点的计算？</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="intersections">
+  <div class="marker" aria-hidden="true"><span>01</span>弦的端点</div>
+  <div class="section-body prose">
+<h2>由交点的坐标确定弦的两端</h2>
+<p>一条直线与圆锥曲线交于两个不同的点 <span class="punctuation-unit">$P,Q$，</span>连接这两点的线段 $PQ$ 叫作<strong>弦</strong>。求端点时，要找同时满足直线方程和曲线方程的两组坐标。</p>
+<p>以椭圆 $\frac{x^2}{45}+\frac{y^2}{20}=1$ 为例。由 $c^2=45-20=25$ 可知，左焦点为 <span class="punctuation-unit">$F(-5,0)$。</span>过 $F$ 作斜率为 $-2$ 的直线，它的方程是 <span class="punctuation-unit">$y=-2(x+5)$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 346 258" role="img" aria-label="椭圆横向长轴与纵向短轴的长度比为三比二。斜弦从左上方的 Q 经过左焦点 F，到达左下方的 P。">
+<line x1="22.9" y1="126" x2="333.1" y2="126" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="178" y1="242.09" x2="178" y2="9.91" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M327.1 123.2L333.1 126L327.1 128.8M175.2 15.91L178 9.91L180.8 15.91" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="331.1" y="117" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--muted)">x</text>
+<text x="188" y="17.91" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--muted)">y</text>
+<ellipse cx="178" cy="126" rx="134.1641" ry="89.4427" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="24" y1="18" x2="133" y2="236" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="58" y1="86" x2="118" y2="206" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<circle cx="58" cy="86" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="46" y="92" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">Q</text>
+<circle cx="118" cy="206" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="108" y="226" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">P</text>
+<circle cx="78" cy="126" r="3.8" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="68" y="146" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--green)">F</text>
+<text x="187" y="144" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >O</text>
+</svg>
+<figcaption>焦点 $F$ 确定了直线的位置，椭圆截取的那一段 $PQ$ 是弦。</figcaption>
+</figure>
+<p>椭圆方程两边同乘 $180$ 得 <span class="punctuation-unit">$4x^2+9y^2=180$。</span>用 $-2(x+5)$ 代替 $y$，再将两边同除以 $4$，交点的横坐标就满足</p>
+<div class="formula-card">$$x^2+9(x+5)^2=45.$$</div>
+<p>展开括号并移项，得到 <span class="punctuation-unit">$10x^2+90x+180=0$。</span>两边同除以 $10$，再因式分解，得到 <span class="punctuation-unit">$(x+3)(x+6)=0$。</span>把 $x=-3$ 和 $x=-6$ 分别代回直线方程，便得到弦的端点</p>
+<div class="formula-card">$$P(-3,-4),\qquad Q(-6,2).$$</div>
+<p>从 $Q$ 到 $P$，横坐标增加 $3$，纵坐标减少 <span class="punctuation-unit">$6$。</span>这两个方向的位移构成一个直角三角形，弦 $PQ$ 是它的斜边。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 308 261" role="img" aria-label="以弦 PQ 为斜边的直角三角形，水平边长 3，竖直边长 6。">
+<line x1="101" y1="42" x2="196" y2="42" stroke="var(--blue)" stroke-width="2" />
+<line x1="196" y1="42" x2="196" y2="232" stroke="var(--green)" stroke-width="2" />
+<line x1="196" y1="232" x2="101" y2="42" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<line x1="186.88" y1="42" x2="186.88" y2="51.12" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="186.88" y1="51.12" x2="196" y2="51.12" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<circle cx="101" cy="42" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="91" y="45" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">Q</text>
+<circle cx="196" cy="232" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="205" y="240" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">P</text>
+<foreignObject x="132.5" y="2" width="32" height="37"><div xmlns="http://www.w3.org/1999/xhtml" style="display:grid;place-items:center;height:100%;color:var(--blue);font-size:21px;line-height:1">$3$</div></foreignObject>
+<foreignObject x="201" y="115" width="35" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="display:grid;place-items:center;height:100%;color:var(--green);font-size:21px;line-height:1">$6$</div></foreignObject>
+</svg>
+<figcaption>从 $Q$ 向右再向下到达 <span class="punctuation-unit">$P$。</span>水平边和竖直边的长度分别是两坐标差的绝对值。</figcaption>
+</figure>
+<p>由勾股定理，弦长为</p>
+<div class="formula-card">$$|PQ|=\sqrt{3^2+6^2}=\sqrt{45}=3\sqrt5.$$</div>
+  </div>
+</section>
+<section class="section" id="root-difference">
+  <div class="marker" aria-hidden="true"><span>02</span>弦长公式</div>
+  <div class="section-body prose">
+<h2>斜率和横坐标之差就能给出弦长</h2>
+<p>在非竖直直线 $y=kx+m$ 上，设弦的两端为 <span class="punctuation-unit">$P(x_1,y_1)$、</span><span class="punctuation-unit">$Q(x_2,y_2)$。</span>把两点的纵坐标相减，常数项 $m$ 抵消，得到 <span class="punctuation-unit">$y_1-y_2=k(x_1-x_2)$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 322 182" role="img" aria-label="非竖直弦的端点 P、Q 之间有水平和竖直位移，构成直角三角形。">
+<line x1="74" y1="137.5" x2="227" y2="55.9" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<line x1="74" y1="137.5" x2="227" y2="137.5" stroke="var(--blue)" stroke-width="var(--h-guide-width)" stroke-dasharray="5 3"/>
+<line x1="227" y1="137.5" x2="227" y2="55.9" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-dasharray="5 3"/>
+<line x1="219.52" y1="137.5" x2="219.52" y2="130.02" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="219.52" y1="130.02" x2="227" y2="130.02" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<circle cx="74" cy="137.5" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="71" y="115.5" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="15" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">P(x₁, y₁)</text>
+<circle cx="227" cy="55.9" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="224" y="42.9" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="15" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">Q(x₂, y₂)</text>
+<foreignObject x="99" y="143" width="106" height="26"><div xmlns="http://www.w3.org/1999/xhtml" style="display:grid;place-items:center;height:100%;color:var(--blue);font-size:17px;line-height:1">$|x_1-x_2|$</div></foreignObject>
+<foreignObject x="232" y="77" width="86" height="30"><div xmlns="http://www.w3.org/1999/xhtml" style="display:grid;place-items:center;height:100%;color:var(--green);font-size:17px;line-height:1">$|y_1-y_2|$</div></foreignObject>
+</svg>
+<figcaption>弦是斜边。直线的斜率把竖直方向的坐标差与水平方向的坐标差联系起来。</figcaption>
+</figure>
+<p>代入两点间的距离公式，两项都含有同一个平方因式。把它提出来，得到</p>
+<div class="formula-card">$$\begin{aligned}
+|PQ|^2&=(x_1-x_2)^2+(y_1-y_2)^2\\
+&=(1+k^2)(x_1-x_2)^2.
+\end{aligned}$$</div>
+<p>长度取非负值。两边开平方后，横坐标之差要取绝对值，弦长为</p>
+<div class="formula-card">$$|PQ|=\sqrt{1+k^2}\,|x_1-x_2|.$$</div>
+<p>如果只求弦长，横坐标的差可以直接从消元后的方程求出。设它是二次方程 <span class="punctuation-unit">$\alpha x^2+\beta x+\gamma=0$，</span>其中 <span class="punctuation-unit">$\alpha\ne0$。</span>当判别式 $\Delta=\beta^2-4\alpha\gamma>0$ 时，才有两个不同的实根 <span class="punctuation-unit">$x_1,x_2$。</span></p>
+<p>把左边写成 <span class="punctuation-unit">$\alpha(x-x_1)(x-x_2)$。</span>展开后比较一次项及常数项的系数，得 <span class="punctuation-unit">$x_1+x_2=-\frac{\beta}{\alpha}$、</span><span class="punctuation-unit">$x_1x_2=\frac{\gamma}{\alpha}$。</span>用两根的和与积表示两根之差的平方，就有</p>
+<div class="formula-card">$$\begin{aligned}
+(x_1-x_2)^2&=(x_1+x_2)^2-4x_1x_2\\
+&=\frac{\beta^2-4\alpha\gamma}{\alpha^2}.
+\end{aligned}$$</div>
+<p>取非负平方根，得 <span class="punctuation-unit">$|x_1-x_2|=\frac{\sqrt{\Delta}}{|\alpha|}$。</span>代回弦长式，得到</p>
+<div class="formula-card">$$|PQ|=\sqrt{1+k^2}\,\frac{\sqrt{\Delta}}{|\alpha|}.$$</div>
+<p>前例的消元方程是 <span class="punctuation-unit">$x^2+9x+18=0$。</span>它的二次项系数为 $1$，判别式为 <span class="punctuation-unit">$9^2-4\times18=9$。</span>代入斜率 $k=-2$，同样得到 <span class="punctuation-unit">$|PQ|=3\sqrt5$。</span></p>
+<p>若直线竖直，斜率不存在。直接把 $x=s$ 代入曲线方程，求出两个不同的纵坐标 <span class="punctuation-unit">$y_1,y_2$，</span>弦长就是 <span class="punctuation-unit">$|y_1-y_2|$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 258 172" role="img" aria-label="在竖直线 x=s 上，两点具有同一横坐标，两端点间的竖直距离就是弦长。">
+<line x1="19.2" y1="79" x2="242.8" y2="79" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="131" y1="147.9" x2="131" y2="10.1" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M236.8 76.2L242.8 79L236.8 81.8M128.2 16.1L131 10.1L133.8 16.1" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="240.8" y="70" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--muted)">x</text>
+<text x="141" y="18.1" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--muted)">y</text>
+<line x1="173.9" y1="143.22" x2="173.9" y2="12.7" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="173.9" y1="37.4" x2="173.9" y2="122.68" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<circle cx="173.9" cy="37.4" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="181.9" y="32.4" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">P(s, y₁)</text>
+<circle cx="173.9" cy="122.68" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="181.9" y="134.68" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">Q(s, y₂)</text>
+<text x="181.9" y="94" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--amber)">s</text>
+<text x="123" y="95" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="13" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >O</text>
+</svg>
+<figcaption>弦在竖直线 $x=s$ 上，两端点之间的距离由纵坐标差直接给出。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="center">
+  <div class="marker" aria-hidden="true"><span>03</span>中心弦</div>
+  <div class="section-body prose">
+<h2>过椭圆中心的弦能取哪些长度</h2>
+<p>在椭圆 $\frac{x^2}{4}+y^2=1$ 上取一点 <span class="punctuation-unit">$P(x,y)$，</span>连接它与中心 <span class="punctuation-unit">$O(0,0)$。</span>由于椭圆关于原点对称，直线 $OP$ 和椭圆的另一交点是 <span class="punctuation-unit">$Q(-x,-y)$。</span>两段 $OP,OQ$ 等长，整条弦的长度就是 <span class="punctuation-unit">$2|OP|$。</span></p>
+<figure class="h-figure" id="central-chord">
+<svg class="h-plot" viewBox="0 0 346 225" role="img" aria-label="过椭圆中心 O 的弦 PQ 可以转动。P 和 Q 关于原点对称，弦长是 OP 的两倍。">
+<line x1="14.24" y1="111" x2="329.76" y2="111" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="172" y1="211.92" x2="172" y2="10.08" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M323.76 108.2L329.76 111L323.76 113.8M169.2 16.08L172 10.08L174.8 16.08" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="327.76" y="102" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--muted)">x</text>
+<text x="182" y="18.08" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  fill="var(--muted)">y</text>
+<ellipse cx="172" cy="111" rx="116" ry="58" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="104.59" y1="158.20" x2="172" y2="111" stroke="var(--amber)" stroke-width="var(--h-curve-width)" id="left-half"/>
+<line x1="172" y1="111" x2="239.41" y2="63.80" stroke="var(--green)" stroke-width="var(--h-curve-width)" id="right-half"/>
+<g id="plus-endpoint" transform="translate(239.41 63.80)"><circle r="4.4" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.2"/><text class="h-point-label" x="18" y="-8" text-anchor="start" fill="var(--green)">P</text></g>
+<g id="minus-endpoint" transform="translate(104.59 158.20)"><circle r="4.4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/><text class="h-point-label" x="-10" y="16" text-anchor="end" fill="var(--amber)">Q</text></g>
+<circle cx="172" cy="111" r="3" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="165" y="104" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--ink)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round"  data-origin-name>O</text>
+
+</svg>
+<div class="h-controls"><label for="chord-angle">转动中心弦</label><input id="chord-angle" type="range" min="0" max="90" step="1" value="35" aria-describedby="chord-reading"></div>
+<figcaption id="chord-reading">弦与 $x$ 轴的夹角为 <output for="chord-angle" id="angle-reading">35°</output>，弦长约为 <span class="punctuation-unit"><output for="chord-angle" id="length-reading">2.84</output>。</span></figcaption>
+</figure>
+<p>由 <span class="punctuation-unit">$|OP|^2=x^2+y^2$，</span>可得 <span class="punctuation-unit">$|PQ|^2=4(x^2+y^2)$。</span>用椭圆方程把 $y^2$ 换成 <span class="punctuation-unit">$1-\frac{x^2}{4}$，</span>弦长的平方便可用 $x^2$ 表示。</p>
+<div class="formula-card">$$\begin{aligned}
+|PQ|^2&=4\left(x^2+1-\frac{x^2}{4}\right)\\
+&=4+3x^2.
+\end{aligned}$$</div>
+<p>由于 <span class="punctuation-unit">$y^2=1-\frac{x^2}{4}\ge0$，</span>$x^2$ 可以取从 $0$ 到 $4$ 的每一个值。弦长的平方随之取遍 <span class="punctuation-unit">$[4,16]$。</span>取正平方根，就得到中心弦的长度范围</p>
+<div class="formula-card">$$2\le |PQ|\le4.$$</div>
+<p>$x=0$ 时，弦沿短轴，最短弦长为 <span class="punctuation-unit">$2$。</span>$x=\pm2$ 时，弦沿长轴，最长弦长为 <span class="punctuation-unit">$4$。</span></p>
+  </div>
+</section>
+<section class="section" id="parallel-chords">
+  <div class="marker" aria-hidden="true"><span>04</span>平行弦</div>
+  <div class="section-body prose">
+<h2>同底的两个三角形何时等高</h2>
+<p>在双曲线 $x^2-y^2=1$ 上，直线 $3x-5y=3$ 截出一条弦 <span class="punctuation-unit">$AB$。</span>另取曲线上两点 $C(-1,0)$ 和 <span class="punctuation-unit">$D\bigl(\frac{17}{8},\frac{15}{8}\bigr)$。</span>比较三角形 $ABC$ 和 $ABD$ 的面积，需要先算弦长吗？</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 356 262" role="img" aria-label="双曲线上的两条平行弦 AB 与 CD，两条虚线段是从 C、D 到底边所在直线的高。">
+<g font-family="var(--font-math)" font-style="italic">
+<path d="M16 137H332m-5 -3 5 3 -5 3 M170 250V17m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round"/>
+<text x="343" y="143" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">x</text>
+<text x="180" y="17" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--muted)">y</text>
+<polygon points="221 137 61.625 232.625 119 137" fill="var(--blue)" fill-opacity=".09" stroke="var(--blue)" stroke-width="var(--h-guide-width)"/>
+<polygon points="221 137 61.625 232.625 278.375 41.375" fill="var(--green)" fill-opacity=".09" stroke="var(--green)" stroke-width="var(--h-guide-width)"/>
+<path d="M51.837 243.59 L54.695 240.413 L57.535 237.237 L60.356 234.06 L63.158 230.884 L65.939 227.707 L68.696 224.531 L71.427 221.354 L74.131 218.177 L76.806 215.001 L79.448 211.824 L82.055 208.648 L84.623 205.471 L87.148 202.295 L89.628 199.118 L92.057 195.941 L94.431 192.765 L96.743 189.588 L98.989 186.412 L101.162 183.235 L103.254 180.059 L105.258 176.882 L107.165 173.705 L108.966 170.529 L110.651 167.352 L112.211 164.176 L113.635 160.999 L114.913 157.823 L116.034 154.646 L116.987 151.469 L117.765 148.293 L118.358 145.116 L118.761 141.94 L118.97 138.763 L118.98 135.587 L118.794 132.41 L118.412 129.233 L117.839 126.057 L117.082 122.88 L116.147 119.704 L115.044 116.527 L113.783 113.351 L112.375 110.174 L110.829 106.997 L109.157 103.821 L107.368 100.644 L105.472 97.468 L103.479 94.291 L101.396 91.115 L99.232 87.938 L96.994 84.761 L94.688 81.585 L92.321 78.408 L89.898 75.232 L87.424 72.055 L84.903 68.879 L82.339 65.702 L79.737 62.525 L77.098 59.349 L74.427 56.172 L71.726 52.996 L68.998 49.819 L66.243 46.643 L63.465 43.466 L60.666 40.289 L57.846 37.113 L55.008 33.936 L52.153 30.76 L49.281 27.583 L46.395 24.407 L43.494 21.23" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M288.163 243.59 L285.305 240.413 L282.465 237.237 L279.644 234.06 L276.842 230.884 L274.061 227.707 L271.304 224.531 L268.573 221.354 L265.869 218.177 L263.194 215.001 L260.552 211.824 L257.945 208.648 L255.377 205.471 L252.852 202.295 L250.372 199.118 L247.943 195.941 L245.569 192.765 L243.257 189.588 L241.011 186.412 L238.838 183.235 L236.746 180.059 L234.742 176.882 L232.835 173.705 L231.034 170.529 L229.349 167.352 L227.789 164.176 L226.365 160.999 L225.087 157.823 L223.966 154.646 L223.013 151.469 L222.235 148.293 L221.642 145.116 L221.239 141.94 L221.03 138.763 L221.02 135.587 L221.206 132.41 L221.588 129.233 L222.161 126.057 L222.918 122.88 L223.853 119.704 L224.956 116.527 L226.217 113.351 L227.625 110.174 L229.171 106.997 L230.843 103.821 L232.632 100.644 L234.528 97.468 L236.521 94.291 L238.604 91.115 L240.768 87.938 L243.006 84.761 L245.312 81.585 L247.679 78.408 L250.102 75.232 L252.576 72.055 L255.097 68.879 L257.661 65.702 L260.263 62.525 L262.902 59.349 L265.573 56.172 L268.274 52.996 L271.002 49.819 L273.757 46.643 L276.535 43.466 L279.334 40.289 L282.154 37.113 L284.992 33.936 L287.847 30.76 L290.719 27.583 L293.605 24.407 L296.506 21.23" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M34.85 248.69 L317.9 78.86" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M34.85 187.49 L317.9 17.66" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M221 137 L61.625 232.625" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round"/>
+<path d="M119 137 L278.375 41.375" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M119 137 L146 182" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M141.614 184.632 L138.982 180.246 L143.368 177.614" fill="none" stroke="var(--ink)" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M278.375 41.375 L305.375 86.375" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M300.989 89.007 L298.357 84.621 L302.743 81.989" fill="none" stroke="var(--ink)" stroke-width="1.15" stroke-linejoin="round"/>
+<circle cx="221" cy="137" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="237.2" y="156.2" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--amber)">A</text>
+<circle cx="61.625" cy="232.625" r="3.7" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="48.63" y="228.63" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--amber)">B</text>
+<circle cx="119" cy="137" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="104" y="130" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--green)">C</text>
+<circle cx="278.375" cy="41.375" r="3.7" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1"/>
+<text x="278.88" y="23.88" text-anchor="middle" font-size="16" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-linejoin="round" stroke-width="2.4" fill="var(--green)">D</text>
+</g></svg>
+<figcaption>从 $C,D$ 向 $AB$ 所在的直线作垂线，两条虚线段都是平行弦之间的垂直距离。$D$ 的垂足落在底边的延长线上。</figcaption>
+</figure>
+<p>两个三角形共用底边 <span class="punctuation-unit">$AB$，</span>只需比较从 $C,D$ 到直线 $AB$ 的距离。把 $C,D$ 的坐标分别代入 <span class="punctuation-unit">$3x-5y$，</span>两次都得 <span class="punctuation-unit">$-3$，</span>所以直线 $CD$ 的方程是 <span class="punctuation-unit">$3x-5y=-3$。</span>它和 $AB$ 平行，两条平行线间的距离处处相等。两个三角形同底等高，面积相等。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>直线截出一条弦的前提是有两个不同的交点。求端点时，把消元所得的两根分别代回去。只求长度时，非竖直弦可用 <span class="punctuation-unit">$\sqrt{1+k^2}\,|x_1-x_2|$，</span>竖直弦直接取纵坐标差的绝对值。若弦经过椭圆中心，中心到一个端点的距离就给出了弦长的一半。两个三角形共底，另两个顶点又在同一条与底边平行的直线上，两高就相等，面积也相等。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="21_直线与圆锥曲线的交点.html">← 上一篇 · 直线与圆锥曲线的交点</a>
+  <a class="pager-home" href="../index.html#line-conic">H 篇目录</a>
+  <a class="pager-next" href="23_抛物线的焦点弦.html">下一篇 · 抛物线的焦点弦 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+<script src="../assets/plot-labels.js"></script>
+<script>
+(() => {
+  const figure = document.getElementById('central-chord');
+  const ellipse = figure.querySelector('ellipse');
+  const cx = ellipse.cx.baseVal.value;
+  const cy = ellipse.cy.baseVal.value;
+  const rx = ellipse.rx.baseVal.value;
+  const ry = ellipse.ry.baseVal.value;
+  const unit = rx / 2;
+  const slider = figure.querySelector('#chord-angle');
+  const angleText = figure.querySelector('#angle-reading');
+  const lengthText = figure.querySelector('#length-reading');
+  const p = figure.querySelector('#plus-endpoint');
+  const q = figure.querySelector('#minus-endpoint');
+  const pName = p.querySelector('text');
+  const qName = q.querySelector('text');
+  const originName = figure.querySelector('[data-origin-name]');
+  const right = figure.querySelector('#right-half');
+  const left = figure.querySelector('#left-half');
+
+  function update() {
+    const theta = Number(slider.value) * Math.PI / 180;
+    const cosine = Math.cos(theta);
+    const sine = Math.sin(theta);
+    const radius = 1 / Math.hypot(cosine / rx, sine / ry);
+    const dx = radius * cosine;
+    const dy = radius * sine;
+    right.setAttribute('x2', cx + dx);
+    right.setAttribute('y2', cy - dy);
+    left.setAttribute('x1', cx - dx);
+    left.setAttribute('y1', cy + dy);
+    p.setAttribute('transform', 'translate(' + (cx + dx) + ' ' + (cy - dy) + ')');
+    q.setAttribute('transform', 'translate(' + (cx - dx) + ' ' + (cy + dy) + ')');
+    HPlotLabels.place(ellipse.ownerSVGElement, [
+      {label: originName, candidates: [[cx + 7, cy + 18, 'start'], ...HPlotLabels.around(cx, cy)]},
+      {label: pName, candidates: [[9, -7, 'start'], ...HPlotLabels.around(0, 0)]},
+      {label: qName, candidates: [[-9, 16, 'end'], ...HPlotLabels.around(0, 0)]}
+    ]);
+    const length = (2 * radius / unit).toFixed(2);
+    angleText.value = slider.value + '°';
+    lengthText.value = length;
+    slider.setAttribute('aria-valuetext', slider.value + ' 度，弦长约为 ' + length);
+  }
+
+  slider.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>

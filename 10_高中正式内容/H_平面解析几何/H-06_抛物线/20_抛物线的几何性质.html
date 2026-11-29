@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="抛物线的顶点在哪里，开口朝哪边，又有多宽？从方程读出这些性质，就能用拱顶的高度和路面的宽度判断一辆车能否通过隧道。">
+  <title>抛物线的几何性质 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<!-- Source: 10_高中正式内容/G_几何坐标与空间关系/G-18_抛物线/02_抛物线的几何性质.md; SHA256: 5a0904e73ca69ede2e6b73ecfe5dde52821afba931ee731a6572d6efa367b732 -->
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#parabola">H 篇目录</a>
+  <a class="nav-link" href="19_抛物线的定义与标准方程.html">定义与方程</a>
+  <a class="nav-link" href="20_抛物线的几何性质.html" aria-current="page">几何性质</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 抛物线 · 20</span>
+  <h1>抛物线的几何性质</h1>
+  <p class="lead">抛物线的顶点在哪里，开口朝哪边，又有多宽？从方程读出这些性质，就能用拱顶的高度和路面的宽度判断一辆车能否通过隧道。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="range">
+  <div class="marker" aria-hidden="true"><span>01</span>范围</div>
+  <div class="section-body prose">
+<h2>平方项决定曲线落在哪一侧</h2>
+<p>以 $y^2=2px$（<span class="punctuation-unit">$p>0$）</span>为例，把 $x$ 单独写在等号左边，得到</p>
+<div class="formula-card">$$x=\frac{y^2}{2p}$$</div>
+<p>$y$ 取任意实数，右边都大于或等于零，因此曲线上没有横坐标为负的点。反过来，每给一个 <span class="punctuation-unit">$x>0$，</span>都有 $y=\pm\sqrt{2px}$ 两个值。横坐标可以任意大，曲线便向右无限延伸。</p>
+<figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 345 287" role="img" aria-label="顶点 O 在原点。横坐标同为正数 x₀ 的两点 M 和 M′ 分居 x 轴两侧，对称且到轴的距离相同。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M20 145H321m-6 -3 6 3 -6 3 M99 273V18m-3 6 3 -6 3 6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="331" y="151" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="111" y="20" text-anchor="middle"  fill="var(--muted)">y</text>
+<path d="M238.24 27 Q-40.24 145 238.24 263" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<line x1="162" y1="65.6275" x2="162" y2="224.373" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="5 4" />
+<circle cx="99" cy="145" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="88.9" y="166.1" text-anchor="middle"  fill="var(--blue)">O</text>
+<circle cx="162" cy="65.6275" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<circle cx="162" cy="224.373" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="171" y="80.63" text-anchor="start" fill="var(--amber)" >M</text>
+<text x="171" y="220.37" text-anchor="start" fill="var(--amber)" >M′</text>
+<text x="170" y="139" text-anchor="start"  fill="var(--muted)">x₀</text>
+</g>
+</svg>
+<figcaption>固定横坐标 <span class="punctuation-unit">$x_0>0$，</span>竖线截出上下对称的两点 $M$ 和 <span class="punctuation-unit">$M^{\prime}$。</span>当 $x_0=0$ 时，两点合到顶点 <span class="punctuation-unit">$O$。</span></figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="symmetry">
+  <div class="marker" aria-hidden="true"><span>02</span>对称轴与顶点</div>
+  <div class="section-body prose">
+<h2>上下两个点在顶点合为一个</h2>
+<p>上图中的 $M$ 和 $M'$ 横坐标相同，纵坐标互为相反数。用 $-y$ 代替 <span class="punctuation-unit">$y$，</span>方程里的 $y^2$ 不变，所以 $x$ 轴是抛物线的<strong>对称轴</strong>。</p>
+<p>在对称轴上，<span class="punctuation-unit">$y=0$。</span>代入 $y^2=2px$ 后得到 <span class="punctuation-unit">$2px=0$，</span>由于 <span class="punctuation-unit">$p>0$，</span>只能取 <span class="punctuation-unit">$x=0$。</span>曲线与对称轴的交点叫作<strong>顶点</strong>。这里的顶点是原点 <span class="punctuation-unit">$O(0,0)$，</span>也是曲线上最靠左的点。</p>
+  </div>
+</section>
+<section class="section" id="opening">
+  <div class="marker" aria-hidden="true"><span>03</span>开口宽度</div>
+  <div class="section-body prose">
+<h2>在同一横坐标处比较开口宽窄</h2>
+<p>同样向右开口的抛物线也有宽窄之分。在同一坐标系中，取竖线 $x=4$ 与三条抛物线相交。对 <span class="punctuation-unit">$y^2=x$、</span><span class="punctuation-unit">$y^2=2x$、</span><span class="punctuation-unit">$y^2=4x$，</span>上方交点的纵坐标依次为 <span class="punctuation-unit">$2$、</span><span class="punctuation-unit">$2\sqrt2$、</span><span class="punctuation-unit">$4$，</span>下方交点与它们关于 $x$ 轴对称。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 314 285" role="img" aria-label="竖线 x=4 与 y²=x、y²=2x、y²=4x 的上半支交于 A、B、C，三个点离 x 轴越来越远。">
+<path d="M 40.7 143 L 270.7 143" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 66 272.95 L 66 13.05" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 265.7 140.6 L 270.7 143 L 265.7 145.4" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 63.6 18.05 L 66 13.05 L 68.4 18.05" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268.7" y="135" text-anchor="middle" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--muted)">x</text>
+<text x="76" y="18.05" text-anchor="middle" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--muted)">y</text>
+<path d="M 158 258 L 158 28" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text class="h-diagram-number" x="151" y="161" text-anchor="middle" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--muted)">4</text>
+<text x="55" y="160" text-anchor="middle" fill="var(--ink)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">O</text>
+<path d="M 213.2 201.19 Q -81.2 143 213.2 84.81" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="158" cy="189.0" r="3.4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="158" cy="97.0" r="3.4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="166" y="116" text-anchor="start" fill="var(--blue)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">A</text>
+<path d="M 213.2 225.29 Q -81.2 143 213.2 60.71" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="158" cy="208.05" r="3.4" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="158" cy="77.95" r="3.4" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="187" y="108.95" text-anchor="start" fill="var(--green)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">B</text>
+<path d="M 213.2 259.37 Q -81.2 143 213.2 26.63" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="158" cy="235.0" r="3.4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="158" cy="51.0" r="3.4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="178" y="61" text-anchor="start" fill="var(--amber)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">C</text>
+</svg>
+<figcaption>固定 <span class="punctuation-unit">$x=4$。</span>点 $A,B,C$ 分别在 <span class="punctuation-unit">$y^2=x$、</span><span class="punctuation-unit">$y^2=2x$、</span>$y^2=4x$ 上，与各自下方的对称点相连，得到三条逐渐变长的竖直弦。</figcaption>
+</figure>
+<p>一般地，固定 <span class="punctuation-unit">$x_0>0$，</span>竖线截得 $y^2=2px$ 上两点的纵坐标为 <span class="punctuation-unit">$\pm\sqrt{2px_0}$。</span>两点相距 <span class="punctuation-unit">$2\sqrt{2px_0}$，</span>所以固定横坐标后，$p$ 越大，开口越宽。</p>
+  </div>
+</section>
+<section class="section" id="eccentricity">
+  <div class="marker" aria-hidden="true"><span>04</span>离心率</div>
+  <div class="section-body prose">
+<h2>到焦点与到准线的距离之比恒为一</h2>
+<p>向右开口时，焦点为 <span class="punctuation-unit">$F\left(\frac p2,0\right)$，</span>准线为 <span class="punctuation-unit">$l:x=-\frac p2$。</span>从曲线上一点 $M$ 向准线作垂线，垂足为 <span class="punctuation-unit">$H$。</span>点到准线的距离 <span class="punctuation-unit">$|MH|=x+\frac p2\ge\frac p2>0$，</span>因此可以用它作分母。</p>
+<figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 350 296" role="img" aria-label="动点 M 到焦点 F 的线段与到准线 l 的垂线段 MH 等长。K 是焦点在准线上的垂足，原点 O 是 KF 的中点。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M20 159H326m-6 -3 6 3 -6 3 M123 282V18m-3 6 3 -6 3 6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="336" y="165" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="135" y="20" text-anchor="middle"  fill="var(--muted)">y</text>
+<line x1="83" y1="20" x2="83" y2="279" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 4" />
+<text x="73" y="31" text-anchor="middle" fill="var(--green)" >l</text>
+<path d="M219.1 35 Q26.9 159 219.1 283" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<line x1="83" y1="59" x2="185.5" y2="59" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<line x1="163" y1="159" x2="185.5" y2="59" stroke="var(--purple)" stroke-width="var(--h-curve-width)" />
+<path d="M83 67 h8 v-8" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" />
+<circle cx="83" cy="159" r="3.6" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="74" y="178" text-anchor="end" fill="var(--green)" >K</text>
+<circle cx="123" cy="159" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="112.9" y="180.1" text-anchor="middle" fill="var(--ink)" >O</text>
+<circle cx="163" cy="159" r="3.6" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="166" y="182" text-anchor="middle" fill="var(--purple)" >F</text>
+<circle cx="83" cy="59" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="74" y="63" text-anchor="end" fill="var(--amber)" >H</text>
+<circle cx="185.5" cy="59" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="202.7" y="67.2" text-anchor="start" fill="var(--blue)" >M</text>
+<path d="M83 149v-5H163v5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="109" y="138" text-anchor="middle"  fill="var(--muted)">p</text>
+</g>
+</svg>
+<figcaption>从 $M$ 向准线 $l$ 作垂线，得到垂足 <span class="punctuation-unit">$H$。</span>线段 $MF$ 和 $MH$ 分别给出定义中的两种距离。</figcaption>
+</figure>
+<p>点到焦点的距离与它到准线的距离之比叫作<strong>离心率</strong>。由抛物线的等距条件 <span class="punctuation-unit">$|MF|=|MH|$，</span>得到</p>
+<div class="formula-card">$$e=\frac{|MF|}{d(M,l)}=\frac{|MF|}{|MH|}=1$$</div>
+<p>改变开口方向后，等距条件仍然成立，所以四种方向的抛物线都有 <span class="punctuation-unit">$e=1$。</span>这个距离比也能用来<a href="../H-08_轨迹与曲线/26_三种圆锥曲线的共同特征.html">比较椭圆、抛物线和双曲线</a>。</p>
+  </div>
+</section>
+<section class="section" id="down">
+  <div class="marker" aria-hidden="true"><span>05</span>向下开口</div>
+  <div class="section-body prose">
+<h2>从一个负号读出最高点</h2>
+<p>对于 <span class="punctuation-unit">$x^2=-6y$，</span>把 $y$ 单独写出来得到 <span class="punctuation-unit">$y=-\frac{x^2}{6}$。</span>因此 <span class="punctuation-unit">$y\le0$，</span>而 $x$ 与 $-x$ 给出相同的 <span class="punctuation-unit">$y$。</span>对称轴是 $y$ 轴，在 $x=0$ 时取到最高点 <span class="punctuation-unit">$O(0,0)$。</span></p>
+<p>与 $x^2=-2py$ 对照可得 <span class="punctuation-unit">$p=3$。</span>焦点在开口的一侧，准线在另一侧，它们的位置分别为</p>
+<div class="formula-card">$$F\left(0,-\frac32\right),\qquad l:\ y=\frac32$$</div><figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 350 238" role="img" aria-label="向下开口的抛物线以原点为最高点，焦点 F 在 y 轴负半轴，水平准线 l 在顶点上方。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M20 83H326m-6 -3 6 3 -6 3 M177 224V18m-3 6 3 -6 3 6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="336" y="89" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="189" y="20" text-anchor="middle"  fill="var(--muted)">y</text>
+<line x1="31" y1="47" x2="318" y2="47" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 4" />
+<text x="309" y="39" text-anchor="middle" fill="var(--green)" >l</text>
+<path d="M48 198.562Q177 -32.5625 306 198.562" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<circle cx="177" cy="83" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="166" y="72" text-anchor="middle"  fill="var(--blue)">O</text>
+<circle cx="177" cy="119" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="187" y="128" text-anchor="start" fill="var(--amber)" >F</text>
+</g>
+</svg>
+<figcaption>只有顶点在 $x$ 轴上，其余各点都在轴的下方。焦点位于顶点正下方，准线在顶点正上方，两处与顶点的距离都是 <span class="punctuation-unit">$\frac32$。</span></figcaption>
+</figure>
+<p>这条曲线有最高点，却向下无限延伸。如果绕某一点旋转 <span class="punctuation-unit">$180^\circ$，</span>向下无限延伸的部分会转到上方，所以图形无法与自身重合。其他方向同理，抛物线有对称轴，没有对称中心。</p>
+  </div>
+</section>
+<section class="section" id="tunnel">
+  <div class="marker" aria-hidden="true"><span>06</span>隧道净高</div>
+  <div class="section-body prose">
+<h2>车辆能否通过取决于车顶两角处的净高</h2>
+<p>一座隧道的横截面是向下开口的抛物线，路面宽 $6$ 米，中央净高 $4.5$ 米。一辆横截面为矩形的车宽 $2$ 米、高 $4.3$ 米，沿路面正中行驶，它能通过吗？</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 340 274" role="img" aria-label="隧道中央高 4.5 米。宽 2 米的矩形车身位于正中，车顶两角突到蓝色拱线以上。">
+<path d="M 12.38 229 L 325.62 229" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 169 245.4 L 169 12.52" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 320.62 226.6 L 325.62 229 L 320.62 231.4" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 166.6 17.52 L 169 12.52 L 171.4 17.52" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="323.62" y="218" text-anchor="middle" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--muted)">x</text>
+<text x="179" y="17.52" text-anchor="middle" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--muted)">y</text>
+<path d="M 128 229 L 128 52.7 L 210 52.7 L 210 229 Z" fill="var(--amber)" fill-opacity=".082" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 46 229 Q 169 -140 292 229" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 46 229 L 292 229" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46" cy="229" r="3.3" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text class="h-diagram-number" x="46" y="249" text-anchor="middle" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--blue)">−3</text>
+<text class="h-diagram-number" x="128" y="249" text-anchor="middle" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--muted)">−1</text>
+<text x="161" y="249" text-anchor="middle" fill="var(--ink)" font-size="14" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">O</text>
+<text class="h-diagram-number" x="210" y="249" text-anchor="middle" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--muted)">1</text>
+<circle cx="292" cy="229" r="3.3" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text class="h-diagram-number" x="292" y="249" text-anchor="middle" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" fill="var(--blue)">3</text>
+<circle cx="169" cy="44.5" r="3.4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="156" y="28.5" text-anchor="end" fill="var(--blue)" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">4.5 m</text>
+<circle cx="128" cy="52.7" r="3.4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="128" cy="65" r="2.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="210" cy="52.7" r="3.4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<circle cx="210" cy="65" r="2.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text class="h-diagram-note" x="189" y="149" text-anchor="middle" fill="var(--amber)" font-size="16" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">车身</text>
+</svg>
+<figcaption>橙色两点是车顶两角。它们的正下方各有一个蓝点，表示在同一横坐标处的拱壁高度。</figcaption>
+</figure>
+<p>取路面中点为原点，$x$ 轴沿路面，$y$ 轴竖直向上，以米为单位。拱顶是 <span class="punctuation-unit">$(0,4.5)$，</span>两端是 <span class="punctuation-unit">$(-3,0)$、</span><span class="punctuation-unit">$(3,0)$。</span>由对称轴和顶点可设拱线为 <span class="punctuation-unit">$y=4.5-qx^2$，</span>其中 <span class="punctuation-unit">$q>0$。</span>代入右端点得 <span class="punctuation-unit">$0=4.5-9q$，</span>所以 <span class="punctuation-unit">$q=\frac12$，</span>拱线为</p>
+<div class="formula-card">$$y=4.5-\frac{x^2}{2},\qquad -3\le x\le3.$$</div>
+<p>车顶两角离中线各 $1$ 米。由中线向两侧走，拱线越来越低，因此只需检查 $x=\pm1$ 处的净高。代入得到 $4.5-\frac12=4$ 米，比车顶低 $0.3$ 米。虽然拱顶高于车辆，车顶两角仍会碰到拱壁，这辆车无法通过。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>07</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>对 <span class="punctuation-unit">$y^2=2px$，</span>对称轴是 $x$ 轴，顶点是原点。在同一正横坐标处，$p$ 越大，开口越宽。开口方向改变后，顶点和对称轴仍能帮助建系，离心率始终等于 <span class="punctuation-unit">$1$。</span>求拱形截面的可用高度时，还要代入物体边缘的横坐标。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="19_抛物线的定义与标准方程.html">← 上一篇 · 抛物线的定义与标准方程</a>
+  <a class="pager-home" href="../index.html#parabola">H 篇目录</a>
+  <a class="pager-next" href="../H-07_直线与圆锥曲线/21_直线与圆锥曲线的交点.html">下一篇 · 直线与圆锥曲线的交点 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

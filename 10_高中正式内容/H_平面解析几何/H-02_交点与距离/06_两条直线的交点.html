@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="两条直线在哪里相交？把两条线的方程联立，每一组解都给出一个公共点。解的个数还能区分相交、平行与重合。">
+  <title>两条直线的交点 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="../assets/plot-labels.js"></script>
+  <script type="module" src="../assets/intersection.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#distance">H 篇目录</a>
+  <a class="nav-link" href="06_两条直线的交点.html" aria-current="page">两线交点</a>
+  <a class="nav-link" href="07_两点的距离与中点.html">距离与中点</a>
+  <a class="nav-link" href="08_点到直线与两条平行线的距离.html">点到直线的距离</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 交点与距离 · 06</span>
+  <h1>两条直线的交点</h1>
+  <p class="lead">两条直线在哪里相交？把两条线的方程联立，每一组解都给出一个公共点。解的个数还能区分相交、平行与重合。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="common-point">
+  <div class="marker" aria-hidden="true"><span>01</span>公共解</div>
+  <div class="section-body prose">
+<h2>交点的坐标同时满足两个方程</h2>
+<p>直线 $\ell_1$ 上每个点的坐标都满足 <span class="punctuation-unit">$x+y=3$，</span>直线 $\ell_2$ 上每个点的坐标都满足 <span class="punctuation-unit">$2x-y=0$。</span>在交点处，同一对坐标要同时满足这两个方程。反过来，每找到一组公共解，也就找到了一个公共点。</p>
+<p>把两个方程联立。由第二式得 <span class="punctuation-unit">$y=2x$，</span>用它替换第一式中的 <span class="punctuation-unit">$y$，</span>得到 <span class="punctuation-unit">$x+2x=3$，</span>所以 <span class="punctuation-unit">$x=1$。</span>这个结果只确定了一条竖直线。把 $x=1$ 代回 <span class="punctuation-unit">$y=2x$，</span>才确定交点的纵坐标 <span class="punctuation-unit">$y=2$。</span></p>
+<figure class="h-figure" id="intersection-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 360; --h-unit: 34" viewBox="0 0 360 264" role="img" aria-labelledby="intersection-title">
+  <title id="intersection-title">下降的实线与上升的虚线交于 P(1,2)。竖向辅助线在同一横坐标处截取两条线上的点。</title>
+  <path class="h-grid-lines" d="M62 25V237 M96 25V237 M130 25V237 M164 25V237 M198 25V237 M232 25V237 M266 25V237 M300 25V237
+    M44 25H322 M44 59H322 M44 93H322 M44 127H322 M44 161H322 M44 195H322 M44 229H322"/>
+  <g class="h-axis">
+    <path d="M34 195H330m-7 -3 7 3 -7 3 M130 242V15m-3 7 3 -7 3 7"/>
+  </g>
+  <g class="h-axis-name"><text x="335" y="200" fill="var(--muted)">x</text><text x="139" y="19" fill="var(--muted)">y</text><text x="106" y="187" fill="var(--muted)">O</text></g>
+  <g class="h-tick" text-anchor="middle"><text class="h-diagram-number" x="164" y="213">1</text><text class="h-diagram-number" x="198" y="213">2</text><text class="h-diagram-number" x="230" y="213">3</text><text class="h-diagram-number" x="118" y="131">2</text></g>
+  <path d="M62 25 273 236" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+  <path d="M109 237 215 25" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-dasharray="8 4"/>
+  <g class="h-point-label"><text x="280" y="238" fill="var(--blue)">ℓ₁</text><text x="220" y="38" fill="var(--amber)">ℓ₂</text></g>
+  <path d="M130 127H164" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>
+  <path id="probe-line" d="M164 26V195" fill="none" stroke="var(--muted)" stroke-dasharray="4 5"/>
+  <circle cx="164" cy="127" r="4.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.4"/>
+  <text id="intersection-label" class="h-point-label" x="176" y="131" fill="var(--ink)">P</text>
+  <g id="probe-points" visibility="hidden">
+    <circle id="probe-first" r="5" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.6"/>
+    <circle id="probe-second" r="5" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.6"/>
+  </g>
+</svg>
+<div class="h-controls" id="probe-controls" hidden>
+  <label for="probe-x">移动竖线</label>
+  <input id="probe-x" type="range" min="0" max="2" step=".25" value="1">
+  <output for="probe-x" id="probe-values">横坐标 1，两条线的纵坐标都是 2</output>
+</div>
+<figcaption>实线表示 <span class="punctuation-unit">$x+y=3$，</span>虚线表示 <span class="punctuation-unit">$y=2x$。</span></figcaption>
+</figure>
+<p>检验交点 <span class="punctuation-unit">$P(1,2)$，</span>第一式有 <span class="punctuation-unit">$1+2=3$，</span>第二式有 <span class="punctuation-unit">$2\times1-2=0$。</span>两个等式都成立。</p>
+  </div>
+</section>
+<section class="section" id="solution-count">
+  <div class="marker" aria-hidden="true"><span>02</span>解的个数</div>
+  <div class="section-body prose">
+<h2>平行与重合时有多少公共解</h2>
+<p>比较 $y=2x+1$ 与 <span class="punctuation-unit">$y=2x-3$。</span>若有交点，在同一个横坐标处，两式算出的纵坐标应相同，即 <span class="punctuation-unit">$2x+1=2x-3$。</span>消去 $2x$ 后得到 <span class="punctuation-unit">$1=-3$，</span>因此方程组无解。两直线斜率相同且没有公共点，彼此平行。</p>
+<p>若两条直线重合，每个点都是公共点。例如把 $2x-y+1=0$ 两边同乘 <span class="punctuation-unit">$2$，</span>就得到 <span class="punctuation-unit">$4x-2y+2=0$。</span>这两个方程描述同一条直线，方程组有无穷多组解。</p>
+<div class="h-comparison h-grid-comparison">
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 220; --h-unit: 26" viewBox="0 0 220 202" role="img" aria-label="平行的两条直线，实线的纵截距为 1，虚线的纵截距为负 3。">
+  <path class="h-grid-lines" d="M32 28V180 M58 28V180 M84 28V180 M110 28V180 M136 28V180 M162 28V180 M188 28V180
+    M23 42H196 M23 68H196 M23 94H196 M23 120H196 M23 146H196 M23 172H196"/>
+  <path class="h-axis" d="M18 94H199l-6 -3m6 3 -6 3 M84 184V16l-3 6m3 -6 3 6"/>
+  <path d="M28 180 104 28" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+  <path d="M80 180 156 28" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-dasharray="8 4" fill="none"/>
+  <g class="h-axis-name"><text x="202" y="99" fill="var(--muted)">x</text><text x="91" y="20" fill="var(--muted)">y</text><text x="88" y="111" fill="var(--muted)">O</text></g>
+  <g class="h-point-label"><text class="h-diagram-number" x="67" y="65" fill="var(--blue)">1</text><text class="h-diagram-number" x="55" y="170" fill="var(--amber)">−3</text></g>
+</svg>
+<figcaption>平行。两条线的纵截距分别是 $1$ 和 <span class="punctuation-unit">$-3$，</span>取同一个 <span class="punctuation-unit">$x$，</span>纵坐标始终相差 <span class="punctuation-unit">$4$。</span></figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 220; --h-unit: 26" viewBox="0 0 220 202" role="img" aria-label="表示两个方程的实线与虚线在整个图中完全重叠。">
+  <path class="h-grid-lines" d="M32 28V180 M58 28V180 M84 28V180 M110 28V180 M136 28V180 M162 28V180 M188 28V180
+    M23 42H196 M23 68H196 M23 94H196 M23 120H196 M23 146H196 M23 172H196"/>
+  <path class="h-axis" d="M18 94H199l-6 -3m6 3 -6 3 M84 184V16l-3 6m3 -6 3 6"/>
+  <path d="M28 180 104 28" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)" fill="none"/>
+  <path d="M28 180 104 28" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-dasharray="8 5" fill="none"/>
+  <g class="h-axis-name"><text x="202" y="99" fill="var(--muted)">x</text><text x="91" y="20" fill="var(--muted)">y</text><text x="88" y="111" fill="var(--muted)">O</text></g>
+  <text class="h-diagram-number h-point-label" x="67" y="65">1</text>
+</svg>
+<figcaption>重合。实线与虚线处处叠在一起，线上的每一对坐标都同时满足两个方程。</figcaption>
+</figure>
+</div>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>03</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>联立两个直线方程，一组解就给出一个交点的完整坐标。恰有一组解时两直线相交，无解时平行，有无穷多组解时重合。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../H-01_直线与方程/05_两点式、截距式与一般式.html">← 上一篇 · 两点式、截距式与一般式</a>
+  <a class="pager-home" href="../index.html#distance">H 篇目录</a>
+  <a class="pager-next" href="07_两点的距离与中点.html">下一篇 · 两点的距离与中点 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

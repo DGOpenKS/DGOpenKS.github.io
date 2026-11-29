@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一条直线经过两个已知点。先用两点的位置写方程，再看这两点落在坐标轴上时，方程怎样记录截距。">
+  <title>两点式、截距式与一般式 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="../assets/plot-labels.js"></script>
+  <script type="module" src="../assets/two-point.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#lines">H 篇目录</a>
+  <a class="nav-link" href="01_坐标、方程与图形.html">点与方程</a>
+  <a class="nav-link" href="02_直线的倾斜角与斜率.html">倾斜角与斜率</a>
+  <a class="nav-link" href="03_用斜率判断平行与垂直.html">平行与垂直</a>
+  <a class="nav-link" href="04_点斜式与斜截式.html">点斜式与斜截式</a>
+  <a class="nav-link" href="05_两点式、截距式与一般式.html" aria-current="page">直线方程的形式</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 直线与方程 · 05</span>
+  <h1>两点式、截距式与一般式</h1>
+  <p class="lead">一条直线经过两个已知点。先用两点的位置写方程，再看这两点落在坐标轴上时，方程怎样记录截距。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="two-points">
+  <div class="marker" aria-hidden="true"><span>01</span>两点式</div>
+  <div class="section-body prose">
+<h2>用两个定点的坐标写出直线</h2>
+<p>设直线经过不同的两点 <span class="punctuation-unit">$P_1(x_1,y_1)$、</span><span class="punctuation-unit">$P_2(x_2,y_2)$。</span>若 <span class="punctuation-unit">$x_1\ne x_2$，</span>先用两点算斜率，再以 $P_1$ 为定点，点斜式便成为</p>
+<div class="formula-card">$$y-y_1=\frac{y_2-y_1}{x_2-x_1}(x-x_1)$$</div>
+<p>若 <span class="punctuation-unit">$y_1\ne y_2$，</span>两边再除以 <span class="punctuation-unit">$y_2-y_1$，</span>把横坐标的变化写在左边，就得到<strong>两点式</strong>。</p>
+<div class="formula-card">$$\frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1}$$</div>
+<p>例如，两点为 $U(4,0)$ 和 <span class="punctuation-unit">$V(0,-2)$。</span>从 $U$ 到 <span class="punctuation-unit">$V$，</span>横、纵坐标分别改变 $-4$ 和 <span class="punctuation-unit">$-2$。</span>对线上一点 <span class="punctuation-unit">$P(x,y)$，</span>两点式写作 <span class="punctuation-unit">$\frac{x-4}{-4}=\frac{y}{-2}$。</span>两个比值相同，因为从 $U$ 到 $P$ 的横、纵位移都是从 $U$ 到 $V$ 的相应位移的同一倍数。</p>
+<figure class="h-figure" data-two-point>
+<svg class="h-plot h-grid-plot" style="--h-view-width: 408; --h-unit: 40" viewBox="0 0 408 239" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="直线经过 U(4,0)、V(0,−2)，动点 P 在线上。从 U 到 P 的水平和竖直位移由虚线表示。">
+<defs>
+  <clipPath id="uv-frame"><rect x="26" y="24" width="353" height="191"/></clipPath>
+</defs>
+<path class="h-grid-lines" d="M44 24V215 M84 24V215 M124 24V215 M164 24V215 M204 24V215 M244 24V215 M284 24V215 M324 24V215 M364 24V215
+    M26 50H379 M26 90H379 M26 130H379 M26 170H379 M26 210H379"/>
+<path class="h-axis" d="M26 90 H379 m-7 -3 7 3 -7 3 M124 215 V24 m-3 7 3 -7 3 7"/>
+<text x="386" y="95" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x</text>
+<text x="132" y="25" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y</text>
+<text x="115" y="83" fill="var(--muted)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >O</text>
+<path d="M4 230 L404 30" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"  clip-path="url(#uv-frame)"/>
+<path d="M284 90 L204 90 L204 130" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none" data-leg stroke-dasharray="5 4"/>
+<circle cx="284" cy="90" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" data-u/>
+<circle cx="124" cy="170" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" data-v/>
+<text x="283" y="123" fill="var(--blue)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" data-u-label>U(4, 0)</text>
+<text x="135" y="191" fill="var(--blue)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" data-v-label>V(0, −2)</text>
+<circle cx="204" cy="130" r="5" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.3" data-p/>
+<text x="196" y="123" fill="var(--amber)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" data-p-label>P</text>
+</svg>
+<div class="h-controls" hidden>
+<label for="fraction-moved">位移倍数</label>
+<input id="fraction-moved" type="range" min="-1" max="5" step="1" value="2" aria-valuetext="0.5 倍">
+</div>
+<figcaption>从 $U$ 到 <span class="punctuation-unit">$P$，</span>横坐标<span data-horizontal>减少 2</span>，纵坐标<span data-vertical>减少 1</span>。这段位移是 $\overrightarrow{UV}$ 的 <span data-factor>0.5</span> 倍。</figcaption>
+</figure>
+<p>若两个定点横坐标相同，直线竖直，直接写 <span class="punctuation-unit">$x=x_1$。</span>若纵坐标相同，直线水平，直接写 <span class="punctuation-unit">$y=y_1$。</span>这两种情况的两点式都有一个分母为零。</p>
+  </div>
+</section>
+<section class="section" id="intercepts">
+  <div class="marker" aria-hidden="true"><span>02</span>截距式</div>
+  <div class="section-body prose">
+<h2>把直线与两轴的交点写进方程</h2>
+<p>若已知的两点恰好是轴上的交点 $(a,0)$ 和 <span class="punctuation-unit">$(0,b)$，</span>且 $a,b$ 都不为零，两点式就变为 <span class="punctuation-unit">$\frac{x-a}{-a}=\frac{y}{b}$。</span>左边等于 <span class="punctuation-unit">$1-\frac{x}{a}$，</span>移项便得到<strong>截距式</strong>。</p>
+<div class="formula-card">$$\frac{x}{a}+\frac{y}{b}=1$$</div>
+<p>直线 $UV$ 的横截距为 <span class="punctuation-unit">$4$，</span>纵截距为 <span class="punctuation-unit">$-2$，</span>故 <span class="punctuation-unit">$\frac{x}{4}+\frac{y}{-2}=1$。</span>截距取的是交点在轴上的坐标，符号也要保留。</p>
+<figure class="h-figure" >
+<svg class="h-plot h-grid-plot" style="--h-view-width: 408; --h-unit: 46" viewBox="0 0 408 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="直线穿过横轴正半轴上的 U 和纵轴负半轴上的 V。从 O 到 U 是向右 4，从 O 到 V 是向下 2。">
+<defs>
+  <clipPath id="cuts-frame"><rect x="26" y="24" width="353" height="194"/></clipPath>
+</defs>
+<path class="h-grid-lines" d="M38 24V218 M84 24V218 M130 24V218 M176 24V218 M222 24V218 M268 24V218 M314 24V218 M360 24V218
+    M26 35H379 M26 81H379 M26 127H379 M26 173H379"/>
+<path class="h-axis" d="M26 81 H379 m-7 -3 7 3 -7 3 M130 218 V24 m-3 7 3 -7 3 7"/>
+<text x="386" y="86" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x</text>
+<text x="138" y="25" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y</text>
+<path d="M-8 242 L452 12" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)" fill="none"  clip-path="url(#cuts-frame)"/>
+<path d="M130 81 L314 81" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none" />
+<path d="M314 81 L303.00 85.00 303.00 77.00 Z" fill="var(--amber)"/>
+<path d="M130 81 L130 173" stroke="var(--green)" stroke-width="var(--h-curve-width)" fill="none" />
+<path d="M130 173 L126.00 162.00 134.00 162.00 Z" fill="var(--green)"/>
+<circle cx="314" cy="81" r="3.1" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<circle cx="130" cy="173" r="3.1" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<text x="120" y="72" fill="var(--muted)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >O</text>
+<text text-anchor="middle" x="320" y="120" fill="var(--blue)" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >U(4, 0)</text>
+<text x="140" y="194" fill="var(--blue)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >V(0, −2)</text>
+<text class="h-diagram-number" x="222" y="71" fill="var(--amber)" text-anchor="middle" font-size="19" font-family="var(--font-math)" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >4</text>
+<text class="h-diagram-number" x="120" y="131" fill="var(--green)" text-anchor="end" font-size="19" font-family="var(--font-math)" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >−2</text>
+</svg>
+<figcaption>$U$ 在原点右侧，横截距为 <span class="punctuation-unit">$4$；</span>$V$ 在原点下方，纵截距为 <span class="punctuation-unit">$-2$。</span></figcaption>
+</figure>
+<p>直线过原点时，无法取到两个非零截距。水平线或竖直线也无法给出这样的两个交点，因此都不能用截距式。</p>
+  </div>
+</section>
+<section class="section" id="general">
+  <div class="marker" aria-hidden="true"><span>03</span>一般式</div>
+  <div class="section-body prose">
+<h2>把所有项移到等号同一边</h2>
+<p>将直线 $UV$ 的截距式两边同乘 <span class="punctuation-unit">$4$，</span>得到 <span class="punctuation-unit">$x-2y=4$。</span>再把 $4$ 移到左边，就得到 <span class="punctuation-unit">$x-2y-4=0$。</span>平面上每一条直线都能写成这种<strong>一般式</strong>。</p>
+<div class="formula-card">$$Ax+By+C=0$$</div>
+<p>$A,B$ 不能同时为零。若 <span class="punctuation-unit">$B\ne0$，</span>解出 <span class="punctuation-unit">$y=-\frac AB x-\frac CB$，</span>就回到斜截式。若 <span class="punctuation-unit">$B=0$，</span>必有 <span class="punctuation-unit">$A\ne0$，</span>方程给出竖直线 <span class="punctuation-unit">$x=-\frac CA$。</span>方程两边同乘一个非零数，解集不变，表示的仍是原来的直线。</p>
+  </div>
+</section>
+<section class="section" id="point-normal">
+  <div class="marker" aria-hidden="true"><span>04</span>选学</div>
+  <div class="section-body prose">
+<h2>用垂直方向写出点法式</h2>
+<p>直线的<strong>法向量</strong>是垂直于这条直线的非零向量。例如，沿直线 $UV$ 的位移是 <span class="punctuation-unit">$\overrightarrow{UV}=(-4,-2)$。</span>取 <span class="punctuation-unit">$\vec n=(1,-2)$，</span>两个向量的数量积为 <span class="punctuation-unit">$(-4)\times1+(-2)\times(-2)=0$，</span>所以 $\vec n$ 是这条直线的一个法向量。</p>
+<figure class="h-figure" >
+<svg class="h-plot h-grid-plot" style="--h-view-width: 408; --h-unit: 45" viewBox="0 0 408 244" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从 U 指向 V 的方向向量与从 U 向右 1、向下 2 的法向量垂直，U 处标出直角。">
+<defs>
+  <clipPath id="normal-frame"><rect x="26" y="24" width="353" height="196"/></clipPath>
+</defs>
+<path class="h-grid-lines" d="M65 24V220 M110 24V220 M155 24V220 M200 24V220 M245 24V220 M290 24V220 M335 24V220
+    M26 41H379 M26 86H379 M26 131H379 M26 176H379"/>
+<path class="h-axis" d="M26 86 H379 m-7 -3 7 3 -7 3 M110 220 V24 m-3 7 3 -7 3 7"/>
+<text x="386" y="91" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >x</text>
+<text x="118" y="25" fill="var(--muted)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >y</text>
+<path d="M-25 243.5 L425 18.5" stroke="var(--body)" stroke-width="var(--h-guide-width)" fill="none"  stroke-dasharray="5 5" clip-path="url(#normal-frame)"/>
+<circle cx="290" cy="86" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<circle cx="110" cy="176" r="4.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.3" />
+<path d="M290 86 L110 176" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none" />
+<path d="M110 176 L118.05 167.50 121.63 174.66 Z" fill="var(--blue)"/>
+<path d="M290 86 L335 176" stroke="var(--amber)" stroke-width="var(--h-curve-width)" fill="none" />
+<path d="M335 176 L326.50 167.95 333.66 164.37 Z" fill="var(--amber)"/>
+<path d="M276.315 92.8424 L283.158 106.527 L296.842 99.6847" stroke="var(--body)" stroke-width="var(--h-guide-width)" fill="none" />
+<text x="100" y="78" fill="var(--muted)" text-anchor="end" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >O</text>
+<text x="284" y="62" fill="var(--blue)" text-anchor="middle" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >U(4, 0)</text>
+<text x="120" y="199" fill="var(--blue)" text-anchor="start" font-size="17" font-family="var(--font-math)" font-style="italic" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >V(0, −2)</text>
+<text x="183" y="109" fill="var(--blue)" text-anchor="middle" font-size="17" font-family="var(--font-math)" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >(−4, −2)</text>
+<text x="337" y="199" fill="var(--amber)" text-anchor="middle" font-size="17" font-family="var(--font-math)" stroke="var(--h-plot-paper)" stroke-width="3" paint-order="stroke" >(1, −2)</text>
+</svg>
+<figcaption>从 $U$ 指向 $V$ 的位移是 <span class="punctuation-unit">$(-4,-2)$。</span>另一支箭头从 $U$ 向右 <span class="punctuation-unit">$1$、</span>向下 <span class="punctuation-unit">$2$，</span>表示法向量 <span class="punctuation-unit">$(1,-2)$；</span>两支箭头成直角。</figcaption>
+</figure>
+<p>一般地，已知定点 $P_0(x_0,y_0)$ 和法向量 <span class="punctuation-unit">$\vec n=(A,B)$。</span>点 $P(x,y)$ 在这条直线上的条件是 <span class="punctuation-unit">$\vec n\cdot\overrightarrow{P_0P}=0$。</span>把位移的两个分量代入数量积，得到<strong>点法式</strong>。</p>
+<div class="formula-card">$$A(x-x_0)+B(y-y_0)=0$$</div>
+<p>取图中的 $U(4,0)$ 作定点，代入法向量 <span class="punctuation-unit">$(1,-2)$，</span>就有 <span class="punctuation-unit">$(x-4)-2y=0$。</span>去掉括号，仍是前面得到的一般式 <span class="punctuation-unit">$x-2y-4=0$。</span></p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>已知两点，先看横、纵坐标是否分别相同。斜线可用两点式，水平线或竖直线直接写出固定的坐标。两个非零截距已知时，截距式保留了与两轴的交点信息。一般式适用于所有直线。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="04_点斜式与斜截式.html">← 上一篇 · 点斜式与斜截式</a>
+  <a class="pager-home" href="../index.html#lines">H 篇目录</a>
+  <a class="pager-next" href="../H-02_交点与距离/06_两条直线的交点.html">下一篇 · 两条直线的交点 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

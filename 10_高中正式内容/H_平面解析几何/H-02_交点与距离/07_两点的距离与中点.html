@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="知道线段两端的坐标，就能算出它有多长、中点在哪里。从这个中点出发，还能找到平面上所有到两端等距的点。">
+  <title>两点的距离与中点 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#distance">H 篇目录</a>
+  <a class="nav-link" href="06_两条直线的交点.html">两线交点</a>
+  <a class="nav-link" href="07_两点的距离与中点.html" aria-current="page">距离与中点</a>
+  <a class="nav-link" href="08_点到直线与两条平行线的距离.html">点到直线的距离</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 交点与距离 · 07</span>
+  <h1>两点的距离与中点</h1>
+  <p class="lead">知道线段两端的坐标，就能算出它有多长、中点在哪里。从这个中点出发，还能找到平面上所有到两端等距的点。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="length">
+  <div class="marker" aria-hidden="true"><span>01</span>距离</div>
+  <div class="section-body prose">
+<h2>由两段坐标差求线段的长度</h2>
+<p>取 <span class="punctuation-unit">$A(0,0)$、</span><span class="punctuation-unit">$B(4,2)$。</span>从 $A$ 向右走 $4$ 个单位到 <span class="punctuation-unit">$D(4,0)$，</span>再向上走 $2$ 个单位到 <span class="punctuation-unit">$B$。</span>横段 $AD$ 和竖段 $DB$ 互相垂直，连接两端的 $AB$ 就是斜边。由勾股定理，<span class="punctuation-unit">$AB=\sqrt{4^2+2^2}=2\sqrt5$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 390; --h-unit: 54" viewBox="0 0 390 236" role="img" aria-label="从 A(0,0) 到 D(4,0) 的水平段长 4，D 到 B(4,2) 的竖直段长 2。线段 AB 是斜边。">
+<path class="h-grid-lines" d="M69 22V217 M123 22V217 M177 22V217 M231 22V217 M285 22V217 M339 22V217
+    M31 26H357 M31 80H357 M31 134H357 M31 188H357"/>
+<path class="h-axis" d="M31 188 L357 188l-6 -3m6 3 -6 3"/>
+<path class="h-axis" d="M69 217 L69 22l-3 6m3 -6 3 6"/>
+<text x="369" y="194" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="87" y="35" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">y</text>
+<path d="M69 188 L285 188 L285 80" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)"/>
+<path d="M273 188 L273 176 L285 176" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)"/>
+<path d="M69 188 L285 80" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)"/>
+<circle cx="285" cy="188" r="4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text text-anchor="middle" x="289" y="222" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">D(4, 0)</text>
+<text class="h-diagram-number" x="178" y="211" text-anchor="middle" font-family="var(--font-math)" font-size="18" font-style="normal" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">4</text>
+<text class="h-diagram-number" x="301" y="139" text-anchor="middle" font-family="var(--font-math)" font-size="18" font-style="normal" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">2</text>
+<circle cx="69" cy="188" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="285" cy="80" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text text-anchor="start" x="79" y="222" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">A(0, 0)</text>
+<text x="290" y="66" text-anchor="start" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">B(4, 2)</text>
+</svg>
+<figcaption>横向走 <span class="punctuation-unit">$4$、</span>纵向走 $2$ 构成两条直角边。两点间的距离是蓝色斜边 $AB$ 的长度。</figcaption>
+</figure>
+<p>把端点换成 <span class="punctuation-unit">$A(x_1,y_1)$、</span><span class="punctuation-unit">$B(x_2,y_2)$，</span>两条直角边的长度分别为 <span class="punctuation-unit">$|x_2-x_1|$、</span><span class="punctuation-unit">$|y_2-y_1|$。</span>平方后相加，再取非负的平方根，得到</p>
+<div class="formula-card">$$AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$$</div>
+<p>如果两点同高，纵坐标差为零，距离就是横坐标差的绝对值。两点在同一条竖直线上时同理。两个坐标都相同时，距离为零。</p>
+  </div>
+</section>
+<section class="section" id="midpoint">
+  <div class="marker" aria-hidden="true"><span>02</span>中点</div>
+  <div class="section-body prose">
+<h2>从起点走一半位移就到中点</h2>
+<p>仍从 $A(0,0)$ 出发，到 $B(4,2)$ 的位移是 <span class="punctuation-unit">$(4,2)$。</span>沿 $AB$ 走一半，横坐标增加 <span class="punctuation-unit">$2$，</span>纵坐标增加 <span class="punctuation-unit">$1$，</span>正好到达中点 <span class="punctuation-unit">$M(2,1)$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 390; --h-unit: 54" viewBox="0 0 390 236" role="img" aria-label="AB 的中点 M(2,1) 在两端正中。虚线给出 M 的横坐标 2 和纵坐标 1。">
+<path class="h-grid-lines" d="M69 22V217 M123 22V217 M177 22V217 M231 22V217 M285 22V217 M339 22V217
+    M31 26H357 M31 80H357 M31 134H357 M31 188H357"/>
+<path class="h-axis" d="M31 188 L357 188l-6 -3m6 3 -6 3"/>
+<path class="h-axis" d="M69 217 L69 22l-3 6m3 -6 3 6"/>
+<text x="369" y="194" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="87" y="35" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">y</text>
+<path d="M69 134 L177 134 L177 188" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="5 4"/>
+<path d="M69 188 L285 80" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)"/>
+<path d="M120.76 156.53 L125.24 165.47" fill="none" stroke="var(--blue)" stroke-width="2.0"/>
+<path d="M228.76 102.53 L233.24 111.47" fill="none" stroke="var(--blue)" stroke-width="2.0"/>
+<circle cx="177" cy="134" r="4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="189" y="159" text-anchor="start" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">M(2, 1)</text>
+<text class="h-diagram-number" x="177" y="215" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="normal" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">2</text>
+<text class="h-diagram-number" x="55" y="140" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="normal" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">1</text>
+<circle cx="69" cy="188" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="285" cy="80" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text text-anchor="start" x="79" y="222" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">A(0, 0)</text>
+<text x="290" y="66" text-anchor="start" font-family="var(--font-math)" font-size="17" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">B(4, 2)</text>
+</svg>
+<figcaption>从 $A$ 到 <span class="punctuation-unit">$M$，</span>横向和纵向的位移都是从 $A$ 到 $B$ 时的一半。</figcaption>
+</figure>
+<p>若起点的横坐标为 <span class="punctuation-unit">$x_1$，</span>先从 $x_1$ 出发，再加上横向位移的一半。中点的横坐标因此是</p>
+<div class="formula-card">$$x_1+\frac{x_2-x_1}{2}=\frac{x_1+x_2}{2}$$</div>
+<p>纵坐标也取两个端点纵坐标的平均值。合在一起，中点的坐标为</p>
+<div class="formula-card">$$M\left(\frac{x_1+x_2}{2},\,\frac{y_1+y_2}{2}\right)$$</div>
+  </div>
+</section>
+<section class="section" id="bisector">
+  <div class="marker" aria-hidden="true"><span>03</span>等距点</div>
+  <div class="section-body prose">
+<h2>到两个端点等距的点组成一条直线</h2>
+<p>在 $AB$ 上，只有中点 $M$ 到两个端点的距离相等。把范围扩大到整个平面，哪些点 $P(x,y)$ 也满足 <span class="punctuation-unit">$PA=PB$？</span></p>
+<p>仍取 <span class="punctuation-unit">$A(0,0)$、</span><span class="punctuation-unit">$B(4,2)$。</span>两个距离都非负，可以比较它们的平方。左边写 <span class="punctuation-unit">$PA^2$，</span>右边写 <span class="punctuation-unit">$PB^2$，</span>得到</p>
+<div class="formula-card">$$x^2+y^2=(x-4)^2+(y-2)^2$$</div>
+<p>展开右边，约去两边的 <span class="punctuation-unit">$x^2+y^2$，</span>余下 <span class="punctuation-unit">$0=-8x-4y+20$，</span>即 <span class="punctuation-unit">$2x+y=5$。</span>每一步都可反推，所以这个方程恰好描述全部等距点。</p>
+<p>中点 $M(2,1)$ 满足方程。这条直线的斜率为 <span class="punctuation-unit">$-2$，</span>与 $AB$ 的斜率 $\tfrac12$ 的乘积为 <span class="punctuation-unit">$-1$。</span>它经过中点又垂直于 <span class="punctuation-unit">$AB$，</span>就是线段 $AB$ 的<strong>垂直平分线</strong>。</p>
+<figure class="h-figure">
+<svg class="h-plot h-grid-plot" style="--h-view-width: 390; --h-unit: 50" viewBox="0 0 390 253" role="img" aria-label="虚线穿过线段 AB 的中点 M，与 AB 成直角。虚线上的点 P 与 A、B 相连，两条线段 PA、PB 标有相同的长度记号。">
+<path class="h-grid-lines" d="M80 25V243 M130 25V243 M180 25V243 M230 25V243 M280 25V243 M330 25V243
+    M35 65H351 M35 115H351 M35 165H351 M35 215H351"/>
+<path class="h-axis" d="M35 215 L351 215l-6 -3m6 3 -6 3"/>
+<path class="h-axis" d="M80 243 L80 25l-3 6m3 -6 3 6"/>
+<text x="363" y="221" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="95" y="26" text-anchor="middle" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">y</text>
+<path d="M110 25 L219 243" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-dasharray="8 5"/>
+<path d="M80 215 L280 115" fill="none" stroke="var(--blue)" stroke-width="var(--h-emphasis-width)"/>
+<path d="M80 215 L130 65 L280 115" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+<path d="M189.84 160.08 L184.92 150.24 L175.08 155.16" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)"/>
+<path d="M99.26 141.42 L108.74 144.58" fill="none" stroke="var(--ink)" stroke-width="2.0"/>
+<path d="M211.08 86.76 L207.92 96.24" fill="none" stroke="var(--ink)" stroke-width="2.0"/>
+<circle cx="80" cy="215" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="280" cy="115" r="4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="180" cy="165" r="4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="130" cy="65" r="4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="69" y="238" text-anchor="end" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">A</text>
+<text x="290" y="118" text-anchor="start" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="198" y="183" text-anchor="start" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">M</text>
+<text x="133" y="53" text-anchor="start" font-family="var(--font-math)" font-size="19" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">P</text>
+</svg>
+<figcaption>虚线是 $AB$ 的垂直平分线。它经过中点 <span class="punctuation-unit">$M$，</span>上面的点 $P$ 满足 <span class="punctuation-unit">$PA=PB$。</span></figcaption>
+</figure>
+<p>对于任意两个不同的点 <span class="punctuation-unit">$A,B$，</span>也可以从图上说明这件事。在垂直平分线上取异于 $M$ 的点 <span class="punctuation-unit">$P$。</span>直角三角形 $PMA$ 和 $PMB$ 共用 <span class="punctuation-unit">$PM$，</span>又有 <span class="punctuation-unit">$MA=MB$，</span>所以斜边 <span class="punctuation-unit">$PA=PB$。</span></p>
+<p>反过来，若 $PA=PB$ 且 <span class="punctuation-unit">$P\ne M$，</span>则 $PM$ 是等腰三角形 $PAB$ 底边上的中线，也垂直于 <span class="punctuation-unit">$AB$。</span>因此 $P$ 在垂直平分线上。中点 $M$ 本身也满足等距条件。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>求距离，把横、纵坐标差平方相加后开方。求中点，把两端的横、纵坐标分别取平均。若要求到两个不同端点等距的所有位置，得到的是线段的垂直平分线。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="06_两条直线的交点.html">← 上一篇 · 两条直线的交点</a>
+  <a class="pager-home" href="../index.html#distance">H 篇目录</a>
+  <a class="pager-next" href="08_点到直线与两条平行线的距离.html">下一篇 · 点到直线与两条平行线的距离 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="椭圆的顶点和焦点决定了轨道的大小与形状。卫星什么时候最接近地心？把地心放在椭圆的一个焦点上，就能把卫星的最近、最远距离和长半轴联系起来。">
+  <title>椭圆的几何性质 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<!-- Source: 10_高中正式内容/G_几何坐标与空间关系/G-16_椭圆/02_椭圆的几何性质.md; SHA256: 1364b54c1c42edd974ad88d40c21d256828cec87c7467c5cc75bd46fd5abf8ea -->
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#ellipse">H 篇目录</a>
+  <a class="nav-link" href="15_椭圆的定义与标准方程.html">定义与方程</a>
+  <a class="nav-link" href="16_椭圆的几何性质.html" aria-current="page">几何性质</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 椭圆 · 16</span>
+  <h1>椭圆的几何性质</h1>
+  <p class="lead">椭圆的顶点和焦点决定了轨道的大小与形状。卫星什么时候最接近地心？把地心放在椭圆的一个焦点上，就能把卫星的最近、最远距离和长半轴联系起来。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="range">
+  <div class="marker" aria-hidden="true"><span>01</span>范围与对称</div>
+  <div class="section-body prose">
+<h2>两个坐标的取值范围由半轴限定</h2>
+<p>先看焦点在 $x$ 轴上的椭圆，其中 <span class="punctuation-unit">$a>b>0$，</span>方程为</p>
+<div class="formula-card">$$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1.$$</div>
+<p>左边两项都非负，相加等于 <span class="punctuation-unit">$1$，</span>所以每一项都不超过 <span class="punctuation-unit">$1$。</span>分别开平方，就得到 <span class="punctuation-unit">$|x|\le a$、</span><span class="punctuation-unit">$|y|\le b$。</span>整个椭圆都在直线 $x=\pm a$ 与 $y=\pm b$ 围成的矩形内。</p>
+<p>方程中 $x,y$ 都以平方出现。如果 $(x,y)$ 在椭圆上，把其中一个坐标或两个坐标都换成相反数，所得的点仍满足方程。因此两条坐标轴都是椭圆的对称轴，原点 $O$ 是它的对称中心。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 352 230" role="img" aria-label="外接矩形限定椭圆的横纵坐标。图上四点分别为 (x,y)、(−x,y)、(−x,−y)、(x,−y)。">
+<line x1="12.25" y1="115" x2="339.75" y2="115" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="176" y1="217.5" x2="176" y2="12.5" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M333.75 112.2L339.75 115L333.75 117.8M173.2 18.5L176 12.5L178.8 18.5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="337.75" y="106" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >x</text>
+<text x="188" y="20.5" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >y</text>
+<line x1="51" y1="40" x2="301" y2="40" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="4 4"/>
+<line x1="301" y1="40" x2="301" y2="190" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="4 4"/>
+<line x1="301" y1="190" x2="51" y2="190" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="4 4"/>
+<line x1="51" y1="190" x2="51" y2="40" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="4 4"/>
+<ellipse cx="176" cy="115" rx="125" ry="75" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="101" y1="55" x2="251" y2="55" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="2 4"/>
+<line x1="251" y1="55" x2="251" y2="175" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="2 4"/>
+<line x1="251" y1="175" x2="101" y2="175" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="2 4"/>
+<line x1="101" y1="175" x2="101" y2="55" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="2 4"/>
+<circle cx="101" cy="55" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="110" y="77" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(−x, y)</text>
+<circle cx="251" cy="55" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="242" y="77" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(x, y)</text>
+<circle cx="251" cy="175" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="242" y="167" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(x, −y)</text>
+<circle cx="101" cy="175" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="110" y="167" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(−x, −y)</text>
+<text x="43" y="130" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >−a</text>
+<text x="309" y="130" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >a</text>
+<text x="169" y="206" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >−b</text>
+<text x="169" y="33" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >b</text>
+<text x="184" y="130" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >O</text>
+</svg>
+<figcaption>外框的边分别在 $x=\pm a$ 和 $y=\pm b$ 处。改变坐标的符号，得到的点仍在椭圆上。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="vertices">
+  <div class="marker" aria-hidden="true"><span>02</span>顶点与轴</div>
+  <div class="section-body prose">
+<h2>椭圆与两条坐标轴相交于四个顶点</h2>
+<p>椭圆与 $x$ 轴相交时，<span class="punctuation-unit">$y=0$，</span>方程变为 <span class="punctuation-unit">$\frac{x^2}{a^2}=1$，</span>得到顶点 $(-a,0)$ 和 <span class="punctuation-unit">$(a,0)$。</span>同样，令 <span class="punctuation-unit">$x=0$，</span>得到另两个顶点 $(0,-b)$ 和 <span class="punctuation-unit">$(0,b)$。</span></p>
+<p>连接左右顶点得到<strong>长轴</strong>，长为 <span class="punctuation-unit">$2a$。</span>连接上下顶点得到<strong>短轴</strong>，长为 <span class="punctuation-unit">$2b$。</span>从中心量到顶点只走了半条轴，所以 $a$ 是长半轴长，$b$ 是短半轴长。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 356 232" role="img" aria-label="从原点向左量到长轴顶点为 a，向上量到短轴顶点为 b，向右量到焦点为 c。">
+<line x1="11.5" y1="117" x2="344.5" y2="117" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="178" y1="222.75" x2="178" y2="11.25" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M338.5 114.2L344.5 117L338.5 119.8M175.2 17.25L178 11.25L180.8 17.25" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="342.5" y="108" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >x</text>
+<text x="190" y="19.25" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >y</text>
+<ellipse cx="178" cy="117" rx="125" ry="75" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="53" y1="117" x2="178" y2="117" stroke="var(--blue)" stroke-width="var(--h-curve-width)" />
+<line x1="178" y1="117" x2="178" y2="42" stroke="var(--green)" stroke-width="var(--h-curve-width)" />
+<line x1="178" y1="117" x2="278" y2="117" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<circle cx="53" cy="117" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="303" cy="117" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="178" cy="42" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="178" cy="192" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="78" cy="117" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="78" y="136" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₁</text>
+<circle cx="278" cy="117" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="278" y="136" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₂</text>
+<text x="115.5" y="109" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >a</text>
+<text x="188" y="83.5" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--green)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >b</text>
+<text x="228" y="109" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >c</text>
+<text x="47" y="109" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(−a, 0)</text>
+<text x="305" y="94" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(a, 0)</text>
+<text x="199" y="37" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(0, b)</text>
+<text x="187" y="207" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(0, −b)</text>
+<text x="168" y="134" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >O</text>
+</svg>
+<figcaption>$a,b$ 量到顶点，$c$ 量到焦点。长轴、短轴和焦距分别是这三段长度的两倍。</figcaption>
+</figure>
+<p>焦点在长轴上，坐标为 <span class="punctuation-unit">$F_1(-c,0)$、</span><span class="punctuation-unit">$F_2(c,0)$。</span>中心到焦点的距离是 <span class="punctuation-unit">$c=\sqrt{a^2-b^2}$，</span>两个焦点之间的距离才是 <span class="punctuation-unit">$2c$。</span></p>
+  </div>
+</section>
+<section class="section" id="eccentricity">
+  <div class="marker" aria-hidden="true"><span>03</span>离心率</div>
+  <div class="section-body prose">
+<h2>离心率刻画椭圆的扁圆程度</h2>
+<p>焦点离中心有多远，要跟椭圆自身的大小比较。半焦距 $c$ 与长半轴长 $a$ 的比叫作椭圆的<strong>离心率</strong></p>
+<div class="formula-card">$$e=\frac{c}{a},\qquad 0\lt e\lt1.$$</div>
+<p>这里 <span class="punctuation-unit">$0\lt c\lt a$，</span>所以离心率介于 $0$ 和 $1$ 之间。把 $c^2=a^2-b^2$ 两边同除以 <span class="punctuation-unit">$a^2$，</span>得 <span class="punctuation-unit">$e^2=1-\frac{b^2}{a^2}$。</span>轴长都为正，取正平方根可得</p>
+<div class="formula-card">$$\frac{b}{a}=\sqrt{1-e^2}.$$</div>
+<p>离心率越大，短轴与长轴的比就越小，椭圆越扁。反过来，离心率接近 $0$ 时，两条轴的长度接近，椭圆的形状也接近圆。下图两个椭圆的长半轴都是 $25$。短半轴从 $15$ 减到 $7$ 时，半焦距从 $20$ 增到 <span class="punctuation-unit">$24$。</span>两图一样宽，第二个椭圆更扁。</p>
+<div class="h-comparison">
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 228 140" role="img" aria-label="长半轴为 25、短半轴为 15 的椭圆。两点是焦点。">
+<ellipse cx="114" cy="70" rx="75" ry="45" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="39" y1="70" x2="189" y2="70" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<circle cx="54" cy="70" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="174" cy="70" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+</svg>
+<figcaption><span class="punctuation-unit">$a=25$，</span><span class="punctuation-unit">$b=15$，</span><span class="punctuation-unit">$e=\frac{4}{5}$。</span></figcaption>
+</figure>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 228 140" role="img" aria-label="长半轴为 25、短半轴为 7 的椭圆。两点是焦点。">
+<ellipse cx="114" cy="70" rx="75" ry="21" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="39" y1="70" x2="189" y2="70" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<circle cx="42" cy="70" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<circle cx="186" cy="70" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+</svg>
+<figcaption><span class="punctuation-unit">$a=25$，</span><span class="punctuation-unit">$b=7$，</span><span class="punctuation-unit">$e=\frac{24}{25}$。</span></figcaption>
+</figure>
+</div>
+  </div>
+</section>
+<section class="section" id="vertical-major">
+  <div class="marker" aria-hidden="true"><span>04</span>长轴方向</div>
+  <div class="section-body prose">
+<h2>长轴在纵轴上时交换两个坐标的角色</h2>
+<p>对于 <span class="punctuation-unit">$\frac{x^2}{b^2}+\frac{y^2}{a^2}=1$，</span>较大的分母在 $y^2$ 下方。此时 <span class="punctuation-unit">$|x|\le b$、</span><span class="punctuation-unit">$|y|\le a$，</span>左右顶点为 <span class="punctuation-unit">$(\pm b,0)$，</span>上下顶点为 <span class="punctuation-unit">$(0,\pm a)$，</span>两焦点为 <span class="punctuation-unit">$(0,\pm c)$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 320 246" role="img" aria-label="纵轴上的焦点、长轴和横轴上的短轴。">
+<line x1="26.8" y1="125" x2="293.2" y2="125" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="160" y1="236.93" x2="160" y2="13.08" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M287.2 122.2L293.2 125L287.2 127.8M157.2 19.08L160 13.08L162.8 19.08" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="291.2" y="116" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >x</text>
+<text x="170" y="21.08" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >y</text>
+<ellipse cx="160" cy="125" rx="55.5" ry="92.5" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<text x="150" y="140" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >O</text>
+<circle cx="160" cy="199" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="169" y="204" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₁</text>
+<circle cx="160" cy="51" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="169" y="58" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₂</text>
+<circle cx="104.5" cy="125" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="98.5" y="144" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(−b, 0)</text>
+<circle cx="215.5" cy="125" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="221.5" y="144" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(b, 0)</text>
+<circle cx="160" cy="217.5" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="151" y="232.5" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(0, −a)</text>
+<circle cx="160" cy="32.5" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="151" y="27.5" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >(0, a)</text>
+</svg>
+<figcaption>长轴的端点在纵轴上，半长轴、半短轴和半焦距仍分别为 <span class="punctuation-unit">$a,b,c$。</span></figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="example">
+  <div class="marker" aria-hidden="true"><span>05</span>由图求式</div>
+  <div class="section-body prose">
+<h2>由两个焦点和一个顶点写出方程</h2>
+<p>已知椭圆的两个焦点为 <span class="punctuation-unit">$F_1(-4,0)$、</span><span class="punctuation-unit">$F_2(4,0)$，</span>上顶点为 <span class="punctuation-unit">$B(0,3)$。</span>焦点连线沿 $x$ 轴，短半轴长可以从顶点直接读出，<span class="punctuation-unit">$b=3$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 356 236" role="img" aria-label="顶点 B(0,3) 到 F₁(−4,0)、F₂(4,0) 各为 5。半焦距为 4，短半轴长为 3。">
+<line x1="13" y1="125" x2="343" y2="125" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="178" y1="236" x2="178" y2="14" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<path d="M337 122.2L343 125L337 127.8M175.2 20L178 14L180.8 20" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)"/>
+<text x="341" y="116" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >x</text>
+<text x="190" y="22" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >y</text>
+<ellipse cx="178" cy="125" rx="125" ry="75" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)"/>
+<line x1="78" y1="125" x2="178" y2="50" stroke="var(--green)" stroke-width="var(--h-curve-width)" />
+<line x1="278" y1="125" x2="178" y2="50" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<line x1="178" y1="125" x2="178" y2="50" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-dasharray="5 3"/>
+<line x1="78" y1="125" x2="178" y2="125" stroke="var(--muted)" stroke-width="var(--h-guide-width)" />
+<line x1="178" y1="125" x2="186" y2="125" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="186" y1="125" x2="186" y2="117" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<line x1="186" y1="117" x2="178" y2="117" stroke="var(--muted)" stroke-width="var(--h-axis-width)" />
+<circle cx="78" cy="125" r="3.8" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="68" y="145" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--green)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₁(−4, 0)</text>
+<text class="h-diagram-number" x="119" y="82.5" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--green)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >5</text>
+<circle cx="278" cy="125" r="3.8" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="288" y="145" text-anchor="end" font-family="var(--font-math)" font-style="italic" font-size="15" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >F₂(4, 0)</text>
+<text class="h-diagram-number" x="237" y="82.5" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--amber)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >5</text>
+<circle cx="178" cy="50" r="3.8" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.2"/>
+<text x="186" y="43" text-anchor="start" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--blue)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >B(0, 3)</text>
+<text x="186" y="141" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="14" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >O</text>
+<text class="h-diagram-number" x="189" y="91.5" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >3</text>
+<text class="h-diagram-number" x="128" y="119" text-anchor="middle" font-family="var(--font-math)" font-style="italic" font-size="16" fill="var(--muted)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" >4</text>
+</svg>
+<figcaption><span class="punctuation-unit">$OB=3$，</span><span class="punctuation-unit">$OF_1=4$，</span>从 $B$ 到焦点的距离可由勾股定理求出。</figcaption>
+</figure>
+<p>从 $B$ 到两个焦点的距离都是 <span class="punctuation-unit">$\sqrt{4^2+3^2}=5$，</span>距离和为 <span class="punctuation-unit">$10$。</span>由椭圆的定义，<span class="punctuation-unit">$2a=10$，</span>所以 <span class="punctuation-unit">$a=5$。</span>长轴在 $x$ 轴上，把 $a^2=25$ 放在 $x^2$ 下方，把 $b^2=9$ 放在 $y^2$ 下方，得到</p>
+<div class="formula-card">$$\frac{x^2}{25}+\frac{y^2}{9}=1.$$</div>
+<p>由方程读回去，四个顶点为 $(\pm5,0)$ 和 <span class="punctuation-unit">$(0,\pm3)$，</span>半焦距 <span class="punctuation-unit">$c=\sqrt{25-9}=4$，</span>与题给的焦点一致。这个椭圆的离心率是 <span class="punctuation-unit">$\frac{4}{5}$。</span></p>
+  </div>
+</section>
+<section class="section" id="orbit">
+  <div class="marker" aria-hidden="true"><span>06</span>焦半径</div>
+  <div class="section-body prose">
+<h2>由近地点和远地点确定卫星轨道</h2>
+<p>椭圆上一点到焦点的距离叫作焦半径。对右焦点 <span class="punctuation-unit">$F_2(c,0)$，</span>上一篇由椭圆方程求得 <span class="punctuation-unit">$|PF_2|=a-\frac{c}{a}x=a-ex$。</span>点 $P$ 的横坐标从 $-a$ 增大到 $a$ 时，这个距离从 $a+c$ 减小到 <span class="punctuation-unit">$a-c$。</span>因此，离右焦点最近的是右顶点，最远的是左顶点。</p>
+<p>把卫星轨道看成椭圆，地心位于右焦点。假设卫星距地心最近时为 7000 千米，最远时为 63000 千米。取轨道中心为原点、长轴为 $x$ 轴，以 1000 千米为长度单位。近地点和远地点分别给出</p>
+<div class="formula-card">$$a-c=7,\qquad a+c=63.$$</div>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="-11 31 366 188" role="img" aria-label="地心位于椭圆中心 O 右侧的焦点，左、右顶点到地心分别为 63000、7000 千米。">
+<ellipse cx="172" cy="125" rx="111" ry="66.6" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M 61 125 L 260.8 125" fill="none" stroke="var(--green)" stroke-width="var(--h-curve-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 260.8 125 L 283 125" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="61.0" cy="125.0" r="3.9" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text class="h-diagram-note" x="55" y="143" text-anchor="end" fill="var(--green)" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">远地点</text>
+<circle cx="172.0" cy="125.0" r="3.9" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="169" y="145" text-anchor="middle" fill="var(--muted)" font-size="14" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">O</text>
+<circle cx="260.8" cy="125.0" r="3.9" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text class="h-diagram-note" x="251" y="147" text-anchor="middle" fill="var(--blue)" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">地心</text>
+<circle cx="283.0" cy="125.0" r="3.9" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text class="h-diagram-note" x="289" y="143" text-anchor="start" fill="var(--amber)" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">近地点</text>
+<text x="160.9" y="115" text-anchor="middle" fill="var(--green)" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">63 000 km</text>
+<text x="285" y="112" text-anchor="start" fill="var(--amber)" font-size="14" font-family="var(--font-sans)" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">7 000 km</text>
+</svg>
+<figcaption>两段距离都从地心量起。近地点和地心在轨道中心 $O$ 的同一侧，远地点在另一侧。</figcaption>
+</figure>
+<p>两式相加得 <span class="punctuation-unit">$2a=70$，</span>相减得 <span class="punctuation-unit">$2c=56$。</span>轨道长轴长 $70\,000$ 千米，轨道中心与地心相距 $28\,000$ 千米。再由 <span class="punctuation-unit">$b^2=35^2-28^2=441$，</span>就能把轨道写成</p>
+<div class="formula-card">$$\frac{x^2}{1225}+\frac{y^2}{441}=1.$$</div>
+  </div>
+</section>
+<section class="section" id="focal-triangle">
+  <div class="marker" aria-hidden="true"><span>07</span>焦点弦</div>
+  <div class="section-body prose">
+<h2>经过焦点的弦确定一个周长不变的三角形</h2>
+<p>过左焦点 $F_1$ 作一条不与长轴重合的直线，与椭圆交于 <span class="punctuation-unit">$A,B$。</span>连接两端与右焦点 <span class="punctuation-unit">$F_2$。</span>转动这条弦，三角形 $AF_2B$ 的形状会变，周长却保持不变。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 16 344 202" role="img" aria-label="弦 AB 经过左焦点 F₁，连结 A、B 与右焦点 F₂ 形成三角形。">
+<ellipse cx="172" cy="117" rx="117.5" ry="70.5" stroke="var(--blue)" stroke-width="var(--h-curve-width)" fill="none"/>
+<path d="M 172 46.5 L 78 117 L 57.36585 132.47561" fill="none" stroke="var(--purple)" stroke-width="var(--h-curve-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 172 46.5 L 266 117 L 57.36585 132.47561" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="117.0" r="3.4" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="81" y="102" text-anchor="middle" fill="var(--purple)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">F₁</text>
+<circle cx="266" cy="117.0" r="3.4" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="260" y="141" text-anchor="middle" fill="var(--blue)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">F₂</text>
+<circle cx="172.0" cy="46.5" r="3.4" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="172" y="37" text-anchor="middle" fill="var(--purple)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">A</text>
+<circle cx="57.36585" cy="132.47561" r="3.4" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="46" y="148" text-anchor="middle" fill="var(--purple)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">B</text>
+</svg>
+<figcaption>弦上的 $F_1$ 把 $AB$ 分成两段。沿三角形走一圈，恰好走过从 $A$ 和从 $B$ 分别到两焦点的四段距离。</figcaption>
+</figure>
+<p>把三角形的周长记为 <span class="punctuation-unit">$L$。</span>三边中，弦 $AB$ 经过焦点 <span class="punctuation-unit">$F_1$，</span>因此 <span class="punctuation-unit">$|AB|=|AF_1|+|BF_1|$。</span>把这两段分别与 <span class="punctuation-unit">$|AF_2|$、</span>$|BF_2|$ 配对，就得到椭圆定义中的两组距离和。</p>
+<div class="formula-card">$$\begin{aligned}
+L&=(|AF_1|+|AF_2|)\\
+&\quad+(|BF_1|+|BF_2|)\\
+&=2a+2a=4a.
+\end{aligned}$$</div>
+<p>所以只要长轴长 $2a$ 已知，三角形的周长就是长轴长的两倍。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>08</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>半轴 $a,b$ 决定椭圆的大小，离心率 $e=\frac ca$ 描述它的扁圆程度。曲线上一点到同一焦点的距离可取遍 <span class="punctuation-unit">$[a-c,a+c]$，</span>两个端值在长轴的两端取得。过焦点的非长轴弦与另一焦点组成的三角形，周长恒为 <span class="punctuation-unit">$4a$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="15_椭圆的定义与标准方程.html">← 上一篇 · 椭圆的定义与标准方程</a>
+  <a class="pager-home" href="../index.html#ellipse">H 篇目录</a>
+  <a class="pager-next" href="../H-05_双曲线/17_双曲线的定义与标准方程.html">下一篇 · 双曲线的定义与标准方程 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

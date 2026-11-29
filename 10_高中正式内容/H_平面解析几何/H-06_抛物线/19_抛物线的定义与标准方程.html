@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="固定一个点和一条直线，哪些点到它们的距离相等？把这两段距离画出来，就能从抛物线的定义写出它的标准方程。">
+  <title>抛物线的定义与标准方程 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="../assets/plot-labels.js"></script>
+  <script type="module" src="../assets/parabola-point.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#parabola">H 篇目录</a>
+  <a class="nav-link" href="19_抛物线的定义与标准方程.html" aria-current="page">定义与方程</a>
+  <a class="nav-link" href="20_抛物线的几何性质.html">几何性质</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 抛物线 · 19</span>
+  <h1>抛物线的定义与标准方程</h1>
+  <p class="lead">固定一个点和一条直线，哪些点到它们的距离相等？把这两段距离画出来，就能从抛物线的定义写出它的标准方程。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="distances">
+  <div class="marker" aria-hidden="true"><span>01</span>等距条件</div>
+  <div class="section-body prose">
+<h2>到焦点的距离，等于到准线的距离</h2>
+<p>在平面内，固定一点 $F$ 和一条不经过它的直线 <span class="punctuation-unit">$l$。</span>所有到 $F$ 和到 $l$ 的距离相等的点组成<strong>抛物线</strong>。$F$ 叫作<strong>焦点</strong>，$l$ 叫作<strong>准线</strong>。点到准线的距离沿垂线量取。</p>
+<figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 350 296" role="img" aria-label="动点 M 到焦点 F 的线段与到准线 l 的垂线段 MH 等长。K 是焦点在准线上的垂足，原点 O 是 KF 的中点。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M20 159H326m-6 -3 6 3 -6 3 M123 282V18m-3 6 3 -6 3 6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="336" y="165" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="135" y="20" text-anchor="middle"  fill="var(--muted)">y</text>
+<line x1="83" y1="20" x2="83" y2="279" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 4" />
+<text x="72" y="276" text-anchor="middle" fill="var(--green)" >l</text>
+<path d="M219.1 35 Q26.9 159 219.1 283" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<line x1="83" y1="59" x2="185.5" y2="59" stroke="var(--amber)" stroke-width="var(--h-curve-width)" />
+<line x1="163" y1="159" x2="185.5" y2="59" stroke="var(--purple)" stroke-width="var(--h-curve-width)" />
+<path d="M83 67 h8 v-8" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" />
+<circle cx="83" cy="159" r="3.6" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="74" y="178" text-anchor="end" fill="var(--green)" >K</text>
+<circle cx="123" cy="159" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="112.9" y="180.1" text-anchor="middle" fill="var(--ink)" >O</text>
+<circle cx="163" cy="159" r="3.6" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="166" y="182" text-anchor="middle" fill="var(--purple)" >F</text>
+<circle cx="83" cy="59" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="74" y="63" text-anchor="end" fill="var(--amber)" >H</text>
+<circle cx="185.5" cy="59" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="202.7" y="67.2" text-anchor="start" fill="var(--blue)" >M</text>
+<path d="M83 149v-5H163v5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="109" y="138" text-anchor="middle"  fill="var(--muted)">p</text>
+</g>
+</svg>
+<figcaption>从 $M$ 向准线 $l$ 作垂线，得到垂足 <span class="punctuation-unit">$H$。</span>线段 $MF$ 和 $MH$ 分别给出定义中的两种距离。</figcaption>
+</figure>
+<p>过 $F$ 作准线的垂线，垂足为 <span class="punctuation-unit">$K$。</span>把 $KF$ 的中点 $O$ 取作原点，从 $K$ 指向 $F$ 的方向取作 $x$ 轴正方向。记 <span class="punctuation-unit">$|KF|=p$，</span>则 <span class="punctuation-unit">$p>0$，</span>而 $O$ 到 $K$ 和 $F$ 的距离各是 <span class="punctuation-unit">$\frac p2$。</span>因此</p>
+<div class="formula-card">$$F\left(\frac p2,0\right),\qquad l:\ x=-\frac p2$$</div>
+<p>原点 $O$ 到焦点和准线恰好等距，也在抛物线上。</p>
+  </div>
+</section>
+<section class="section" id="equation">
+  <div class="marker" aria-hidden="true"><span>02</span>标准方程</div>
+  <div class="section-body prose">
+<h2>把两段等长写成一个方程</h2>
+<p>设上图中的动点为 <span class="punctuation-unit">$M(x,y)$。</span>由两点的距离公式，$MF$ 的长为 <span class="punctuation-unit">$\sqrt{\left(x-\frac p2\right)^2+y^2}$。</span>垂足 $H$ 与 $M$ 的纵坐标相同，横坐标是 <span class="punctuation-unit">$-\frac p2$，</span>因此水平线段 $MH$ 的长为 <span class="punctuation-unit">$\left|x+\frac p2\right|$。</span>令两段等长，得到</p>
+<div class="formula-card">$$\sqrt{\left(x-\frac p2\right)^2+y^2}=\left|x+\frac p2\right|$$</div>
+<p>两边都是非负的距离。先平方，再展开两个完全平方，得到</p>
+<div class="formula-card">$$x^2-px+\frac{p^2}{4}+y^2=x^2+px+\frac{p^2}{4}$$</div>
+<p>约去两边相同的 $x^2$ 和 <span class="punctuation-unit">$\frac{p^2}{4}$，</span>再把左边的 $-px$ 移到右边，便得到向右开口的抛物线的标准方程。</p>
+<div class="formula-card">$$y^2=2px,\qquad p>0$$</div>
+<p>反过来，满足这个方程的点必有 <span class="punctuation-unit">$x=\frac{y^2}{2p}\ge0$。</span>将 $y^2$ 换成 <span class="punctuation-unit">$2px$，</span>焦点距离的平方就能配成完全平方。</p>
+<div class="formula-card">$$\begin{aligned}|MF|^2&=\left(x-\frac p2\right)^2+2px\\&=\left(x+\frac p2\right)^2\end{aligned}$$</div>
+<p>因为 <span class="punctuation-unit">$x+\frac p2>0$，</span>取非负平方根得 <span class="punctuation-unit">$|MF|=x+\frac p2=|MH|$。</span>所以方程的每一个解，都对应抛物线上的一个点。</p>
+  </div>
+</section>
+<section class="section" id="directions">
+  <div class="marker" aria-hidden="true"><span>03</span>开口方向</div>
+  <div class="section-body prose">
+<h2>焦点在哪条半轴上，开口就朝向哪里</h2>
+<p>把向右的抛物线关于 $y$ 轴翻转，焦点移到左侧，方程变成 <span class="punctuation-unit">$y^2=-2px$。</span>交换 $x,y$ 的角色，左右开口就变成上下开口。下图的蓝点是焦点，绿色虚线是准线，四种情形都取 <span class="punctuation-unit">$p>0$。</span></p>
+<div class="h-comparison">
+<figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 198 122" role="img" aria-label="蓝点为焦点，绿色虚线为准线。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M24 63H174m-5 -3 5 3 -5 3 M99 111V13m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="183" y="68" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="111" y="23" text-anchor="middle"  fill="var(--muted)">y</text>
+<path d="M89 101L89 25" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M139 23Q59 63 139 103" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<circle cx="109" cy="63" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+</g>
+</svg>
+<figcaption><strong>向右</strong>　$y^2=2px$<br>焦点 <span class="punctuation-unit">$\left(\frac p2,0\right)$，</span>准线 <span class="punctuation-unit">$x=-\frac p2$。</span></figcaption>
+</figure>
+<figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 198 122" role="img" aria-label="蓝点为焦点，绿色虚线为准线。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M24 63H174m-5 -3 5 3 -5 3 M99 111V13m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="183" y="68" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="111" y="17" text-anchor="middle"  fill="var(--muted)">y</text>
+<path d="M109 25L109 101" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M59 103Q139 63 59 23" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<circle cx="89" cy="63" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+</g>
+</svg>
+<figcaption><strong>向左</strong>　$y^2=-2px$<br>焦点 <span class="punctuation-unit">$\left(-\frac p2,0\right)$，</span>准线 <span class="punctuation-unit">$x=\frac p2$。</span></figcaption>
+</figure>
+</div>
+<div class="h-comparison">
+<figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 198 122" role="img" aria-label="蓝点为焦点，绿色虚线为准线。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M24 63H174m-5 -3 5 3 -5 3 M99 111V13m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="183" y="68" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="111" y="23" text-anchor="middle"  fill="var(--muted)">y</text>
+<path d="M137 73L61 73" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M59 23Q99 103 139 23" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<circle cx="99" cy="53" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+</g>
+</svg>
+<figcaption><strong>向上</strong>　$x^2=2py$<br>焦点 <span class="punctuation-unit">$\left(0,\frac p2\right)$，</span>准线 <span class="punctuation-unit">$y=-\frac p2$。</span></figcaption>
+</figure>
+<figure class="h-figure" >
+<svg class="h-plot" viewBox="0 0 198 122" role="img" aria-label="蓝点为焦点，绿色虚线为准线。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M24 63H174m-5 -3 5 3 -5 3 M99 111V13m-3 5 3 -5 3 5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="183" y="68" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="111" y="23" text-anchor="middle"  fill="var(--muted)">y</text>
+<path d="M61 53L137 53" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M139 103Q99 23 59 103" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<circle cx="99" cy="73" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+</g>
+</svg>
+<figcaption><strong>向下</strong>　$x^2=-2py$<br>焦点 <span class="punctuation-unit">$\left(0,-\frac p2\right)$，</span>准线 <span class="punctuation-unit">$y=\frac p2$。</span></figcaption>
+</figure>
+</div>
+  </div>
+</section>
+<section class="section" id="example">
+  <div class="marker" aria-hidden="true"><span>04</span>读系数</div>
+  <div class="section-body prose">
+<h2>由方程找到焦点和准线</h2>
+<p>以 $y^2=8x$ 为例。与 $y^2=2px$ 对照，得到 <span class="punctuation-unit">$2p=8$，</span>所以 <span class="punctuation-unit">$p=4$。</span>顶点到焦点只有这段距离的一半，即 <span class="punctuation-unit">$2$。</span>因此焦点为 <span class="punctuation-unit">$F(2,0)$，</span>准线为 <span class="punctuation-unit">$x=-2$。</span></p>
+<figure class="h-figure" data-parabola-example>
+<svg class="h-plot" viewBox="0 0 350 296" role="img" aria-label="动点 M 到焦点 F 的线段与到准线 l 的垂线段 MH 等长。焦点为 (2, 0)，准线经过横坐标 −2。">
+<g font-family="var(--font-math)" font-size="17" font-style="italic">
+<path d="M20 159H326m-6 -3 6 3 -6 3 M123 282V18m-3 6 3 -6 3 6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" />
+<text x="336" y="165" text-anchor="middle"  fill="var(--muted)">x</text>
+<text x="135" y="20" text-anchor="middle"  fill="var(--muted)">y</text>
+<line x1="83" y1="20" x2="83" y2="279" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-dasharray="6 4" />
+<text x="72" y="276" text-anchor="middle" fill="var(--green)" >l</text>
+<path d="M219.1 35 Q26.9 159 219.1 283" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" />
+<line x1="83" y1="99" x2="145.5" y2="99" stroke="var(--amber)" stroke-width="var(--h-curve-width)" data-mh/>
+<line x1="163" y1="159" x2="145.5" y2="99" stroke="var(--purple)" stroke-width="var(--h-curve-width)" data-mf/>
+<path d="M83 107 h8 v-8" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" data-square/>
+<circle cx="83" cy="159" r="3.6" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text class="h-diagram-number" x="74" y="178" text-anchor="end" fill="var(--green)" >−2</text>
+<circle cx="123" cy="159" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="112.9" y="180.1" text-anchor="middle" fill="var(--ink)" >O</text>
+<circle cx="163" cy="159" r="3.6" fill="var(--purple)" stroke="var(--h-plot-paper)" stroke-width="1.1" />
+<text x="166" y="182" text-anchor="middle" fill="var(--purple)" >F(2, 0)</text>
+<circle cx="83" cy="99" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.1" data-h/>
+<text x="74" y="103" text-anchor="end" fill="var(--amber)" data-h-name>H</text>
+<circle cx="145.5" cy="99" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.1" data-m/>
+<text x="158.5" y="106" text-anchor="start" fill="var(--blue)" data-m-name>M</text>
+</g>
+</svg>
+<div class="h-controls" hidden><span><label for="point-ordinate">点 $M$ 的纵坐标</label> <output for="point-ordinate" data-ordinate>3</output></span><input id="point-ordinate" type="range" min="2" max="6" step="1" value="3"></div>
+<figcaption>$MF$ 与 $MH$ 的长度均为 <output for="point-ordinate" data-length>3.125</output>。</figcaption>
+</figure>
+<p>沿着曲线移动 $M$ 时，垂足 $H$ 随它在准线上移动。两段距离都在变，二者始终相等。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>抛物线由等距条件 $|MF|=d(M,l)$ 确定。写成 $y^2=2px$ 时，$p$ 是焦点到准线的整段距离。顶点在这段垂线段的中点，所以焦点的横坐标是 <span class="punctuation-unit">$\frac p2$，</span>准线的横坐标是 <span class="punctuation-unit">$-\frac p2$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../H-05_双曲线/18_双曲线的几何性质.html">← 上一篇 · 双曲线的几何性质</a>
+  <a class="pager-home" href="../index.html#parabola">H 篇目录</a>
+  <a class="pager-next" href="20_抛物线的几何性质.html">下一篇 · 抛物线的几何性质 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

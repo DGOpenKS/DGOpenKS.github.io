@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="给出双曲线的标准方程，怎样画出它的大致形状？正项确定两支的方向，顶点定出它们的位置。由虚半轴长，还能知道焦点到渐近线有多远。">
+  <title>双曲线的几何性质 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../assets/h-module.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<!-- 来源 10_高中正式内容/G_几何坐标与空间关系/G-17_双曲线/02_双曲线的几何性质.md · SHA-256 ab0df31c485534245bccb204deff46901aec3062368a4d394bd92e31b587bdbe -->
+
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="H 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#hyperbola">H 篇目录</a>
+  <a class="nav-link" href="17_双曲线的定义与标准方程.html">定义与方程</a>
+  <a class="nav-link" href="18_双曲线的几何性质.html" aria-current="page">几何性质</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">H · 双曲线 · 18</span>
+  <h1>双曲线的几何性质</h1>
+  <p class="lead">给出双曲线的标准方程，怎样画出它的大致形状？正项确定两支的方向，顶点定出它们的位置。由虚半轴长，还能知道焦点到渐近线有多远。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="vertices">
+  <div class="marker" aria-hidden="true"><span>01</span>轴与顶点</div>
+  <div class="section-body prose">
+<h2>两支在哪里，哪些点是顶点</h2>
+<p>先看焦点在 $x$ 轴上的双曲线。将标准方程移项，右边是 $1$ 加上一个非负数。</p>
+<div class="formula-card">$$\frac{x^2}{a^2}=1+\frac{y^2}{b^2}\ge1.$$</div>
+<p>所以 <span class="punctuation-unit">$|x|\ge a$，</span>两支分别落在 $x\le-a$ 和 $x\ge a$ 的区域。任取实数 <span class="punctuation-unit">$y$，</span>上式都能求出互为相反数的两个 <span class="punctuation-unit">$x$。</span>又因为 $x,y$ 都以平方出现，任一坐标变号仍满足方程，图形关于两条坐标轴和原点 $O$ 对称。$O$ 叫作双曲线的<strong>中心</strong>。</p>
+<p>令 <span class="punctuation-unit">$y=0$，</span>得到两个<strong>顶点</strong> <span class="punctuation-unit">$A_1(-a,0)$、</span><span class="punctuation-unit">$A_2(a,0)$，</span>它们之间的线段叫作<strong>实轴</strong>，长 <span class="punctuation-unit">$2a$。</span>令 $x=0$ 则有 <span class="punctuation-unit">$y^2=-b^2$，</span>没有实数解。在纵轴上标出辅助点 <span class="punctuation-unit">$B_1(0,-b)$、</span><span class="punctuation-unit">$B_2(0,b)$，</span>连接它们得到长为 $2b$ 的<strong>虚轴</strong>。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 350 244" role="img" aria-label="横轴型双曲线的实轴端点 A₁、A₂ 在曲线上，虚轴端点 B₁、B₂ 在纵轴上，两个焦点在实轴外侧。">
+<!-- Model: real semiaxis 1.8, imaginary semiaxis 1.35, semifocal distance c=hypot(a,b). -->
+<path d="M10 122 L337 122" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 234 L175 12" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M332 119.4 L337 122 L332 124.6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M172.4 17 L175 12 L177.6 17" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="337" y="139" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="188" y="18" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="158" y="136" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M20.8 222.8 L23.39 220.56 L25.97 218.32 L28.54 216.08 L31.09 213.84 L33.62 211.6 L36.14 209.36 L38.63 207.12 L41.11 204.88 L43.56 202.64 L45.99 200.4 L48.4 198.16 L50.78 195.92 L53.14 193.68 L55.47 191.44 L57.77 189.2 L60.03 186.96 L62.27 184.72 L64.46 182.48 L66.62 180.24 L68.74 178 L70.82 175.76 L72.85 173.52 L74.84 171.28 L76.77 169.04 L78.65 166.8 L80.47 164.56 L82.23 162.32 L83.93 160.08 L85.56 157.84 L87.12 155.6 L88.61 153.36 L90.01 151.12 L91.33 148.88 L92.57 146.64 L93.71 144.4 L94.76 142.16 L95.71 139.92 L96.56 137.68 L97.31 135.44 L97.94 133.2 L98.46 130.96 L98.87 128.72 L99.16 126.48 L99.34 124.24 L99.4 122 L99.34 119.76 L99.16 117.52 L98.87 115.28 L98.46 113.04 L97.94 110.8 L97.31 108.56 L96.56 106.32 L95.71 104.08 L94.76 101.84 L93.71 99.6 L92.57 97.36 L91.33 95.12 L90.01 92.88 L88.61 90.64 L87.12 88.4 L85.56 86.16 L83.93 83.92 L82.23 81.68 L80.47 79.44 L78.65 77.2 L76.77 74.96 L74.84 72.72 L72.85 70.48 L70.82 68.24 L68.74 66 L66.62 63.76 L64.46 61.52 L62.27 59.28 L60.03 57.04 L57.77 54.8 L55.47 52.56 L53.14 50.32 L50.78 48.08 L48.4 45.84 L45.99 43.6 L43.56 41.36 L41.11 39.12 L38.63 36.88 L36.14 34.64 L33.62 32.4 L31.09 30.16 L28.54 27.92 L25.97 25.68 L23.39 23.44 L20.8 21.2" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M329.2 222.8 L326.61 220.56 L324.03 218.32 L321.46 216.08 L318.91 213.84 L316.38 211.6 L313.86 209.36 L311.37 207.12 L308.89 204.88 L306.44 202.64 L304.01 200.4 L301.6 198.16 L299.22 195.92 L296.86 193.68 L294.53 191.44 L292.23 189.2 L289.97 186.96 L287.73 184.72 L285.54 182.48 L283.38 180.24 L281.26 178 L279.18 175.76 L277.15 173.52 L275.16 171.28 L273.23 169.04 L271.35 166.8 L269.53 164.56 L267.77 162.32 L266.07 160.08 L264.44 157.84 L262.88 155.6 L261.39 153.36 L259.99 151.12 L258.67 148.88 L257.43 146.64 L256.29 144.4 L255.24 142.16 L254.29 139.92 L253.44 137.68 L252.69 135.44 L252.06 133.2 L251.54 130.96 L251.13 128.72 L250.84 126.48 L250.66 124.24 L250.6 122 L250.66 119.76 L250.84 117.52 L251.13 115.28 L251.54 113.04 L252.06 110.8 L252.69 108.56 L253.44 106.32 L254.29 104.08 L255.24 101.84 L256.29 99.6 L257.43 97.36 L258.67 95.12 L259.99 92.88 L261.39 90.64 L262.88 88.4 L264.44 86.16 L266.07 83.92 L267.77 81.68 L269.53 79.44 L271.35 77.2 L273.23 74.96 L275.16 72.72 L277.15 70.48 L279.18 68.24 L281.26 66 L283.38 63.76 L285.54 61.52 L287.73 59.28 L289.97 57.04 L292.23 54.8 L294.53 52.56 L296.86 50.32 L299.22 48.08 L301.6 45.84 L304.01 43.6 L306.44 41.36 L308.89 39.12 L311.37 36.88 L313.86 34.64 L316.38 32.4 L318.91 30.16 L321.46 27.92 L324.03 25.68 L326.61 23.44 L329.2 21.2" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M99.4 122 L250.6 122" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 178.7 L175 65.3" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="99.4" cy="122" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="114.4" y="143" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A₁</text>
+<circle cx="250.6" cy="122" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="239.6" y="147" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A₂</text>
+<circle cx="80.5" cy="122" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="73.5" y="112" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₁</text>
+<circle cx="269.5" cy="122" r="3.6" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="276.5" y="112" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₂</text>
+<circle cx="175" cy="178.7" r="3.6" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="191" y="182.7" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">B₁</text>
+<circle cx="175" cy="65.3" r="3.6" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="191" y="69.3" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">B₂</text>
+</svg>
+<figcaption>实轴 $A_1A_2$ 的两个端点都在曲线上。辅助点 $B_1,B_2$ 标出虚轴长度，两个焦点则比顶点离中心更远。</figcaption>
+</figure>
+<p>两个焦点是 <span class="punctuation-unit">$F_1(-c,0)$、</span><span class="punctuation-unit">$F_2(c,0)$。</span>由于 <span class="punctuation-unit">$c=\sqrt{a^2+b^2}>a$，</span>从中心沿实轴向任一方向走，先经过顶点，再经过焦点。</p>
+  </div>
+</section>
+<section class="section" id="asymptotes">
+  <div class="marker" aria-hidden="true"><span>02</span>渐近线</div>
+  <div class="section-body prose">
+<h2>从辅助矩形画出两条渐近线</h2>
+<p>过实轴端点画直线 <span class="punctuation-unit">$x=\pm a$，</span>过虚轴端点画直线 <span class="punctuation-unit">$y=\pm b$，</span>四条线围成一个矩形。两条对角线经过原点和 <span class="punctuation-unit">$(a,\pm b)$，</span>所以将它们延长，得到</p>
+<div class="formula-card">$$y=\pm\frac{b}{a}x.$$</div>
+<p>取右上方的曲线点 <span class="punctuation-unit">$P(x,y)$。</span>在同一横坐标处，取上升直线上的点 <span class="punctuation-unit">$Q(x,t)$，</span>其中 <span class="punctuation-unit">$t=\frac{b}{a}x$。</span>观察两点之间的高度差。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 350 240" role="img" aria-label="矩形的右上顶点为 (a,b)。在右上方，相同横坐标的 Q 和 P 分别位于渐近线与双曲线上，QP 是两者的高度差。">
+<!-- Equal scales; hyperbola x²/a² − y²/b² = 1; rectangle (±a, ±b), diagonals y = ±(b/a)x. -->
+<path d="M10 120 L337 120" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 230 L175 12" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M332 117.4 L337 120 L332 122.6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M172.4 17 L175 12 L177.6 17" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="337" y="137" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="188" y="18" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<path d="M108.4 169.95 L241.6 169.95 L241.6 70.05 L108.4 70.05 L108.4 169.95" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M33.29 13.72 L316.71 226.28" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M33.29 226.28 L316.71 13.72" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M35.7 211.76 L38.08 209.72 L40.45 207.68 L42.81 205.64 L45.15 203.6 L47.47 201.56 L49.79 199.53 L52.08 197.49 L54.36 195.45 L56.61 193.41 L58.85 191.37 L61.07 189.33 L63.26 187.29 L65.43 185.25 L67.58 183.21 L69.7 181.17 L71.79 179.13 L73.85 177.1 L75.88 175.06 L77.88 173.02 L79.84 170.98 L81.76 168.94 L83.64 166.9 L85.48 164.86 L87.28 162.82 L89.02 160.78 L90.71 158.74 L92.35 156.7 L93.93 154.66 L95.45 152.63 L96.91 150.59 L98.29 148.55 L99.6 146.51 L100.84 144.47 L101.99 142.43 L103.06 140.39 L104.05 138.35 L104.94 136.31 L105.73 134.27 L106.43 132.23 L107.03 130.2 L107.52 128.16 L107.9 126.12 L108.18 124.08 L108.34 122.04 L108.4 120 L108.34 117.96 L108.18 115.92 L107.9 113.88 L107.52 111.84 L107.03 109.8 L106.43 107.77 L105.73 105.73 L104.94 103.69 L104.05 101.65 L103.06 99.61 L101.99 97.57 L100.84 95.53 L99.6 93.49 L98.29 91.45 L96.91 89.41 L95.45 87.37 L93.93 85.34 L92.35 83.3 L90.71 81.26 L89.02 79.22 L87.28 77.18 L85.48 75.14 L83.64 73.1 L81.76 71.06 L79.84 69.02 L77.88 66.98 L75.88 64.94 L73.85 62.9 L71.79 60.87 L69.7 58.83 L67.58 56.79 L65.43 54.75 L63.26 52.71 L61.07 50.67 L58.85 48.63 L56.61 46.59 L54.36 44.55 L52.08 42.51 L49.79 40.47 L47.47 38.44 L45.15 36.4 L42.81 34.36 L40.45 32.32 L38.08 30.28 L35.7 28.24" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M314.3 211.76 L311.92 209.72 L309.55 207.68 L307.19 205.64 L304.85 203.6 L302.53 201.56 L300.21 199.53 L297.92 197.49 L295.64 195.45 L293.39 193.41 L291.15 191.37 L288.93 189.33 L286.74 187.29 L284.57 185.25 L282.42 183.21 L280.3 181.17 L278.21 179.13 L276.15 177.1 L274.12 175.06 L272.12 173.02 L270.16 170.98 L268.24 168.94 L266.36 166.9 L264.52 164.86 L262.72 162.82 L260.98 160.78 L259.29 158.74 L257.65 156.7 L256.07 154.66 L254.55 152.63 L253.09 150.59 L251.71 148.55 L250.4 146.51 L249.16 144.47 L248.01 142.43 L246.94 140.39 L245.95 138.35 L245.06 136.31 L244.27 134.27 L243.57 132.23 L242.97 130.2 L242.48 128.16 L242.1 126.12 L241.82 124.08 L241.66 122.04 L241.6 120 L241.66 117.96 L241.82 115.92 L242.1 113.88 L242.48 111.84 L242.97 109.8 L243.57 107.77 L244.27 105.73 L245.06 103.69 L245.95 101.65 L246.94 99.61 L248.01 97.57 L249.16 95.53 L250.4 93.49 L251.71 91.45 L253.09 89.41 L254.55 87.37 L256.07 85.34 L257.65 83.3 L259.29 81.26 L260.98 79.22 L262.72 77.18 L264.52 75.14 L266.36 73.1 L268.24 71.06 L270.16 69.02 L272.12 66.98 L274.12 64.94 L276.15 62.9 L278.21 60.87 L280.3 58.83 L282.42 56.79 L284.57 54.75 L286.74 52.71 L288.93 50.67 L291.15 48.63 L293.39 46.59 L295.64 44.55 L297.92 42.51 L300.21 40.47 L302.53 38.44 L304.85 36.4 L307.19 34.36 L309.55 32.32 L311.92 30.28 L314.3 28.24" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M266.02 73.47 L266.02 51.73" fill="none" stroke="var(--ink)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="266.02" cy="73.47" r="3" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<circle cx="266.02" cy="51.73" r="3" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="276.02" y="90.47" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="267.02" y="39.73" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="223.6" y="61.05" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">(a, b)</text>
+<text x="126.4" y="138" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">−a</text>
+<text x="226.6" y="138" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">a</text>
+<text x="162" y="186.95" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">−b</text>
+</svg>
+<figcaption>矩形的对角线延长后成为两条渐近线。右上方，$P$ 在曲线上，$Q$ 在渐近线上，竖线段 $PQ$ 表示两者的高度差。</figcaption>
+</figure>
+<p>由双曲线方程可得 <span class="punctuation-unit">$t^2-y^2=b^2$。</span>因为 <span class="punctuation-unit">$t>0$、</span><span class="punctuation-unit">$y\ge0$，</span>所以 <span class="punctuation-unit">$t>y$。</span>将平方差分解为 <span class="punctuation-unit">$(t-y)(t+y)$，</span>就得到</p>
+<div class="formula-card">$$PQ=t-y=\frac{b^2}{t+y}.$$</div>
+<p>当 $x$ 越来越大时，$t$ 也无限增大，而分子 $b^2$ 固定，所以 $PQ$ 趋于零。由对称性，双曲线的四个延伸方向都越来越靠近相应的直线，这两条直线叫作<strong>渐近线</strong>。把它们的方程代回双曲线方程，左边为零，因此曲线与它们没有交点。</p>
+  </div>
+</section>
+<section class="section" id="focus-distance">
+  <div class="marker" aria-hidden="true"><span>03</span>焦点距离</div>
+  <div class="section-body prose">
+<h2>焦点到渐近线的距离等于虚半轴长</h2>
+<p>从右焦点 $F_2(c,0)$ 向渐近线 $y=\frac ba x$ 作垂线，垂足为 <span class="punctuation-unit">$T$。</span>求 $|F_2T|$ 可以直接用点到直线的距离公式。将渐近线改写为 <span class="punctuation-unit">$bx-ay=0$，</span>代入焦点坐标，得到</p>
+<div class="formula-card">$$|F_2T|=\frac{|bc-a\cdot0|}{\sqrt{b^2+a^2}}.$$</div>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 338 228" role="img" aria-label="线段 F₂T 从右焦点垂直于上升的渐近线，T 为垂足。">
+<path d="M 16.85 114 L 313.77 114" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 163 213.9 L 163 14.1" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 308.77 111.6 L 313.77 114.0 L 308.77 116.4" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 160.6 19.1 L 163.0 14.1 L 165.4 19.1" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="311.77" y="106" text-anchor="middle" fill="var(--muted)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">x</text>
+<text x="173" y="19.1" text-anchor="middle" fill="var(--muted)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">y</text>
+<path d="M 24.25 202.03 L 27.83 198.84 L 31.27 195.73 L 34.59 192.7 L 37.79 189.75 L 40.86 186.87 L 43.82 184.07 L 46.66 181.32 L 49.4 178.65 L 52.02 176.03 L 54.53 173.48 L 56.94 170.98 L 59.25 168.54 L 61.46 166.15 L 63.57 163.81 L 65.58 161.52 L 67.5 159.28 L 69.33 157.07 L 71.07 154.91 L 72.71 152.79 L 74.28 150.71 L 75.75 148.66 L 77.15 146.65 L 78.46 144.66 L 79.69 142.71 L 80.83 140.78 L 81.9 138.88 L 82.89 137.01 L 83.81 135.15 L 84.64 133.32 L 85.41 131.5 L 86.09 129.71 L 86.71 127.92 L 87.25 126.15 L 87.71 124.4 L 88.11 122.65 L 88.43 120.91 L 88.68 119.18 L 88.86 117.45 L 88.96 115.72 L 89 114 L 88.96 112.28 L 88.86 110.55 L 88.68 108.82 L 88.43 107.09 L 88.11 105.35 L 87.71 103.6 L 87.25 101.85 L 86.71 100.08 L 86.09 98.29 L 85.41 96.5 L 84.64 94.68 L 83.81 92.85 L 82.89 90.99 L 81.9 89.12 L 80.83 87.22 L 79.69 85.29 L 78.46 83.34 L 77.15 81.35 L 75.75 79.34 L 74.28 77.29 L 72.71 75.21 L 71.07 73.09 L 69.33 70.93 L 67.5 68.72 L 65.58 66.48 L 63.57 64.19 L 61.46 61.85 L 59.25 59.46 L 56.94 57.02 L 54.53 54.52 L 52.02 51.97 L 49.4 49.35 L 46.66 46.68 L 43.82 43.93 L 40.86 41.13 L 37.79 38.25 L 34.59 35.3 L 31.27 32.27 L 27.83 29.16 L 24.25 25.97" fill="none" stroke="var(--blue)" stroke-width="var(--h-guide-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 301.75 202.03 L 298.17 198.84 L 294.73 195.73 L 291.41 192.7 L 288.21 189.75 L 285.14 186.87 L 282.18 184.07 L 279.34 181.32 L 276.6 178.65 L 273.98 176.03 L 271.47 173.48 L 269.06 170.98 L 266.75 168.54 L 264.54 166.15 L 262.43 163.81 L 260.42 161.52 L 258.5 159.28 L 256.67 157.07 L 254.93 154.91 L 253.29 152.79 L 251.72 150.71 L 250.25 148.66 L 248.85 146.65 L 247.54 144.66 L 246.31 142.71 L 245.17 140.78 L 244.1 138.88 L 243.11 137.01 L 242.19 135.15 L 241.36 133.32 L 240.59 131.5 L 239.91 129.71 L 239.29 127.92 L 238.75 126.15 L 238.29 124.4 L 237.89 122.65 L 237.57 120.91 L 237.32 119.18 L 237.14 117.45 L 237.04 115.72 L 237 114 L 237.04 112.28 L 237.14 110.55 L 237.32 108.82 L 237.57 107.09 L 237.89 105.35 L 238.29 103.6 L 238.75 101.85 L 239.29 100.08 L 239.91 98.29 L 240.59 96.5 L 241.36 94.68 L 242.19 92.85 L 243.11 90.99 L 244.1 89.12 L 245.17 87.22 L 246.31 85.29 L 247.54 83.34 L 248.85 81.35 L 250.25 79.34 L 251.72 77.29 L 253.29 75.21 L 254.93 73.09 L 256.67 70.93 L 258.5 68.72 L 260.42 66.48 L 262.43 64.19 L 264.54 61.85 L 266.75 59.46 L 269.06 57.02 L 271.47 54.52 L 273.98 51.97 L 276.6 49.35 L 279.34 46.68 L 282.18 43.93 L 285.14 41.13 L 288.21 38.25 L 291.41 35.3 L 294.73 32.27 L 298.17 29.16 L 301.75 25.97" fill="none" stroke="var(--blue)" stroke-width="var(--h-guide-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 37.2 208.35 L 288.8 19.65" fill="none" stroke="var(--green)" stroke-width="var(--h-guide-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 37.2 19.65 L 288.8 208.35" fill="none" stroke="var(--muted)" stroke-width="var(--h-guide-width)" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M 255.5 114 L 222.2 69.6" fill="none" stroke="var(--amber)" stroke-width="var(--h-curve-width)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 228.86 64.61 L 233.86 71.27 L 227.19 76.26" fill="none" stroke="var(--amber)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="255.5" cy="114.0" r="3.4" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="265.5" y="132" text-anchor="middle" fill="var(--amber)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">F₂</text>
+<circle cx="222.2" cy="69.6" r="3.4" fill="var(--green)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="213.2" y="60.6" text-anchor="middle" fill="var(--green)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">T</text>
+<circle cx="163.0" cy="114.0" r="3.4" fill="var(--ink)" stroke="var(--h-plot-paper)" stroke-width="1"/>
+<text x="154" y="141" text-anchor="middle" fill="var(--ink)" font-size="16" font-family="var(--font-math)" font-style="italic" paint-order="stroke" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round">O</text>
+</svg>
+<figcaption>实线渐近线经过原点 <span class="punctuation-unit">$O$。</span>从 $F_2$ 沿垂线到达 <span class="punctuation-unit">$T$，</span>橙色线段的长就是所求距离。</figcaption>
+</figure>
+<p>分子是 <span class="punctuation-unit">$bc$，</span>分母由 $a^2+b^2=c^2$ 化为 <span class="punctuation-unit">$c$，</span>所以 <span class="punctuation-unit">$|F_2T|=b$。</span>关于坐标轴对称后，垂距不变，两个焦点到任一条渐近线的距离都等于虚半轴长。</p>
+  </div>
+</section>
+<section class="section" id="eccentricity">
+  <div class="marker" aria-hidden="true"><span>04</span>离心率</div>
+  <div class="section-body prose">
+<h2>轴长的比值怎样影响渐近线</h2>
+<p>双曲线的<strong>离心率</strong>是半焦距与实半轴长的比。由 <span class="punctuation-unit">$c>a>0$，</span>可知 <span class="punctuation-unit">$e>1$。</span>把 $c^2=a^2+b^2$ 代入，可将离心率写成</p>
+<div class="formula-card">$$e=\frac{c}{a}=\sqrt{1+\frac{b^2}{a^2}}.$$</div>
+<p>对横轴型双曲线，$\frac{b}{a}$ 正好是渐近线斜率的绝对值。这个比值越大，离心率越大，两条直线也越陡。</p>
+<p>当 $a=b$ 时，实轴和虚轴等长，这样的双曲线称为<strong>等轴双曲线</strong>。对应的辅助矩形是正方形，两条渐近线 $y=x$ 和 $y=-x$ 互相垂直。</p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 350 240" role="img" aria-label="正方形对角线所在的两条渐近线互相垂直。">
+<!-- Equal scales; hyperbola x²/a² − y²/b² = 1; rectangle (±a, ±b), diagonals y = ±(b/a)x. -->
+<path d="M10 120 L337 120" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 230 L175 12" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M332 117.4 L337 120 L332 122.6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M172.4 17 L175 12 L177.6 17" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="337" y="137" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="188" y="18" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<path d="M119.5 175.5 L230.5 175.5 L230.5 64.5 L119.5 64.5 L119.5 175.5" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M65.85 10.85 L284.15 229.15" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M65.85 229.15 L284.15 10.85" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M62.65 217.68 L64.54 215.51 L66.41 213.34 L68.27 211.17 L70.12 209 L71.95 206.83 L73.77 204.66 L75.58 202.49 L77.37 200.31 L79.15 198.14 L80.91 195.97 L82.66 193.8 L84.38 191.63 L86.09 189.46 L87.77 187.29 L89.44 185.12 L91.08 182.95 L92.69 180.78 L94.28 178.61 L95.85 176.44 L97.38 174.27 L98.88 172.1 L100.35 169.93 L101.78 167.75 L103.18 165.58 L104.54 163.41 L105.85 161.24 L107.13 159.07 L108.35 156.9 L109.53 154.73 L110.65 152.56 L111.72 150.39 L112.74 148.22 L113.69 146.05 L114.58 143.88 L115.41 141.71 L116.16 139.54 L116.85 137.37 L117.46 135.19 L117.99 133.02 L118.45 130.85 L118.82 128.68 L119.12 126.51 L119.33 124.34 L119.46 122.17 L119.5 120 L119.46 117.83 L119.33 115.66 L119.12 113.49 L118.82 111.32 L118.45 109.15 L117.99 106.98 L117.46 104.81 L116.85 102.63 L116.16 100.46 L115.41 98.29 L114.58 96.12 L113.69 93.95 L112.74 91.78 L111.72 89.61 L110.65 87.44 L109.53 85.27 L108.35 83.1 L107.13 80.93 L105.85 78.76 L104.54 76.59 L103.18 74.42 L101.78 72.25 L100.35 70.07 L98.88 67.9 L97.38 65.73 L95.85 63.56 L94.28 61.39 L92.69 59.22 L91.08 57.05 L89.44 54.88 L87.77 52.71 L86.09 50.54 L84.38 48.37 L82.66 46.2 L80.91 44.03 L79.15 41.86 L77.37 39.69 L75.58 37.51 L73.77 35.34 L71.95 33.17 L70.12 31 L68.27 28.83 L66.41 26.66 L64.54 24.49 L62.65 22.32" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M287.35 217.68 L285.46 215.51 L283.59 213.34 L281.73 211.17 L279.88 209 L278.05 206.83 L276.23 204.66 L274.42 202.49 L272.63 200.31 L270.85 198.14 L269.09 195.97 L267.34 193.8 L265.62 191.63 L263.91 189.46 L262.23 187.29 L260.56 185.12 L258.92 182.95 L257.31 180.78 L255.72 178.61 L254.15 176.44 L252.62 174.27 L251.12 172.1 L249.65 169.93 L248.22 167.75 L246.82 165.58 L245.46 163.41 L244.15 161.24 L242.87 159.07 L241.65 156.9 L240.47 154.73 L239.35 152.56 L238.28 150.39 L237.26 148.22 L236.31 146.05 L235.42 143.88 L234.59 141.71 L233.84 139.54 L233.15 137.37 L232.54 135.19 L232.01 133.02 L231.55 130.85 L231.18 128.68 L230.88 126.51 L230.67 124.34 L230.54 122.17 L230.5 120 L230.54 117.83 L230.67 115.66 L230.88 113.49 L231.18 111.32 L231.55 109.15 L232.01 106.98 L232.54 104.81 L233.15 102.63 L233.84 100.46 L234.59 98.29 L235.42 96.12 L236.31 93.95 L237.26 91.78 L238.28 89.61 L239.35 87.44 L240.47 85.27 L241.65 83.1 L242.87 80.93 L244.15 78.76 L245.46 76.59 L246.82 74.42 L248.22 72.25 L249.65 70.07 L251.12 67.9 L252.62 65.73 L254.15 63.56 L255.72 61.39 L257.31 59.22 L258.92 57.05 L260.56 54.88 L262.23 52.71 L263.91 50.54 L265.62 48.37 L267.34 46.2 L269.09 44.03 L270.85 41.86 L272.63 39.69 L274.42 37.51 L276.23 35.34 L278.05 33.17 L279.88 31 L281.73 28.83 L283.59 26.66 L285.46 24.49 L287.35 22.32" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M165.75 110.75 L175 101.5 L184.25 110.75" fill="none" stroke="var(--ink)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<figcaption>当 $a=b$ 时，辅助矩形是正方形，两条对角线所在的直线互相垂直。</figcaption>
+</figure>
+  </div>
+</section>
+<section class="section" id="vertical">
+  <div class="marker" aria-hidden="true"><span>05</span>纵轴型</div>
+  <div class="section-body prose">
+<h2>从方程画出上下两支</h2>
+<p>当标准方程写成 $\frac{y^2}{a^2}-\frac{x^2}{b^2}=1$ 时，实轴改在纵轴上，顶点为 <span class="punctuation-unit">$(0,\pm a)$，</span>焦点为 <span class="punctuation-unit">$(0,\pm c)$。</span>辅助矩形的半宽为 <span class="punctuation-unit">$b$、</span>半高为 <span class="punctuation-unit">$a$，</span>从中心连到右上角 <span class="punctuation-unit">$(b,a)$，</span>得到的斜率也随之改变。</p>
+<div class="formula-card">$$y=\pm\frac{a}{b}x.$$</div>
+<p>例如，下面的方程中，带正号的是 $y^2$ 项，因此双曲线向上、向下张开。</p>
+<div class="formula-card">$$\frac{y^2}{16}-\frac{x^2}{9}=1.$$</div>
+<p>由分母读出 <span class="punctuation-unit">$a=4$、</span><span class="punctuation-unit">$b=3$，</span>得到 <span class="punctuation-unit">$|y|\ge4$，</span>实轴长为 <span class="punctuation-unit">$8$，</span>虚轴长为 <span class="punctuation-unit">$6$。</span>再由 $c=\sqrt{4^2+3^2}=5$ 找到两个焦点，得到离心率 <span class="punctuation-unit">$e=\frac54$。</span></p>
+<figure class="h-figure">
+<svg class="h-plot" viewBox="0 0 332 292" role="img" aria-label="纵轴型双曲线的顶点纵坐标是正负 4，焦点纵坐标是正负 5，虚轴端点横坐标是正负 3。虚线渐近线通过辅助矩形的对角顶点。">
+<!-- Model: y²/16 − x²/9 = 1. Equal scales. Vertices (0, ±4), foci (0, ±5). -->
+<path d="M10 146 L319 146" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M166 282 L166 12" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M314 143.4 L319 146 L314 148.6" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M163.4 17 L166 12 L168.6 17" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="319" y="163" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="179" y="18" text-anchor="middle" font-family="var(--font-math)" font-size="16" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="145" y="160" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O</text>
+<path d="M115 214 L217 214 L217 78 L115 78 L115 214" fill="none" stroke="var(--muted)" stroke-width="var(--h-axis-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72.33 21.11 L259.67 270.89" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M72.33 270.89 L259.67 21.11" fill="none" stroke="var(--amber)" stroke-width="var(--h-guide-width)" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M83.55 275.26 L85.38 273.19 L87.21 271.14 L89.05 269.09 L90.88 267.06 L92.71 265.05 L94.54 263.05 L96.38 261.07 L98.21 259.11 L100.04 257.17 L101.87 255.25 L103.7 253.35 L105.54 251.47 L107.37 249.61 L109.2 247.78 L111.03 245.98 L112.87 244.2 L114.7 242.45 L116.53 240.74 L118.36 239.05 L120.19 237.4 L122.03 235.79 L123.86 234.21 L125.69 232.67 L127.52 231.18 L129.36 229.73 L131.19 228.33 L133.02 226.98 L134.85 225.68 L136.68 224.43 L138.52 223.25 L140.35 222.12 L142.18 221.05 L144.01 220.05 L145.85 219.12 L147.68 218.26 L149.51 217.47 L151.34 216.75 L153.17 216.12 L155.01 215.56 L156.84 215.09 L158.67 214.7 L160.5 214.39 L162.34 214.18 L164.17 214.04 L166 214 L167.83 214.04 L169.66 214.18 L171.5 214.39 L173.33 214.7 L175.16 215.09 L176.99 215.56 L178.83 216.12 L180.66 216.75 L182.49 217.47 L184.32 218.26 L186.15 219.12 L187.99 220.05 L189.82 221.05 L191.65 222.12 L193.48 223.25 L195.32 224.43 L197.15 225.68 L198.98 226.98 L200.81 228.33 L202.64 229.73 L204.48 231.18 L206.31 232.67 L208.14 234.21 L209.97 235.79 L211.81 237.4 L213.64 239.05 L215.47 240.74 L217.3 242.45 L219.13 244.2 L220.97 245.98 L222.8 247.78 L224.63 249.61 L226.46 251.47 L228.3 253.35 L230.13 255.25 L231.96 257.17 L233.79 259.11 L235.62 261.07 L237.46 263.05 L239.29 265.05 L241.12 267.06 L242.95 269.09 L244.79 271.14 L246.62 273.19 L248.45 275.26" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M83.55 16.74 L85.38 18.81 L87.21 20.86 L89.05 22.91 L90.88 24.94 L92.71 26.95 L94.54 28.95 L96.38 30.93 L98.21 32.89 L100.04 34.83 L101.87 36.75 L103.7 38.65 L105.54 40.53 L107.37 42.39 L109.2 44.22 L111.03 46.02 L112.87 47.8 L114.7 49.55 L116.53 51.26 L118.36 52.95 L120.19 54.6 L122.03 56.21 L123.86 57.79 L125.69 59.33 L127.52 60.82 L129.36 62.27 L131.19 63.67 L133.02 65.02 L134.85 66.32 L136.68 67.57 L138.52 68.75 L140.35 69.88 L142.18 70.95 L144.01 71.95 L145.85 72.88 L147.68 73.74 L149.51 74.53 L151.34 75.25 L153.17 75.88 L155.01 76.44 L156.84 76.91 L158.67 77.3 L160.5 77.61 L162.34 77.82 L164.17 77.96 L166 78 L167.83 77.96 L169.66 77.82 L171.5 77.61 L173.33 77.3 L175.16 76.91 L176.99 76.44 L178.83 75.88 L180.66 75.25 L182.49 74.53 L184.32 73.74 L186.15 72.88 L187.99 71.95 L189.82 70.95 L191.65 69.88 L193.48 68.75 L195.32 67.57 L197.15 66.32 L198.98 65.02 L200.81 63.67 L202.64 62.27 L204.48 60.82 L206.31 59.33 L208.14 57.79 L209.97 56.21 L211.81 54.6 L213.64 52.95 L215.47 51.26 L217.3 49.55 L219.13 47.8 L220.97 46.02 L222.8 44.22 L224.63 42.39 L226.46 40.53 L228.3 38.65 L230.13 36.75 L231.96 34.83 L233.79 32.89 L235.62 30.93 L237.46 28.95 L239.29 26.95 L241.12 24.94 L242.95 22.91 L244.79 20.86 L246.62 18.81 L248.45 16.74" fill="none" stroke="var(--blue)" stroke-width="var(--h-curve-width)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="166" cy="78" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="153" y="100" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<circle cx="166" cy="214" r="3.6" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="153" y="202" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--blue)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">−4</text>
+<circle cx="166" cy="61" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="179" y="55" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₂</text>
+<circle cx="166" cy="231" r="3.6" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text x="179" y="247" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--amber)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">F₁</text>
+<circle cx="115" cy="146" r="3.6" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text class="h-diagram-number" x="103" y="162" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">−3</text>
+<circle cx="217" cy="146" r="3.6" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="1.15"/>
+<text class="h-diagram-number" x="227" y="162" text-anchor="middle" font-family="var(--font-math)" font-size="14" font-style="italic" fill="var(--muted)" stroke="var(--h-plot-paper)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+</svg>
+<figcaption>两个焦点是 $F_1(0,-5)$ 和 <span class="punctuation-unit">$F_2(0,5)$。</span>矩形宽 <span class="punctuation-unit">$6$、</span>高 <span class="punctuation-unit">$8$。</span>从中心到右上角，横向走 <span class="punctuation-unit">$3$、</span>纵向走 <span class="punctuation-unit">$4$，</span>因此这条渐近线的斜率是 <span class="punctuation-unit">$\frac{4}{3}$。</span></figcaption>
+</figure>
+<p>两条渐近线为 <span class="punctuation-unit">$y=\pm\frac{4}{3}x$。</span>图中虚轴两端的横坐标是 <span class="punctuation-unit">$\pm3$，</span>曲线真正经过的两个顶点是 <span class="punctuation-unit">$(0,\pm4)$。</span></p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>06</span>小结</div>
+  <div class="section-body prose">
+<h2>核心结论</h2>
+<div class="summary-panel"><p>标准方程中的正项确定实轴方向。沿实轴从中心量出 $a$ 得到顶点，量出 $c$ 得到焦点。辅助矩形的两条对角线给出渐近线，焦点到每条渐近线的距离都是 <span class="punctuation-unit">$b$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="17_双曲线的定义与标准方程.html">← 上一篇 · 双曲线的定义与标准方程</a>
+  <a class="pager-home" href="../index.html#hyperbola">H 篇目录</a>
+  <a class="pager-next" href="../H-06_抛物线/19_抛物线的定义与标准方程.html">下一篇 · 抛物线的定义与标准方程 →</a>
+</nav>
+<footer class="footer">OpenKS · H 平面解析几何</footer>
+</body>
+</html>

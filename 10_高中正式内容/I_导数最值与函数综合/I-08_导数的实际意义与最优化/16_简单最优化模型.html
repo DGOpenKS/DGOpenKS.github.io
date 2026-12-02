@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从球形饮料瓶的半径限制建立每瓶利润函数，比较内部候选与边界，确定利润最大的可行尺寸。">
+  <title>简单最优化模型 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .bottle-range {
+      display: grid;
+      grid-template-columns: minmax(8rem, 1fr) minmax(0, 1.65fr);
+      align-items: center;
+      gap: 1rem clamp(1rem, 3vw, 2.25rem);
+    }
+    .bottle-range .bottle-model { max-width: 14rem; }
+    .bottle-range .radius-line { width: 100%; max-width: 26rem; }
+    .bottle-range > figcaption { margin: 0; padding: 0; border: 0; }
+    .bottle-range figcaption p { margin: .45rem 0 0; }
+    .bottle-range .range-formula { color: var(--blue-deep); text-align: center; }
+    .bottle-range .range-formula mjx-container { margin: .25rem 0 !important; }
+    .bottle-range .radius-line { background: var(--paper); }
+    .profit-formula { --rule-bg: var(--blue-soft); --rule-accent: var(--blue-deep); }
+    .profit-end { --rule-bg: var(--cyan-soft); --rule-accent: var(--cyan-deep); }
+    .profit-min { --rule-bg: var(--purple-soft); --rule-accent: var(--purple-deep); }
+    @media (max-width: 600px) {
+      .bottle-range { grid-template-columns: 1fr; gap: .6rem; }
+      .bottle-range .bottle-model { max-width: 11rem; }
+      .bottle-range > figcaption { padding-inline: .4rem; }
+    }
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#applications">I 篇目录</a>
+  <a class="nav-link" href="15_导数的实际意义与边际量.html">边际量</a>
+  <a class="nav-link" href="16_简单最优化模型.html" aria-current="page">最优化模型</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数的实际意义与最优化 · 16</span>
+  <h1>简单最优化模型</h1>
+  <p class="lead">球形饮料瓶做大一些，每瓶能装更多饮料，制造成本也随之增加。在设备允许的尺寸内，半径取多少，能使每瓶利润最大？</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="radius">
+  <div class="marker" aria-hidden="true"><span>01</span>范围</div>
+  <div class="section-body prose">
+    <h2>哪些半径可以制造</h2>
+    <p>把饮料瓶看作一个球，半径 $r$ 从球心量到球面，单位是厘米。设备能制造的最大半径为 $6$ 厘米，因此只需在这个上限以内选择尺寸。</p>
+    <figure class="h-figure bottle-range">
+      <svg class="h-plot bottle-model" viewBox="0 0 200 156" role="img" aria-labelledby="bottle-title bottle-desc">
+        <title id="bottle-title">球形饮料瓶的半径</title>
+        <desc id="bottle-desc">球心到右侧球面上的直线段是半径 r。球上的椭圆表示经过球心的圆截面的边缘，后半圈以虚线表示。</desc>
+        <circle cx="100" cy="78" r="61" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+        <path d="M39 78 A61 25 0 0 1 161 78" fill="none" stroke="var(--blue)" stroke-width="1" stroke-dasharray="4 4"/>
+        <path d="M39 78 A61 25 0 0 0 161 78" fill="none" stroke="var(--blue)" stroke-width="1.4"/>
+        <path d="M100 78H161" fill="none" stroke="var(--purple-deep)" stroke-width="2.5"/>
+        <circle cx="100" cy="78" r="3" fill="var(--purple-deep)"/>
+        <circle cx="161" cy="78" r="3" fill="var(--purple-deep)"/>
+        <text x="129" y="71" text-anchor="middle" font-size="18" font-style="italic" fill="var(--purple-deep)">r</text>
+      </svg>
+      <figcaption>
+        <div class="range-formula">$$0&lt;r\le 6$$</div>
+        <svg class="h-plot radius-line" viewBox="0 0 308 52" role="img" aria-label="半径数轴，零处为空心点，六厘米处为实心点，中间的线段表示可行半径。">
+          <path d="M8 24H287m-6 -3 6 3 -6 3" stroke="var(--muted)" stroke-width="1.2" fill="none"/>
+          <path d="M39 24H237" stroke="var(--blue)" stroke-width="3.5"/>
+          <g stroke="var(--blue)" stroke-width="2"><circle cx="39" cy="24" r="4.5" fill="var(--paper)"/><circle cx="237" cy="24" r="4.5" fill="var(--blue)"/></g>
+          <g font-size="15" fill="var(--ink)" text-anchor="middle"><text x="39" y="45">0</text><text x="237" y="45">6</text></g>
+          <text x="297" y="16" text-anchor="end" font-size="15" fill="var(--body)"><tspan font-style="italic">r</tspan> (cm)</text>
+        </svg>
+        <p>半径为零时没有瓶子，所以 $0$ 处画空心点。半径恰好为 $6$ 厘米时仍能制造，右端画实心点。</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="profit">
+  <div class="marker" aria-hidden="true"><span>02</span>建模</div>
+  <div class="section-body prose">
+    <h2>用半径表示每瓶利润</h2>
+    <p>每毫升饮料带来 $0.2$ 分收益。球形瓶的容积为 $\dfrac43\pi r^3$ 立方厘米。由于 $1$ 立方厘米等于 $1$ 毫升，装满一瓶的饮料量就是 $\dfrac43\pi r^3$ 毫升。</p>
+    <p>用每毫升的收益乘以饮料量，再减去每个瓶子的制造成本 $0.8\pi r^2$ 分，就得到每瓶利润 <span class="punctuation-unit">$P(r)$。</span>两项都含有因子 <span class="punctuation-unit">$0.8\pi$，</span>提出后便于求导。</p>
+    <dl class="i-rule-list"><div class="i-rule profit-formula">
+      <dt>每瓶利润</dt><dd>$$\begin{aligned}
+        P(r)&amp;=0.2\cdot\dfrac43\pi r^3-0.8\pi r^2\\
+            &amp;=0.8\pi\left(\dfrac{r^3}{3}-r^2\right).
+      \end{aligned}$$</dd>
+    </div></dl>
+    <p>$P(r)$ 的单位是分。能作为生产方案的半径仍须满足 <span class="punctuation-unit">$0&lt;r\le6$。</span></p>
+  </div>
+</section>
+<section class="section" id="direction">
+  <div class="marker" aria-hidden="true"><span>03</span>升降</div>
+  <div class="section-body prose">
+    <h2>利润怎样随半径变化</h2>
+    <p>对利润函数的两项分别求导，$\dfrac{r^3}{3}$ 的导数是 <span class="punctuation-unit">$r^2$，</span>$r^2$ 的导数是 <span class="punctuation-unit">$2r$。</span>保留常数因子，再提出公因式 <span class="punctuation-unit">$r$，</span>得到</p>
+    <div>$$\begin{aligned}
+      P'(r)&amp;=0.8\pi(r^2-2r)\\
+           &amp;=0.8\pi r(r-2).
+    \end{aligned}$$</div>
+    <p>当 $0&lt;r&lt;6$ 时，因子 $0.8\pi r$ 为正，因此 $P'(r)$ 的正负由 $r-2$ 决定。唯一的内部候选是 <span class="punctuation-unit">$r=2$。</span></p>
+    <table class="i-variation-table" aria-label="半径为二厘米处及其两侧的导数符号与利润变化">
+      <thead>
+        <tr><th scope="col">半径 $r$</th><th scope="col">$(0,2)$</th><th scope="col">$2$</th><th scope="col">$(2,6)$</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><span class="quantity-name">导数</span> $P'(r)$</th><td>$-$</td><td>$0$</td><td>$+$</td></tr>
+        <tr><th scope="row"><span class="quantity-name">利润</span> $P(r)$</th><td class="i-decreasing"><span class="trend-arrow" aria-hidden="true">↘</span>严格递减</td><td>取最小值</td><td class="i-increasing"><span class="trend-arrow" aria-hidden="true">↗</span>严格递增</td></tr>
+      </tbody>
+    </table>
+    <p>从 $2$ 厘米向两侧稍稍改变半径，利润都会增加。利润函数在右端点连续，因此右侧的递增趋势一直延伸到 <span class="punctuation-unit">$r=6$。</span>要找最大利润，还要检查可行范围的两端。</p>
+  </div>
+</section>
+<section class="section" id="boundary">
+  <div class="marker" aria-hidden="true"><span>04</span>边界</div>
+  <div class="section-body prose">
+    <h2>最大利润在哪里取得</h2>
+    <p>先看开端点。半径从正数趋近于 $0$ 时，利润式里的 $r^2$ 和 $r^3$ 都趋于 <span class="punctuation-unit">$0$。</span>所以 $P(r)$ 的右极限是 <span class="punctuation-unit">$0$。</span>利润从接近零的负值一路减到 <span class="punctuation-unit">$P(2)$。</span></p>
+    <p>再看可以制造的尺寸。把内部候选 $r=2$ 和右端点 $r=6$ 分别代回利润函数，得到的都是每瓶的利润，单位为分。</p>
+    <dl class="i-rule-list">
+      <div class="i-rule profit-min"><dt>内部候选</dt><dd>$$P(2)=0.8\pi\left(\dfrac83-4\right)=-\dfrac{16\pi}{15}$$</dd></div>
+      <div class="i-rule profit-end"><dt>制造上限</dt><dd>$$P(6)=0.8\pi(72-36)=28.8\pi$$</dd></div>
+    </dl>
+    <p>半径不超过 $2$ 厘米时，利润为负。半径从 $2$ 厘米增至 $6$ 厘米，利润则一直增加。因此<strong>半径取 $6$ 厘米</strong>时每瓶利润最大，<strong>最大利润为 $28.8\pi$ 分</strong>。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>求实际问题的最优方案，先由现实条件定出变量的可行范围，再把要优化的量写成函数。用导数找出内部候选并判断各段升降，把可取的端点一起比较，对取不到的边界考察趋近趋势。最后说明哪个可行方案取得最优值，并写清方案与目标值各自的单位。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="15_导数的实际意义与边际量.html">← 上一篇 · 导数的实际意义与边际量</a>
+  <a class="pager-home" href="../index.html#applications">I 篇目录</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

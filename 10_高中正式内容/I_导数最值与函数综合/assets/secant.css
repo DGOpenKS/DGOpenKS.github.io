@@ -1,0 +1,71 @@
+.secant-figure .secant-plot {
+  width: 100%;
+  max-width: 28rem;
+}
+.secant-figure .secant-grid { fill: none; stroke: var(--grid); stroke-width: var(--h-grid-width); }
+.secant-figure .secant-axis { fill: none; stroke: var(--muted); stroke-width: var(--h-axis-width); }
+.secant-figure .secant-tick { fill: var(--muted); font: 15px var(--font-math); }
+.secant-figure .secant-unit { fill: var(--ink); font: 14px var(--font-sans); }
+.secant-figure .secant-curve { fill: none; stroke: var(--blue); stroke-width: var(--h-curve-width); }
+.secant-figure .secant-line {
+  fill: none;
+  stroke: var(--purple-deep);
+  stroke-width: var(--h-curve-width);
+  stroke-dasharray: 6 5;
+}
+.secant-figure .increment-shaft { fill: none; stroke: currentColor; stroke-width: var(--h-guide-width); }
+.secant-figure .increment-tip { fill: currentColor; stroke: none; }
+.secant-figure .secant-time, .secant-figure .secant-height { color: var(--amber); }
+.secant-figure .secant-time-text, .secant-figure .secant-height-text { fill: var(--amber-deep); }
+.secant-figure .secant-time-text, .secant-figure .secant-height-text { font: italic 17px var(--font-math); }
+.secant-figure .secant-fixed { fill: var(--ink); stroke: var(--paper); stroke-width: 1.1; }
+.secant-figure .secant-moving { fill: var(--purple-deep); stroke: var(--paper); stroke-width: 1.1; }
+.secant-figure .secant-point-text { fill: var(--ink); font: bold italic 17px var(--font-math); }
+.secant-figure .secant-coordinate { fill: var(--ink); font: 16px var(--font-math); }
+.secant-figure .secant-measure { font-size: 16px; }
+.secant-figure .secant-b-text { fill: var(--purple-deep); }
+.secant-figure [data-point-b] { color: var(--purple-deep); }
+.secant-figure .secant-points { color: var(--ink); }
+.secant-figure .secant-detail rect { fill: var(--paper); stroke: var(--line-strong); }
+.secant-figure .secant-inset-title { fill: var(--body); font: 12.5px var(--font-sans); }
+.secant-figure .secant-detail .secant-point-text,
+.secant-figure .secant-detail .secant-time-text,
+.secant-figure .secant-detail .secant-height-text { font-size: 14px; }
+.secant-points, .secant-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+}
+.secant-points { margin-top: .45rem; font: 1rem var(--font-math); font-variant-numeric: tabular-nums; }
+.secant-figure .secant-controls { gap: .4rem .8rem; margin: .8rem auto .35rem; }
+.secant-buttons, .secant-interval { display: inline-flex; align-items: center; gap: .35rem; }
+.secant-figure .secant-buttons button, .secant-figure [data-reset] { padding-inline: .65rem; font-size: .91rem; }
+.secant-figure .secant-interval { font-size: .95rem; }
+.secant-figure input[data-interval] { width: clamp(5rem, 13vw, 8rem); }
+.secant-interval output { min-width: 3.5em; }
+.secant-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .35em .2em;
+  padding: .7rem 0 .2rem;
+}
+.secant-readout math { font-size: 1.19rem; }
+.secant-readout.is-typeset > math { display: none; }
+.secant-readout > mjx-container { margin: 0; }
+.secant-readout mfrac { math-style: normal; }
+@media (max-width: 520px) {
+  .secant-readout math { font-size: 1rem; }
+  .secant-figure .secant-tick { font-size: 18px; }
+  .secant-figure .secant-unit, .secant-figure .secant-measure,
+  .secant-figure .secant-coordinate { font-size: 17px; }
+  .secant-figure .secant-controls { gap: .15rem .65rem; }
+  .secant-figure .secant-interval { order: 1; justify-content: center; width: 100%; }
+  .secant-figure input[data-interval] { width: 38%; }
+}
+@media print {
+  .secant-figure .secant-controls { display: none !important; }
+}

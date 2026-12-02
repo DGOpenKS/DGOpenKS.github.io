@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从跳水的高度图读出一段时间内的平均变化率，观察动点沿曲线靠近固定点时的割线斜率，理解起跳后 1 秒的瞬时变化率。">
+  <title>从平均变化率到瞬时变化率 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/secant.css?v=b54431c5">
+  <style>
+    .rate-substitution { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2em; }
+    .rate-table { width: 100%; max-width: 42rem; margin: 1rem auto 1.3rem; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; }
+    .rate-table caption { padding-bottom: .6rem; color: var(--body); font-size: .92rem; }
+    .rate-table th, .rate-table td { padding: .55rem .35rem; border-bottom: 1px solid var(--line); }
+    .rate-table thead { background: var(--blue-soft); color: var(--blue-deep); }
+    .rate-table tbody th { font-weight: 500; }
+    .rate-table small { display: block; font-size: .85em; font-weight: 400; }
+    @media (max-width: 480px) {
+      .rate-table { font-size: .9rem; }
+      .rate-substitution { padding-block: .65rem; }
+      .h-article .formula-card { padding-inline: 0; }
+      .h-article .formula-card mjx-container[display="true"] { margin-inline: 0 !important; }
+    }
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="../assets/secant.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#rates">I 篇目录</a>
+  <a class="nav-link" href="01_从平均变化率到瞬时变化率.html" aria-current="page">平均与瞬时变化率</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 变化率问题 · 01</span>
+  <h1>从平均变化率<wbr>到瞬时变化率</h1>
+  <p class="lead">跳水时，从起跳后 1 秒到 2 秒，运动员的高度平均每秒改变多少？在高度图上连接这两个时刻对应的点，连线的斜率就给出了这段时间的平均变化率。若要知道恰好 1 秒时下降得有多快，可以固定这一刻的点，让另一个点沿曲线向它靠近。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="average">
+  <div class="marker" aria-hidden="true"><span>01</span>平均变化率</div>
+  <div class="section-body prose">
+    <h2>两个时刻之间的平均变化率</h2>
+    <p>设 $t$ 是起跳后的时间，单位是秒，$h(t)$ 是运动员重心相对水面的高度，单位是米。用一个简化模型描述起跳后两秒内的高度，取 <span class="punctuation-unit">$h(t)=10+5t-5t^2$，</span>其中 <span class="punctuation-unit">$0\le t\le 2$。</span>起跳后 1 秒，高度是 10 米，到 2 秒时，高度降到 0 米。</p>
+    <p>在高度图上标出这两个时刻对应的点 $A(1,10)$ 和 <span class="punctuation-unit">$B(2,0)$。</span>经过曲线上这两点的直线 $AB$ 叫作<strong>割线</strong>。和求直线斜率时一样，从 $A$ 出发，先水平向右走，再竖直向下走到 <span class="punctuation-unit">$B$。</span></p>
+    <figure class="h-figure secant-figure" data-secants="average">
+    <svg class="h-plot secant-plot" viewBox="12 0 420 276" role="img" aria-labelledby="average-title average-desc">
+    <title id="average-title">跳水高度图上的两点与割线</title>
+    <desc id="average-desc" data-description>固定点 A 的坐标为 (1, 10)，点 B 的坐标为 (2, 0)。横向时间改变量为 1 秒，纵向高度改变量为 −10 米，割线斜率为 −10 米每秒。</desc>
+    <defs><clipPath id="average-frame"><rect x="48" y="34.5" width="343.2" height="188.5"/></clipPath></defs>
+    <path class="secant-grid" d="M130.5 41V223 M213 41V223 M295.5 41V223 M378 41V223 M48 197H386.25 M48 171H386.25 M48 145H386.25 M48 119H386.25 M48 93H386.25 M48 67H386.25 M48 41H386.25"/>
+    <path class="secant-axis" d="M48 26V223H402 m-5 -3 5 3 -5 3 M45 32l3 -6 3 6 M130.5 223v4 M213 223v4 M295.5 223v4 M378 223v4 M44 197h4 M44 171h4 M44 145h4 M44 119h4 M44 93h4 M44 67h4 M44 41h4"/>
+    <text class="secant-tick" x="130.5" y="243" text-anchor="middle">0.5</text>
+    <text class="secant-tick" x="213" y="243" text-anchor="middle">1</text>
+    <text class="secant-tick" x="295.5" y="243" text-anchor="middle">1.5</text>
+    <text class="secant-tick" x="378" y="243" text-anchor="middle">2</text>
+    <text class="secant-tick" x="39" y="202" text-anchor="end">2</text>
+    <text class="secant-tick" x="39" y="176" text-anchor="end">4</text>
+    <text class="secant-tick" x="39" y="150" text-anchor="end">6</text>
+    <text class="secant-tick" x="39" y="124" text-anchor="end">8</text>
+    <text class="secant-tick" x="39" y="98" text-anchor="end">10</text>
+    <text class="secant-tick" x="39" y="72" text-anchor="end">12</text>
+    <text class="secant-tick" x="39" y="46" text-anchor="end">14</text>
+    <text class="secant-tick" x="39" y="240" text-anchor="end">0</text>
+    <text class="secant-unit" x="48" y="21" text-anchor="middle">h（米）</text><text class="secant-unit" x="401" y="269" text-anchor="middle">t（秒）</text>
+    <path class="secant-curve" d="M48 93Q213 28 378 223"/>
+    <g data-geometry><g clip-path="url(#average-frame)"><path class="secant-line" d="M48 -37L391.2 233.4"/></g><g class="secant-time"><path class="increment-shaft" d="M213 93L378 93"/><path class="increment-tip" d="M330.9 96L338.4 93L330.9 90Z"/></g><g class="secant-height"><path class="increment-shaft" d="M378 93L378 223"/><path class="increment-tip" d="M375 184.3L378 191.8L381 184.3Z"/></g><circle class="secant-fixed" cx="213" cy="93" r="4"/><path class="secant-moving" d="M378 218l5 5l-5 5l-5 -5Z"/><text x="202" y="117" text-anchor="end" class="secant-coordinate">A(1, 10)</text><text x="351" y="214" text-anchor="end" class="secant-coordinate secant-b-text">B(2, 0)</text><text x="296" y="84" text-anchor="middle" class="secant-time-text secant-measure">Δt = 1 秒</text><text x="370" y="118" text-anchor="end" class="secant-height-text secant-measure">Δh = −10 米</text></g>
+    </svg>
+    <figcaption>蓝色实线是高度曲线，紫色虚线是割线 <span class="punctuation-unit">$AB$。</span>横向箭头表示时间增加 <span class="punctuation-unit">1 秒，</span>纵向箭头表示高度下降 <span class="punctuation-unit">10 米。</span></figcaption>
+    </figure>
+    <p>横向的时间改变量是 $\Delta t=2-1=1$ 秒，纵向的高度改变量是 $\Delta h=0-10=-10$ 米。用纵坐标差除以横坐标差，得到割线斜率，也就得到了这段时间内高度的<strong>平均变化率</strong>。</p>
+    <div class="formula-card">$$k_{AB}=\frac{\Delta h}{\Delta t}=\frac{0-10}{2-1}=-10\ \mathrm{m/s}$$</div>
+    <p>负号表示后一时刻的高度比前一时刻低。从 1 秒到 2 秒，运动员平均每秒下降 10 米。这个平均值概括整段时间的下降速度，中间各时刻可以下降得更快或更慢。</p>
+    <p>对于一般的函数 <span class="punctuation-unit">$y=f(x)$，</span>两点写作 $A(x_1,f(x_1))$ 和 <span class="punctuation-unit">$B(x_2,f(x_2))$。</span>从 $A$ 到 <span class="punctuation-unit">$B$，</span>横向改变量是 <span class="punctuation-unit">$\Delta x=x_2-x_1$，</span>纵向改变量是 <span class="punctuation-unit">$\Delta y=f(x_2)-f(x_1)$。</span>只要 <span class="punctuation-unit">$x_1\ne x_2$，</span>就能用同一顺序取差，算出</p>
+    <div class="formula-card">$$k_{AB}=\frac{\Delta y}{\Delta x}=\frac{f(x_2)-f(x_1)}{x_2-x_1}$$</div>
+    <p>在这张高度图上，$\Delta x$ 对应时间差 <span class="punctuation-unit">$\Delta t$，</span>$\Delta y$ 对应高度差 <span class="punctuation-unit">$\Delta h$。</span>分子用米计，分母用秒计，斜率的单位就是米每秒。</p>
+  </div>
+</section>
+<section class="section" id="approach">
+  <div class="marker" aria-hidden="true"><span>02</span>两侧逼近</div>
+  <div class="section-body prose">
+    <h2>动点从两侧靠近固定点</h2>
+    <p>要看清起跳后 1 秒的变化，固定 <span class="punctuation-unit">$A(1,10)$，</span>把另一个时刻写成 <span class="punctuation-unit">$1+\Delta t$。</span>此时动点是 <span class="punctuation-unit">$B(1+\Delta t,h(1+\Delta t))$。</span>时间改变了 <span class="punctuation-unit">$\Delta t$，</span>高度改变了 <span class="punctuation-unit">$h(1+\Delta t)-h(1)$。</span>用高度差除以非零的时间差，得到新的割线斜率</p>
+    <div class="formula-card">$$k_{AB}=\frac{h(1+\Delta t)-h(1)}{\Delta t}$$</div>
+    <p>取稍晚的时刻，<span class="punctuation-unit">$\Delta t>0$，</span>$B$ 在 $A$ 的右边。取稍早的时刻，<span class="punctuation-unit">$\Delta t&lt;0$，</span>$B$ 在左边。分别从两侧缩短时间间隔 <span class="punctuation-unit">$|\Delta t|$，</span>观察割线绕 $A$ 转动时，斜率怎样变化。</p>
+    <figure class="h-figure secant-figure" data-secants="approach">
+    <svg class="h-plot secant-plot" viewBox="12 0 420 276" role="img" aria-labelledby="approach-title approach-desc">
+    <title id="approach-title">点 B 靠近固定点 A 时的割线</title>
+    <desc id="approach-desc" data-description>固定点 A 的坐标为 (1, 10)，点 B 的坐标为 (1.4, 7.2)。横向时间改变量为 0.4 秒，纵向高度改变量为 −2.8 米，割线斜率为 −7 米每秒。</desc>
+    <defs><clipPath id="approach-frame"><rect x="48" y="34.5" width="343.2" height="188.5"/></clipPath></defs>
+    <path class="secant-grid" d="M130.5 41V223 M213 41V223 M295.5 41V223 M378 41V223 M48 197H386.25 M48 171H386.25 M48 145H386.25 M48 119H386.25 M48 93H386.25 M48 67H386.25 M48 41H386.25"/>
+    <path class="secant-axis" d="M48 26V223H402 m-5 -3 5 3 -5 3 M45 32l3 -6 3 6 M130.5 223v4 M213 223v4 M295.5 223v4 M378 223v4 M44 197h4 M44 171h4 M44 145h4 M44 119h4 M44 93h4 M44 67h4 M44 41h4"/>
+    <text class="secant-tick" x="130.5" y="243" text-anchor="middle">0.5</text>
+    <text class="secant-tick" x="213" y="243" text-anchor="middle">1</text>
+    <text class="secant-tick" x="295.5" y="243" text-anchor="middle">1.5</text>
+    <text class="secant-tick" x="378" y="243" text-anchor="middle">2</text>
+    <text class="secant-tick" x="39" y="202" text-anchor="end">2</text>
+    <text class="secant-tick" x="39" y="176" text-anchor="end">4</text>
+    <text class="secant-tick" x="39" y="150" text-anchor="end">6</text>
+    <text class="secant-tick" x="39" y="124" text-anchor="end">8</text>
+    <text class="secant-tick" x="39" y="98" text-anchor="end">10</text>
+    <text class="secant-tick" x="39" y="72" text-anchor="end">12</text>
+    <text class="secant-tick" x="39" y="46" text-anchor="end">14</text>
+    <text class="secant-tick" x="39" y="240" text-anchor="end">0</text>
+    <text class="secant-unit" x="48" y="21" text-anchor="middle">h（米）</text><text class="secant-unit" x="401" y="269" text-anchor="middle">t（秒）</text>
+    <path class="secant-curve" d="M48 93Q213 28 378 223"/>
+    <g data-geometry><g clip-path="url(#approach-frame)"><path class="secant-line" d="M48 2L391.2 191.28"/></g><g class="secant-time"><path class="increment-shaft" d="M213 93L279 93"/><path class="increment-tip" d="M255.66 96L263.16 93L255.66 90Z"/></g><g class="secant-height"><path class="increment-shaft" d="M279 93L279 129.4"/><path class="increment-tip" d="M276 113.16L279 120.66L282 113.16Z"/></g><text x="246" y="86" text-anchor="middle" class="secant-time-text">Δt</text><text x="294" y="115.2" text-anchor="middle" class="secant-height-text">Δh</text><circle class="secant-fixed" cx="213" cy="93" r="4"/><path class="secant-moving" d="M279 124.4l5 5l-5 5l-5 -5Z"/><text x="199" y="111" text-anchor="middle" class="secant-point-text">A</text><text x="266" y="148.4" text-anchor="middle" class="secant-point-text secant-b-text">B</text></g>
+    </svg>
+    <div class="secant-points"><span>A(1, 10)</span><span data-point-b>B(1.4, 7.2)</span></div>
+    <div class="secant-controls" data-secant-controls hidden>
+    <div class="secant-buttons" role="group" aria-label="点 B 的位置"><button type="button" data-side="-1" aria-pressed="false">A 左侧</button><button type="button" data-side="1" aria-pressed="true">A 右侧</button></div>
+    <div class="secant-interval"><label for="secant-interval">时间间隔</label><input id="secant-interval" data-interval type="range" min="0" max="5" step="1" value="1" aria-valuetext="0.4 秒"><output data-interval-output for="secant-interval">0.4 秒</output></div>
+    <button type="button" data-reset>复位</button>
+    </div>
+    <div class="secant-readout mathjax_ignore tex2jax_ignore" data-rate-readout role="img" aria-label="固定点 A 的坐标为 (1, 10)，点 B 的坐标为 (1.4, 7.2)。横向时间改变量为 0.4 秒，纵向高度改变量为 −2.8 米，割线斜率为 −7 米每秒。">
+    <math xmlns="http://www.w3.org/1998/Math/MathML" aria-hidden="true" displaystyle="true"><mrow><msub><mi>k</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>h</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" aria-hidden="true" displaystyle="true"><mrow><mo>=</mo><mfrac><mrow><mn data-dh>−2.8</mn><mspace width="0.15em"/><mi mathvariant="normal">m</mi></mrow><mrow><mn data-dt>0.4</mn><mspace width="0.15em"/><mi mathvariant="normal">s</mi></mrow></mfrac><mo>=</mo><mn data-k>−7</mn><mspace width="0.2em"/><mtext>m/s</mtext></mrow></math></div>
+    <figcaption>固定 $A$，让 $B$ 沿高度曲线靠近。紫色虚线随 $B$ 的位置转动，式中显示当前割线的斜率。</figcaption>
+    </figure>
+    <p>从右侧取 <span class="punctuation-unit">$t=1.2$，</span>此时高度是 $8.8$ 米。高度改变了 $-1.2$ 米，除以 $0.2$ 秒，割线斜率是 $-6$ 米每秒。从左侧取 <span class="punctuation-unit">$t=0.8$，</span>高度改变量是 $+0.8$ 米，时间改变量是 $-0.2$ 秒，斜率是 $-4$ 米每秒。把间隔再缩短，两侧的斜率都向 $-5$ 靠近。</p>
+    <table class="rate-table">
+      <caption>从左右两侧取点时的割线斜率（米每秒）</caption>
+      <thead><tr><th scope="col">时间间隔<small>秒</small></th><th scope="col">左侧斜率<small>$\Delta t&lt;0$</small></th><th scope="col">右侧斜率<small>$\Delta t&gt;0$</small></th></tr></thead>
+      <tbody><tr><th scope="row">0.2</th><td>−4</td><td>−6</td></tr><tr><th scope="row">0.1</th><td>−4.5</td><td>−5.5</td></tr><tr><th scope="row">0.02</th><td>−4.9</td><td>−5.1</td></tr></tbody>
+    </table>
+    <p>如果让 $B$ 与 $A$ 重合，横、纵改变量就都等于零，算不出割线斜率。要确定这一刻的变化率，还要看时间间隔任意缩短时，两侧斜率能否始终趋向同一个数。</p>
+  </div>
+</section>
+<section class="section" id="instant">
+  <div class="marker" aria-hidden="true"><span>03</span>瞬时变化率</div>
+  <div class="section-body prose">
+    <h2>一点处的瞬时变化率</h2>
+    <p>要看清两侧的割线斜率为什么都趋近于 <span class="punctuation-unit">$-5$，</span>把 $1+\Delta t$ 代入高度公式，求出动点 $B$ 的高度。</p>
+    <div class="formula-card rate-substitution"><span>$\displaystyle h(1+\Delta t)=10+5(1+\Delta t)$</span> <span>$\displaystyle {}-5(1+\Delta t)^2$</span></div>
+    <p>展开平方，<span class="punctuation-unit">$(1+\Delta t)^2=1+2\Delta t+(\Delta t)^2$。</span>常数项合为 <span class="punctuation-unit">$10$，</span>一次项的系数为 <span class="punctuation-unit">$5-10=-5$，</span>于是</p>
+    <div class="formula-card">$$h(1+\Delta t)=10-5\Delta t-5(\Delta t)^2$$</div>
+    <p>减去固定点的高度 <span class="punctuation-unit">$h(1)=10$，</span>常数项消去。剩下的两项都有因子 <span class="punctuation-unit">$\Delta t$，</span>所以高度改变量可以写成</p>
+    <div class="formula-card">$$\Delta h=\Delta t\,(-5-5\Delta t)$$</div>
+    <p>计算割线斜率时，两点仍然分开，<span class="punctuation-unit">$\Delta t\ne0$。</span>用高度改变量除以时间改变量，可以约去共同因子 <span class="punctuation-unit">$\Delta t$，</span>得到</p>
+    <div class="formula-card">$$\frac{\Delta h}{\Delta t}=-5-5\Delta t$$</div>
+    <p>斜率与 $-5$ 相差的大小正好是 <span class="punctuation-unit">$5|\Delta t|$。</span>无论 $B$ 从左侧还是右侧靠近 <span class="punctuation-unit">$A$，</span>这个差都随时间间隔趋近于零。因此，起跳后恰好 1 秒时，高度的<strong>瞬时变化率</strong>是 <span class="punctuation-unit">$-5\ \mathrm{m/s}$，</span>即运动员的重心在这一刻以每秒 5 米的速度下降。</p>
+    <p>对一般的函数 <span class="punctuation-unit">$y=f(x)$，</span>也可以这样考察一点处的变化。固定图象上横坐标为 $x_0$ 的点，另取定义域内的 <span class="punctuation-unit">$x_0+\Delta x$，</span>其中 <span class="punctuation-unit">$\Delta x\ne0$。</span>两点的纵坐标差除以横坐标差，仍是割线斜率。当 $\Delta x\to0$ 时，如果这个斜率从两侧都趋向同一个有限值 <span class="punctuation-unit">$L$，</span>就有</p>
+    <div class="formula-card">$$\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}\longrightarrow L$$</div>
+    <p>这个 $L$ 就是函数在 $x_0$ 处的瞬时变化率。若两侧的斜率趋向不同的数，或没有有限的趋向，该点的瞬时变化率就不存在。若取值范围只允许从一侧靠近，就只能讨论相应一侧的变化率。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>在函数图象上取横坐标不同的两点 <span class="punctuation-unit">$A$、</span><span class="punctuation-unit">$B$，</span>割线 $AB$ 的斜率 $\frac{\Delta y}{\Delta x}$ 就是函数在这段区间上的<strong>平均变化率</strong>。固定 <span class="punctuation-unit">$A$，</span>让 $B$ 沿曲线靠近 <span class="punctuation-unit">$A$。</span>如果从左右两侧得到的割线斜率趋向同一个有限值，这个极限就是函数在 $A$ 处的<strong>瞬时变化率</strong>。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="相关阅读">
+  <a class="pager-prev" href="../../H_平面解析几何/H-01_直线与方程/02_直线的倾斜角与斜率.html#slope">← 回读 H 篇 · 两点的斜率</a>
+  <a class="pager-home" href="../index.html#rates">I 篇目录</a>
+  <a class="pager-next" href="../I-02_导数的概念及其几何意义/02_点处导数与差商.html">下一篇 · 点处导数与差商 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

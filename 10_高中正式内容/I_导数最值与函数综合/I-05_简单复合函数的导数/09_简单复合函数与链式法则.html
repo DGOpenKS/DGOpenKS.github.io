@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从复合函数的内层与外层出发，用改变量说明两层导数为什么相乘，再用对数函数检查求导的范围。">
+  <title>简单复合函数与链式法则 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#chain">I 篇目录</a>
+  <a class="nav-link" href="09_简单复合函数与链式法则.html" aria-current="page">链式法则</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 简单复合函数的导数 · 09</span>
+  <h1>简单复合函数与链式法则</h1>
+  <p class="lead">求 $(3x+5)^3$ 的导数时，把括号里的式子看成一个整体，可以用立方函数的求导公式。但括号里的 $3x+5$ 也在随 $x$ 改变。这一层变化给导数带来了哪个因子？</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="layers">
+  <div class="marker" aria-hidden="true"><span>01</span>内层与外层</div>
+  <div class="section-body prose">
+    <h2>先求出中间量，再把它代入外层</h2>
+    <p>要算 <span class="punctuation-unit">$(3x+5)^3$，</span>先用 $x$ 算出 <span class="punctuation-unit">$u=3x+5$，</span>再用 $u$ 算出 <span class="punctuation-unit">$y=u^3$。</span>一般地，若第一步用的是函数 <span class="punctuation-unit">$g$，</span>第二步用的是函数 <span class="punctuation-unit">$f$，</span>这个顺序可以写成</p>
+    <div class="formula-card">$$x\xrightarrow{\ g\ }u=g(x)\xrightarrow{\ f\ }y=f(u).$$</div>
+    <p>得到的 $y=f(g(x))$ 叫作<strong>复合函数</strong>。$g$ 是内层函数，$f$ 是外层函数。要让这两步都算得出，$x$ 要在 $g$ 的定义域内，算出的 $g(x)$ 还要在 $f$ 的定义域内。</p>
+    <p>回到立方的例子。先把三个相同的因式相乘并合并同类项，得到</p>
+    <div class="formula-card">$$y=27x^3+135x^2+225x+125.$$</div>
+    <p>逐项求导得 <span class="punctuation-unit">$y'=81x^2+270x+225$。</span>提出公因子 $9$ 后，括号里正好是 <span class="punctuation-unit">$(3x+5)^2$，</span>所以 <span class="punctuation-unit">$y'=9(3x+5)^2$。</span></p>
+    <p>再按内外两层看这个结果。外层 $u^3$ 对 $u$ 的导数是 <span class="punctuation-unit">$3u^2$，</span>内层 $3x+5$ 对 $x$ 的导数是 <span class="punctuation-unit">$3$。</span>两者相乘，再把 $u$ 换回 <span class="punctuation-unit">$3x+5$，</span>正好得到</p>
+    <div class="formula-card">$$3u^2\cdot3=9(3x+5)^2.$$</div>
+    <p>只在 $3u^2$ 中代入 $3x+5$ 会少乘一个 <span class="punctuation-unit">$3$。</span>下面从两步计算的改变量，看这个因子为什么会出现。</p>
+  </div>
+</section>
+<section class="section" id="chain">
+  <div class="marker" aria-hidden="true"><span>02</span>两层变化率</div>
+  <div class="section-body prose">
+    <h2>为什么要把两层导数相乘</h2>
+    <p>固定 $x$ 和对应的 <span class="punctuation-unit">$u=g(x)$。</span>让输入改变一个非零的 <span class="punctuation-unit">$\Delta x$，</span>第一步的中间量改变 <span class="punctuation-unit">$\Delta u$，</span>第二步的输出改变 <span class="punctuation-unit">$\Delta y$。</span>分别用新值减去原值，得到</p>
+    <div class="formula-card">$$\begin{aligned}
+      \Delta u&amp;=g(x+\Delta x)-g(x),\\
+      \Delta y&amp;=f(u+\Delta u)-f(u).
+    \end{aligned}$$</div>
+    <p>假设内层函数 $g$ 在 $x$ 处可导。当 $\Delta x\to0$ 时，差商 $\dfrac{\Delta u}{\Delta x}$ 趋向有限值 <span class="punctuation-unit">$g'(x)$。</span>这个差商乘回 $\Delta x$ 就是 <span class="punctuation-unit">$\Delta u$，</span>因此中间量的改变量也趋向 <span class="punctuation-unit">$0$。</span></p>
+    <p>再假设外层函数 $f$ 在 $u$ 处可导。当 $\Delta u\ne0$ 时，把外层差商 $\dfrac{\Delta y}{\Delta u}$ 记作 <span class="punctuation-unit">$K$。</span>随着 <span class="punctuation-unit">$\Delta u\to0$，</span>$K$ 趋向 <span class="punctuation-unit">$f'(u)$。</span>如果某次 <span class="punctuation-unit">$\Delta u=0$，</span>外层的输入未变，$\Delta y$ 也是 <span class="punctuation-unit">$0$。</span>这时取 <span class="punctuation-unit">$K=f'(u)$。</span></p>
+    <p>两种情形都有 <span class="punctuation-unit">$\Delta y=K\Delta u$。</span>把两边除以起初选取的非零增量 <span class="punctuation-unit">$\Delta x$，</span>就得到复合函数的差商</p>
+    <div class="formula-card">$$\frac{\Delta y}{\Delta x}=K\frac{\Delta u}{\Delta x}.$$</div>
+    <p>让 $\Delta x$ 趋近于 <span class="punctuation-unit">$0$。</span>右边第一个因子趋向外层导数 <span class="punctuation-unit">$f'(u)$，</span>第二个因子趋向内层导数 <span class="punctuation-unit">$g'(x)$。</span>取极限就得到<strong>链式法则</strong></p>
+    <div class="formula-card">$$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.$$</div>
+    <p>外层导数要在内层给出的值 $u=g(x)$ 处计算。因此，用函数记号写，同一条法则就是</p>
+    <div class="formula-card">$$[f(g(x))]'=f'(g(x))\,g'(x).$$</div>
+  </div>
+</section>
+<section class="section" id="forms">
+  <div class="marker" aria-hidden="true"><span>03</span>常见形式</div>
+  <div class="section-body prose">
+    <h2>把基本公式用在外层</h2>
+    <p>下表都取 <span class="punctuation-unit">$u=g(x)$，</span>并假设内层在 $x$ 处可导、外层在 $u$ 处可导。先找外层函数的导数，保留它的输入 <span class="punctuation-unit">$u$，</span>再乘以内层导数 <span class="punctuation-unit">$u'=g'(x)$。</span></p>
+    <table class="i-formula-table" aria-label="常见复合函数的导数和使用条件">
+      <thead><tr><th scope="col">函数</th><th scope="col">对 $x$ 求导</th><th scope="col">使用条件</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">$u^\alpha$</th><td>$\alpha u^{\alpha-1}u'$</td><td>$u&gt;0$ 时对任意实数 $\alpha$ 成立</td></tr>
+        <tr><th scope="row">$\sin u$</th><td>$\cos u\cdot u'$</td><td>弧度制</td></tr>
+        <tr><th scope="row">$\cos u$</th><td>$-\sin u\cdot u'$</td><td>弧度制</td></tr>
+        <tr><th scope="row">$\tan u$</th><td>$\dfrac{u'}{\cos^2 u}$</td><td>弧度制，$\cos u\ne0$</td></tr>
+        <tr><th scope="row">$a^u$</th><td>$a^u\ln a\cdot u'$</td><td>$a&gt;0$ 且 $a\ne1$</td></tr>
+        <tr><th scope="row">$\log_a u$</th><td>$\dfrac{u'}{u\ln a}$</td><td>$a&gt;0$ 且 <span class="punctuation-unit">$a\ne1$，</span>$u&gt;0$</td></tr>
+      </tbody>
+    </table>
+    <p>第一行还可能用于某些 $u\le0$ 的点，要看具体指数。例如，开头的立方函数在所有实数处都可导，所以 $u=3x+5$ 可以取任意实数。</p>
+  </div>
+</section>
+<section class="section" id="domain">
+  <div class="marker" aria-hidden="true"><span>04</span>定义域</div>
+  <div class="section-body prose">
+    <h2>对数的真数要先检查</h2>
+    <p>求 $y=\ln(2x-1)$ 的导数时，先看外层对数允许什么输入。真数 $u=2x-1$ 必须大于 <span class="punctuation-unit">$0$，</span>所以原函数的定义域是 <span class="punctuation-unit">$x&gt;\dfrac12$。</span></p>
+    <p>在这个范围内，$\ln u$ 对 $u$ 的导数是 <span class="punctuation-unit">$\dfrac1u$，</span>而 $2x-1$ 对 $x$ 的导数是 <span class="punctuation-unit">$2$。</span>将它们相乘，再代回 $u=2x-1$ 得到</p>
+    <div class="formula-card">$$y'=\frac1u\cdot2=\frac{2}{2x-1},\qquad x&gt;\frac12.$$</div>
+    <p>如果只看最后的分母，会以为只需 <span class="punctuation-unit">$x\ne\dfrac12$。</span>但当 $x&lt;\dfrac12$ 时，原来的对数没有定义，导函数也不能在那里取值。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>若内层函数 $g$ 在 $x$ 处可导，外层函数 $f$ 在 $g(x)$ 处可导，复合函数 $f(g(x))$ 就在 $x$ 处可导。它的导数等于外层在 $g(x)$ 处的导数乘以内层在 $x$ 处的导数，即 <span class="punctuation-unit">$[f(g(x))]'=f'(g(x))g'(x)$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../I-04_导数的四则运算法则/08_乘积与商的求导法则.html">← 上一篇 · 乘积与商的求导法则</a>
+  <a class="pager-home" href="../index.html#chain">I 篇目录</a>
+  <a class="pager-next" href="../I-06_导数与函数的单调性/10_导数符号与函数单调性.html">下一篇 · 导数符号与函数单调性 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

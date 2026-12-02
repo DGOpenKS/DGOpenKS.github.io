@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从平均变化率与点处导数出发，学习求导，用导数研究函数的单调性、极值和实际最优化问题。">
+  <title>导数、最值与函数综合 | OpenKS</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../G_几何坐标与空间关系/assets/g-module.css">
+  <style>
+    .i-catalog .topbar-inner {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+    .i-catalog .topbar-inner > a { flex-shrink: 0; }
+    .i-catalog .topbar-inner a:focus-visible {
+      outline: 2px solid var(--blue-deep);
+      outline-offset: -2px;
+    }
+    .i-catalog .topbar-inner::-webkit-scrollbar { display: block; height: 4px; }
+    @media (min-width: 641px) and (max-width: 820px) {
+      .i-catalog .topbar-inner { gap: .2rem; }
+      .i-catalog .topbar .nav-link { padding-inline: .45rem; }
+    }
+    @media (max-width: 640px) {
+      .i-catalog .topbar-inner { padding: 0 24px 0 10px; gap: .2rem; }
+    }
+  </style>
+</head>
+<body class="a-catalog i-catalog">
+<a class="skip-link" href="#main">跳到目录</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../index.html" aria-label="OpenKS 首页"><img src="../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link" href="#rates">变化率</a>
+  <a class="nav-link" href="#derivatives">导数的概念</a>
+  <a class="nav-link" href="#basic">基本导数</a>
+  <a class="nav-link" href="#rules">四则运算</a>
+  <a class="nav-link" href="#chain">复合函数</a>
+  <a class="nav-link" href="#monotonicity">单调性</a>
+  <a class="nav-link" href="#extrema">极值与最值</a>
+  <a class="nav-link" href="#applications">实际应用</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">高中数学 · I 篇</span>
+  <h1>导数、最值与函数综合</h1>
+  <p class="lead">从平均变化率认识导数，学习基本导数公式和求导法则。再用导数判断函数的增减、求极值和最值，最后估计成本增量、选择利润最大的方案。</p>
+</header>
+<main id="main" tabindex="-1">
+<section class="section" id="rates">
+  <div class="marker" aria-hidden="true"><span>01</span>I-01</div>
+  <div class="section-body prose"><h2>变化率问题</h2>
+  <ol class="a-lesson-list">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-01_变化率问题/01_从平均变化率到瞬时变化率.html">
+      <span class="a-lesson-index">01</span>
+      <span class="a-lesson-copy"><strong>从平均变化率到瞬时变化率</strong><small>固定一个时刻，让另一时刻从两侧靠近它，观察割线斜率怎样趋近这一时刻的瞬时变化率。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+<section class="section" id="derivatives">
+  <div class="marker" aria-hidden="true"><span>02</span>I-02</div>
+  <div class="section-body prose"><h2>导数的概念及其几何意义</h2>
+  <ol class="a-lesson-list" start="2">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-02_导数的概念及其几何意义/02_点处导数与差商.html">
+      <span class="a-lesson-index">02</span>
+      <span class="a-lesson-copy"><strong>点处导数与差商</strong><small>考察左右两侧的差商能否趋向同一个有限值，判断函数在该点是否可导。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-02_导数的概念及其几何意义/03_导数的几何意义与切线方程.html">
+      <span class="a-lesson-index">03</span>
+      <span class="a-lesson-copy"><strong>导数的几何意义与切线方程</strong><small>从割线斜率的极限得到切线斜率，再用切点和这个斜率写出切线方程。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-02_导数的概念及其几何意义/04_导函数.html">
+      <span class="a-lesson-index">04</span>
+      <span class="a-lesson-copy"><strong>导函数</strong><small>把每个可导点与它的导数值对应起来，确定导函数及其定义域。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+<section class="section" id="basic">
+  <div class="marker" aria-hidden="true"><span>03</span>I-03</div>
+  <div class="section-body prose"><h2>基本初等函数的导数</h2>
+  <ol class="a-lesson-list" start="5">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-03_基本初等函数的导数/05_由定义求基本函数的导数.html">
+      <span class="a-lesson-index">05</span>
+      <span class="a-lesson-copy"><strong>由定义求基本函数的导数</strong><small>从函数值的改变量写出差商，求常数函数、恒等函数和平方函数的导数。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-03_基本初等函数的导数/06_基本导数公式及其条件.html">
+      <span class="a-lesson-index">06</span>
+      <span class="a-lesson-copy"><strong>基本导数公式及其条件</strong><small>根据函数的形式、定义域和可导范围选用基本导数公式。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+<section class="section" id="rules">
+  <div class="marker" aria-hidden="true"><span>04</span>I-04</div>
+  <div class="section-body prose"><h2>导数的四则运算法则</h2>
+  <ol class="a-lesson-list" start="7">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-04_导数的四则运算法则/07_和差与常数倍的求导法则.html">
+      <span class="a-lesson-index">07</span>
+      <span class="a-lesson-copy"><strong>和差与常数倍的求导法则</strong><small>从差商看出，和、差与常数倍的导数怎样由各项的导数组成。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-04_导数的四则运算法则/08_乘积与商的求导法则.html">
+      <span class="a-lesson-index">08</span>
+      <span class="a-lesson-copy"><strong>乘积与商的求导法则</strong><small>展开乘积的改变量，对商的改变量通分，再分别取差商的极限，推出两条求导法则。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+<section class="section" id="chain">
+  <div class="marker" aria-hidden="true"><span>05</span>I-05</div>
+  <div class="section-body prose"><h2>简单复合函数的导数</h2>
+  <ol class="a-lesson-list" start="9">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-05_简单复合函数的导数/09_简单复合函数与链式法则.html">
+      <span class="a-lesson-index">09</span>
+      <span class="a-lesson-copy"><strong>简单复合函数与链式法则</strong><small>追踪内层和外层的两次变化，理解两个导数为什么相乘。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+<section class="section" id="monotonicity">
+  <div class="marker" aria-hidden="true"><span>06</span>I-06</div>
+  <div class="section-body prose"><h2>导数与函数的单调性</h2>
+  <ol class="a-lesson-list" start="10">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-06_导数与函数的单调性/10_导数符号与函数单调性.html">
+      <span class="a-lesson-index">10</span>
+      <span class="a-lesson-copy"><strong>导数符号与函数单调性</strong><small>在定义域内分段判断导数的符号，确定函数的单调区间。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-06_导数与函数的单调性/11_变化快慢及原函数与导函数图象.html">
+      <span class="a-lesson-index">11</span>
+      <span class="a-lesson-copy"><strong>变化快慢及原函数与导函数图象</strong><small>对准同一个横坐标，由导数的正负判断升降，由导数的绝对值判断陡缓。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+<section class="section" id="extrema">
+  <div class="marker" aria-hidden="true"><span>07</span>I-07</div>
+  <div class="section-body prose"><h2>函数的极值与最大（小）值</h2>
+  <ol class="a-lesson-list" start="12">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-07_函数的极值与最大（小）值/12_极值与极值点.html">
+      <span class="a-lesson-index">12</span>
+      <span class="a-lesson-copy"><strong>极值与极值点</strong><small>比较一点附近的函数值，理解局部极值，再用两侧导数的变号情况判断极大值和极小值。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-07_函数的极值与最大（小）值/13_闭区间最大值与最小值.html">
+      <span class="a-lesson-index">13</span>
+      <span class="a-lesson-copy"><strong>闭区间最大值与最小值</strong><small>比较端点和内部候选处的函数值，确定整个闭区间上的最大值与最小值。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-07_函数的极值与最大（小）值/14_用导数描绘函数的大致图象.html">
+      <span class="a-lesson-index">14</span>
+      <span class="a-lesson-copy"><strong>用导数描绘函数的大致图象</strong><small>结合单调区间、极值、截距和端部趋势，画出函数的大致图象。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+<section class="section" id="applications">
+  <div class="marker" aria-hidden="true"><span>08</span>I-08</div>
+  <div class="section-body prose"><h2>导数的实际意义与最优化</h2>
+  <ol class="a-lesson-list" start="15">
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-08_导数的实际意义与最优化/15_导数的实际意义与边际量.html">
+      <span class="a-lesson-index">15</span>
+      <span class="a-lesson-copy"><strong>导数的实际意义与边际量</strong><small>从导数的符号、绝对值和单位读出变化率的实际意义，再用边际成本估计扩建的成本增量。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="a-catalog-link-card a-lesson-row is-live" href="I-08_导数的实际意义与最优化/16_简单最优化模型.html">
+      <span class="a-lesson-index">16</span>
+      <span class="a-lesson-copy"><strong>简单最优化模型</strong><small>在球形饮料瓶可制造的半径范围内，结合利润的升降和边界，找出利润最大的尺寸。</small></span>
+      <span class="a-catalog-link-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ol></div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../H_平面解析几何/index.html">← H 篇 · 平面解析几何</a>
+  <a class="pager-next" href="I-01_变化率问题/01_从平均变化率到瞬时变化率.html">开始第一篇 →</a>
+</nav>
+<footer class="footer">OpenKS · 高中数学</footer>
+</body>
+</html>

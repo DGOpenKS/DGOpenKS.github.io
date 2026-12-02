@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从函数值的改变量拆开差商，推导和、差与常数倍的求导法则，并用基本导数公式逐项求导。">
+  <title>和差与常数倍的求导法则 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#rules">I 篇目录</a>
+  <a class="nav-link" href="07_和差与常数倍的求导法则.html" aria-current="page">和差与常数倍</a>
+  <a class="nav-link" href="08_乘积与商的求导法则.html">乘积与商</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数的四则运算法则 · 07</span>
+  <h1>和差与常数倍的<wbr>求导法则</h1>
+  <p class="lead">求 $3x^2-2\sin x+5$ 的导数，为什么可以分别对各项求导，还保留原来的系数？把自变量改变同样的一小步，先看每一项的函数值改变了多少，就能从差商中读出这三条法则。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="sum">
+  <div class="marker" aria-hidden="true"><span>01</span>和与差</div>
+  <div class="section-body prose">
+    <h2>和与差的差商怎样拆开</h2>
+    <p>设函数 $f,g$ 在同一点 $x$ 处可导。把输入从 $x$ 变到 <span class="punctuation-unit">$x+\Delta x$，</span>其中 <span class="punctuation-unit">$\Delta x\ne0$，</span>两个输入都在两函数的定义域内。两个函数值的改变量分别记作</p>
+    <div>$$\begin{aligned}\Delta f&amp;=f(x+\Delta x)-f(x),\\ \Delta g&amp;=g(x+\Delta x)-g(x).\end{aligned}$$</div>
+    <p>用新的和减去原来的和，再把同一函数的两个值排在一起，得到</p>
+    <div>$$\begin{aligned}\Delta(f+g)&amp;=f(x+\Delta x)-f(x)\\&amp;\quad+g(x+\Delta x)-g(x)\\&amp;=\Delta f+\Delta g.\end{aligned}$$</div>
+    <p>各项都除以同一个非零的 <span class="punctuation-unit">$\Delta x$，</span>和函数的差商便拆成两个差商之和。</p>
+    <div>$$\frac{\Delta(f+g)}{\Delta x}=\frac{\Delta f}{\Delta x}+\frac{\Delta g}{\Delta x}.$$</div>
+    <p>当 $\Delta x\to0$ 时，两个差商分别趋向 $f'(x)$ 和 <span class="punctuation-unit">$g'(x)$。</span>两项的极限都存在，可以分别取极限再相加。</p>
+    <dl class="i-rule-list"><div class="i-rule i-rule-sum">
+      <dt>和的导数</dt><dd>$$(f+g)'(x)=f'(x)+g'(x)$$</dd>
+    </div></dl>
+    <p>再看差函数。用新差减去旧差时，要减去整个 <span class="punctuation-unit">$[f(x)-g(x)]$。</span>去掉括号，旧值 $g(x)$ 前的符号变为加号。</p>
+    <div>$$\begin{aligned}
+      \Delta(f-g)&amp;=f(x+\Delta x)-g(x+\Delta x)\\
+                 &amp;\quad-[f(x)-g(x)]\\
+                 &amp;=\Delta f-\Delta g.
+    \end{aligned}$$</div>
+    <p>除以 $\Delta x$ 后，两项成为对应的差商。分别取极限，中间的减号保留下来。</p>
+    <dl class="i-rule-list"><div class="i-rule i-rule-difference">
+      <dt>差的导数</dt><dd>$$(f-g)'(x)=f'(x)-g'(x)$$</dd>
+    </div></dl>
+  </div>
+</section>
+<section class="section" id="multiple">
+  <div class="marker" aria-hidden="true"><span>02</span>常数倍</div>
+  <div class="section-body prose">
+    <h2>固定系数怎样进入导数</h2>
+    <p>现在取一个与 $x$ 无关的常数 <span class="punctuation-unit">$c$。</span>函数 $cf$ 在新、旧两个输入处的值分别是 $cf(x+\Delta x)$ 和 <span class="punctuation-unit">$cf(x)$。</span>两者相减，把共同的因子 $c$ 提出：</p>
+    <div>$$\begin{aligned}\Delta(cf)&amp;=cf(x+\Delta x)-cf(x)\\&amp;=c\,\Delta f.\end{aligned}$$</div>
+    <p>两边除以非零的 <span class="punctuation-unit">$\Delta x$，</span>就得到差商 <span class="punctuation-unit">$c\dfrac{\Delta f}{\Delta x}$。</span>当 $\Delta x$ 趋向 $0$ 时，系数 $c$ 保持原值，差商 $\dfrac{\Delta f}{\Delta x}$ 趋向 <span class="punctuation-unit">$f'(x)$。</span></p>
+    <dl class="i-rule-list"><div class="i-rule i-rule-multiple">
+      <dt>常数倍的导数</dt><dd>$$(cf)'(x)=c\,f'(x)$$</dd>
+    </div></dl>
+    <p>这一步用到了新、旧两个函数值乘的是<strong>同一个常数</strong>。如果系数本身随 $x$ 变化，两次取值时系数也可能改变，常数倍法则就不能直接使用。</p>
+  </div>
+</section>
+<section class="section" id="example">
+  <div class="marker" aria-hidden="true"><span>03</span>逐项求导</div>
+  <div class="section-body prose">
+    <h2>按原来的系数逐项求导</h2>
+    <p>把和差与常数倍合起来，两个可导函数的线性组合 $c_1f+c_2g$ 可以逐项求导。系数 $c_1,c_2$ 保持原值。</p>
+    <div>$$\big(c_1f+c_2g\big)'=c_1f'+c_2g'.$$</div>
+    <p>取 <span class="punctuation-unit">$c_1=1$、</span><span class="punctuation-unit">$c_2=-1$，</span>右边就是 <span class="punctuation-unit">$f'-g'$。</span>同样地，对 $y=3x^2-2\sin x+5$ 求导时，$x^2$ 和 $\sin x$ 在实数范围内都可导，系数 $3$ 和 $-2$ 保留在各自那一项前面。</p>
+    <div>$$y'=3(x^2)'-2(\sin x)'+(5)'.$$</div>
+    <p>平方函数的导数是 <span class="punctuation-unit">$2x$，</span>正弦函数的导数是 <span class="punctuation-unit">$\cos x$，</span>常数 $5$ 的导数为 <span class="punctuation-unit">$0$。</span>代入后得到</p>
+    <div>$$\begin{aligned}y'&amp;=3\cdot 2x-2\cos x+0\\&amp;=6x-2\cos x.\end{aligned}$$</div>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel">
+      <p>若 $f,g$ 在同一点可导，两者的和与差都可以逐项求导，原来的加减号保留。</p>
+      <dl class="i-rule-list">
+        <div class="i-rule i-rule-sum"><dt>和</dt><dd>$$(f+g)'=f'+g'$$</dd></div>
+        <div class="i-rule i-rule-difference"><dt>差</dt><dd>$$(f-g)'=f'-g'$$</dd></div>
+        <div class="i-rule i-rule-multiple"><dt>常数倍</dt><dd>$$(cf)'=cf'$$</dd></div>
+      </dl>
+      <p>若 $f$ 在所求点可导，乘在它前面的常数 $c$ 可以直接提出导数符号外。</p>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../I-03_基本初等函数的导数/06_基本导数公式及其条件.html">← 上一篇 · 基本导数公式及其条件</a>
+  <a class="pager-home" href="../index.html#rules">I 篇目录</a>
+  <a class="pager-next" href="08_乘积与商的求导法则.html">下一篇 · 乘积与商的求导法则 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

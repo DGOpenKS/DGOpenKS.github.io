@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从一点的导数出发，把每个可导点与它的导数值对应起来。对照绝对值函数与导函数的图象，看清两者的定义域为什么可以不同。">
+  <title>导函数 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .absolute-pair .branch { fill: none; stroke: var(--purple-deep); stroke-width: var(--h-curve-width); }
+    .absolute-pair .hole { fill: var(--h-plot-paper); stroke: var(--purple-deep); stroke-width: 2px; }
+    .absolute-pair .original-dot { fill: var(--blue); stroke: var(--paper); stroke-width: 1.25px; }
+    .absolute-pair .derivative-dot { fill: var(--purple-deep); stroke: var(--paper); stroke-width: 1.25px; }
+    .absolute-pair .guide { fill: none; stroke: var(--amber); stroke-width: 1.2px; stroke-dasharray: 3 4; }
+    .absolute-pair .original-name { fill: var(--blue); }
+    .absolute-pair .derivative-name { fill: var(--purple-deep); }
+  </style>
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script','noscript','style','textarea','pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article i-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#derivatives">I 篇目录</a>
+  <a class="nav-link" href="02_点处导数与差商.html">点处导数与差商</a>
+  <a class="nav-link" href="03_导数的几何意义与切线方程.html">切线斜率与方程</a>
+  <a class="nav-link" href="04_导函数.html" aria-current="page">导函数</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数的概念及其几何意义 · 04</span>
+  <h1>导函数</h1>
+  <p class="lead">在一个固定点求导，得到的是这一点的瞬时变化率。换一个点，还可以求出另一个导数值。把每个可导点与它的导数值对应起来，就得到了一个新函数。哪些点能成为它的输入？</p>
+</header>
+<main id="content" tabindex="-1">
+  <section id="point" class="section">
+    <div class="marker" aria-hidden="true"><span>01</span>点处导数</div>
+    <div class="section-body prose">
+      <h2>一点处的导数是一个数</h2>
+      <p>设函数 $f$ 的定义域为 <span class="punctuation-unit">$D$。</span>固定其中一个横坐标 <span class="punctuation-unit">$x_0$，</span>从左右两侧取仍在 $D$ 内的 <span class="punctuation-unit">$x_0+\Delta x$。</span>如果非零增量 $\Delta x$ 趋近于 $0$ 时，两侧的差商趋向同一个有限值，这个值就是点处导数</p>
+      <div class="formula-card">$$f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.$$</div>
+      <p>例如，取 <span class="punctuation-unit">$f(x)=3x+1$，</span>固定 <span class="punctuation-unit">$x_0=2$。</span>原函数在这里的值是 <span class="punctuation-unit">$f(2)=7$。</span>把输入换成 $2+\Delta x$ 时，输出变成 <span class="punctuation-unit">$7+3\Delta x$，</span>函数值的改变量就是 <span class="punctuation-unit">$3\Delta x$。</span>于是</p>
+      <div class="formula-card">$$\frac{f(2+\Delta x)-f(2)}{\Delta x}=\frac{3\Delta x}{\Delta x}=3.$$</div>
+      <p>这里能约去 $\Delta x$ 是因为 <span class="punctuation-unit">$\Delta x\ne0$。</span>无论从哪一侧靠近，差商都是 <span class="punctuation-unit">$3$，</span>所以 <span class="punctuation-unit">$f'(2)=3$。</span>在同一个横坐标 $2$ 处，$7$ 是函数值，$3$ 是瞬时变化率。</p>
+    </div>
+  </section>
+  <section id="mapping" class="section">
+    <div class="marker" aria-hidden="true"><span>02</span>对应关系</div>
+    <div class="section-body prose">
+    <h2>各点的导数值怎样组成导函数</h2>
+      <p>现在把输入记作 <span class="punctuation-unit">$x$。</span>每选定一个可导的 <span class="punctuation-unit">$x$，</span>就固定它，让 $\Delta x$ 趋近于 <span class="punctuation-unit">$0$，</span>求出这个点的导数值。</p>
+      <div class="formula-card">$$f'(x)=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}.$$</div>
+      <p>这样，每个可导的 $x$ 都对应唯一的数 <span class="punctuation-unit">$f'(x)$。</span>这个把 $x$ 对应到 $f'(x)$ 的函数叫作 $f$ 的<strong>导函数</strong>，记作 <span class="punctuation-unit">$f'$。</span>若原函数写作 <span class="punctuation-unit">$y=f(x)$，</span>导函数也可记作 <span class="punctuation-unit">$y'$。</span></p>
+      <p>仍看 <span class="punctuation-unit">$f(x)=3x+1$。</span>无论从哪个实数 $x$ 出发，输入增加 $\Delta x$ 时，函数值总是改变 <span class="punctuation-unit">$3\Delta x$。</span>所以它的导函数是 <span class="punctuation-unit">$f'(x)=3$，</span>定义域是全体实数。前面算出的 $f'(2)=3$ 就是这个导函数在一个输入处的取值。</p>
+    </div>
+  </section>
+  <section id="domain" class="section">
+    <div class="marker" aria-hidden="true"><span>03</span>定义域</div>
+    <div class="section-body prose">
+      <h2>哪些点属于导函数的定义域</h2>
+      <p>原函数在某点有值，那里还必须可导，这个点才属于导函数的定义域。把所有这样的点收在一起，得到</p>
+      <div class="formula-card">$$D'=\{x\in D\mid f'(x)\text{ 存在}\}.$$</div>
+      <p>如果原函数在整个 $D$ 上处处可导，就有 <span class="punctuation-unit">$D'=D$。</span>如果有点不可导，$D'$ 就会比 $D$ 少一些点。</p>
+      <p>看绝对值函数 <span class="punctuation-unit">$g(x)=|x|$。</span>在任意负数附近，<span class="punctuation-unit">$g(x)=-x$，</span>所以导数为 <span class="punctuation-unit">$-1$。</span>在任意正数附近，<span class="punctuation-unit">$g(x)=x$，</span>所以导数为 <span class="punctuation-unit">$1$。</span>在原点，<span class="punctuation-unit">$g(0)=0$，</span>此时差商的分子是 <span class="punctuation-unit">$|\Delta x|$。</span>按 $\Delta x$ 的符号分开计算，得到</p>
+      <div class="formula-card">$$\frac{|\Delta x|}{\Delta x}=
+        \begin{cases}-1,&amp;\Delta x&lt;0,\\[2pt]1,&amp;\Delta x&gt;0.\end{cases}$$</div>
+      <p>左侧差商恒为 <span class="punctuation-unit">$-1$，</span>右侧恒为 <span class="punctuation-unit">$1$，</span>所以 $g'(0)$ 不存在。把 $g$ 与 $g'$ 的图象上下对齐，就能在同一个横坐标处读出两种不同的信息。</p>
+      <figure class="h-figure">
+        <svg class="h-plot i-plot absolute-pair" viewBox="0 0 360 358" role="img" aria-labelledby="absolute-title absolute-desc">
+          <title id="absolute-title">绝对值函数与它的导函数</title>
+          <desc id="absolute-desc">上下两幅图的横坐标对齐。上图是蓝色的 V 形，在原点有一个实心点。下图左边为负一，右边为正一，两条水平线在横坐标零处均为空心。虚线标出横坐标负一，上图的函数值是一，下图的导数值是负一。</desc>
+          <g class="grid h-grid-lines">
+            <path d="M85 29V150 M133 29V150 M229 29V150 M277 29V150 M58 54H304 M58 102H304"/>
+            <path d="M85 214V340 M133 214V340 M229 214V340 M277 214V340 M58 230H304 M58 326H304"/>
+          </g>
+          <path class="guide" d="M133 102V326"/>
+          <g class="axis h-axis">
+            <path d="M45 150H321m-6 -3 6 3 -6 3 M181 158V19m-3 6 3 -6 3 6 M85 150v4 M133 150v4 M229 150v4 M277 150v4 M177 102h4 M177 54h4"/>
+            <path d="M45 278H321m-6 -3 6 3 -6 3 M181 343V203m-3 6 3 -6 3 6 M85 278v4 M133 278v4 M229 278v4 M277 278v4"/>
+          </g>
+          <g class="tick h-tick" text-anchor="middle">
+            <text x="85" y="169">−2</text><text x="133" y="169">−1</text><text x="170" y="169">0</text><text x="229" y="169">1</text><text x="277" y="169">2</text>
+            <text x="167" y="107">1</text><text x="167" y="59">2</text>
+            <text x="85" y="297">−2</text><text x="133" y="297">−1</text><text x="170" y="297">0</text><text x="229" y="297">1</text><text x="277" y="297">2</text>
+            <text x="163" y="235">1</text><text x="162" y="318">−1</text>
+          </g>
+          <g class="label h-axis-name">
+            <text x="328" y="156">x</text><text x="191" y="23" class="original-name">g(x)</text>
+            <text x="328" y="284">x</text><text x="191" y="207" class="derivative-name">g′(x)</text>
+          </g>
+          <path class="curve" d="M61 30L181 150 301 30"/>
+          <circle class="original-dot" cx="181" cy="150" r="4"/><circle class="original-dot" cx="133" cy="102" r="4"/>
+          <path class="branch" d="M58 326H181 M181 230H304"/>
+          <circle class="hole" cx="181" cy="326" r="4.5"/><circle class="hole" cx="181" cy="230" r="4.5"/>
+          <circle class="derivative-dot" cx="133" cy="326" r="4"/>
+        </svg>
+        <figcaption>沿虚线读 $x=-1$ 这一列，上图的函数值是 <span class="punctuation-unit">$1$，</span>下图的导数值是 <span class="punctuation-unit">$-1$。</span>在 $x=0$ 处，上图的实心点表示 <span class="punctuation-unit">$g(0)=0$，</span>下图的两个空心点表示两段都不包含这个横坐标。</figcaption>
+      </figure>
+      <p>前面按增量 $\Delta x$ 的符号比较差商，是为了判断原点是否可导。现在按取导数的位置 $x$ 写出各点的导数值，就得到</p>
+      <div class="formula-card">$$g'(x)=\begin{cases}-1,&amp;x&lt;0,\\[2pt]1,&amp;x&gt;0.\end{cases}$$</div>
+      <p>$g$ 的定义域是全体实数，$g'$ 的定义域是 <span class="punctuation-unit">$\mathbb R\setminus\{0\}$。</span>从原定义域中去掉的正是两侧差商没有共同极限的那个点。</p>
+    </div>
+  </section>
+  <section id="summary" class="section">
+    <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+    <div class="section-body prose">
+      <h2>核心结论</h2>
+      <div class="summary-panel"><p>固定 $x_0$ 时，$f'(x_0)$ 是一个数。把每个可导的 $x$ 与它的导数值 $f'(x)$ 对应起来，就得到<strong>导函数</strong>。导函数的定义域由原函数的所有可导点组成。</p></div>
+    </div>
+  </section>
+</main>
+<nav class="pager" aria-label="相关阅读">
+  <a class="pager-prev" href="03_导数的几何意义与切线方程.html">← 上一篇 · 导数的几何意义与切线方程</a>
+  <a class="pager-home" href="../index.html#derivatives">I 篇目录</a>
+  <a class="pager-next" href="../I-03_基本初等函数的导数/05_由定义求基本函数的导数.html">下一篇 · 由定义求基本函数的导数 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

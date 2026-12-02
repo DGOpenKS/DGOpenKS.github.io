@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在区间上用导数符号判断严格增减，比较三次函数在导数零点两侧是否改变方向。">
+  <title>导数符号与函数单调性 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .h-figure .original-point { fill:var(--blue); stroke:var(--paper); stroke-width:1.25px; }
+    .h-figure .guide { fill:none; stroke:var(--muted); stroke-width:1px; stroke-dasharray:3 4; }
+    .h-figure .i-plot { max-width:26rem; }
+    .h-figure .sign-bg-pos { fill:var(--blue-soft); }
+    .h-figure .sign-bg-neg { fill:var(--purple-soft); }
+    .h-figure .sign-pos,.h-figure .sign-neg { font:bold 18px var(--font-math); }
+    .h-figure .sign-pos { fill:var(--blue-deep); }
+    .h-figure .sign-neg { fill:var(--purple-deep); }
+    .h-figure .boundary { fill:none; stroke:var(--muted); stroke-width:1.1px; }
+    .h-figure .boundary-zero { fill:var(--ink); stroke:var(--paper); stroke-width:5px; font:16px var(--font-math); }
+    .h-figure .axis-name { font:italic 15px var(--font-math); fill:var(--ink); }
+    .sign-rules { margin:1rem 0; }
+    .sign-rules p { padding:.6rem 1rem; margin:.4rem 0; border-radius:var(--radius-sm); }
+    @media(max-width:480px){.h-figure .i-plot .tick {font-size:16px;} }
+
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#monotonicity">I 篇目录</a>
+  <a class="nav-link" href="10_导数符号与函数单调性.html" aria-current="page">导数符号与单调性</a>
+  <a class="nav-link" href="11_变化快慢及原函数与导函数图象.html">原函数与导函数图象</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数与函数的单调性 · 10</span>
+  <h1>导数符号与函数单调性</h1>
+  <p class="lead">一个点的导数为正，能确定整段函数都递增吗？要划分单调区间，得看每一段上的导数符号。即便遇到导数为零的点，函数也可能沿原来的方向继续变化。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="criterion">
+  <div class="marker" aria-hidden="true"><span>01</span>符号判据</div>
+  <div class="section-body prose">
+    <h2>看整个区间上的导数符号</h2>
+    <p>设 $f$ 在一个开区间内可导。若区间内每一点的导数都为正，函数在这个区间上严格递增。也就是说，任取 <span class="punctuation-unit">$x_1&lt;x_2$，</span>总有 <span class="punctuation-unit">$f(x_1)&lt;f(x_2)$。</span>处处为负时，两个函数值的大小关系相反。</p>
+    <div class="sign-rules">
+      <p class="i-increasing">在区间内处处有 <span class="punctuation-unit">$f'(x)&gt;0$，</span>则 $f$ 在这个区间上<strong>严格递增</strong>。</p>
+      <p class="i-decreasing">在区间内处处有 <span class="punctuation-unit">$f'(x)&lt;0$，</span>则 $f$ 在这个区间上<strong>严格递减</strong>。</p>
+    </div>
+    <p>某一点的正导数只给出该点的瞬时变化方向。用它来判断任意两个函数值的先后大小，还缺少区间内其他点的信息。因此，单点的符号不能保证函数在这个点的整个邻域内单调。</p>
+  </div>
+</section>
+<section class="section" id="partition">
+  <div class="marker" aria-hidden="true"><span>02</span>区间划分</div>
+  <div class="section-body prose">
+    <h2>把定义域分段，再判断符号</h2>
+    <p>先确定函数的定义域，再找出导数为零或不存在的位置。这些位置是分界的候选。它们两侧的导数符号是否改变，要在各段上分别判断。</p>
+    <p>以定义在全体实数上的 $f(x)=x^3-3x$ 为例。逐项求导，再提取公因数 $3$ 并用平方差公式分解，得到</p>
+    <div class="formula-card">$$f'(x)=3x^2-3=3(x-1)(x+1).$$</div>
+    <p>两个零点是 $-1$ 和 <span class="punctuation-unit">$1$。</span>在 $x&lt;-1$ 时，两个一次因子都为负，乘积为正。在 $-1&lt;x&lt;1$ 时，两个因子异号，乘积为负。在 $x&gt;1$ 时，两个因子都为正，乘积又为正。</p>
+    <figure class="h-figure">
+    <svg class="h-plot i-plot" viewBox="0 0 350 262" role="img" aria-labelledby="two-turns-title two-turns-desc">
+      <title id="two-turns-title">三次函数与同一横坐标下的导数符号</title>
+      <desc id="two-turns-desc">蓝线在横坐标负一、纵坐标二处转为下降，在横坐标一、纵坐标负二处转为上升。下方色带按同一横坐标标出导数的正、负、正。</desc>
+      <path class="grid" d="M56 25V190 M118 25V190 M242 25V190 M304 25V190 M45 58H315 M45 108H315 M45 158H315"/>
+      <path class="guide" d="M118 58V216"/>
+      <path class="guide" d="M242 158V216"/>
+      <path class="axis" d="M40 108H322m-6 -3 6 3 -6 3 M180 189V19m-3 6 3 -6 3 6 M56 108v4 M118 108v4 M242 108v4 M304 108v4 M176 58h4 M176 158h4"/>
+      <text class="tick" x="56" y="128" text-anchor="middle">−2</text>
+      <text class="tick" x="118" y="128" text-anchor="middle">−1</text>
+      <text class="tick" x="242" y="128" text-anchor="middle">1</text>
+      <text class="tick" x="304" y="128" text-anchor="middle">2</text>
+      <text class="tick" x="167" y="128" text-anchor="middle">0</text>
+      <text class="tick" x="168" y="63" text-anchor="end">2</text>
+      <text class="tick" x="168" y="163" text-anchor="end">−2</text>
+      <text class="label" x="328" y="111" text-anchor="middle">x</text>
+      <text class="label" x="191" y="20" text-anchor="middle">y</text>
+      <path class="curve" d="M49.8 182.03C136.6 -176.03 223.4 392.03 310.2 33.97"/>
+      <circle class="original-point" cx="118" cy="58" r="4"/>
+      <circle class="original-point" cx="242" cy="158" r="4"/>
+      <rect class="sign-bg-pos" x="46" y="207" width="72" height="26" rx="3"/>
+      <text class="sign-pos" x="82" y="226" text-anchor="middle">+</text>
+      <rect class="sign-bg-neg" x="118" y="207" width="124" height="26" rx="3"/>
+      <text class="sign-neg" x="180" y="226" text-anchor="middle">−</text>
+      <rect class="sign-bg-pos" x="242" y="207" width="73" height="26" rx="3"/>
+      <text class="sign-pos" x="278.5" y="226" text-anchor="middle">+</text>
+      <text class="axis-name" x="40" y="225" text-anchor="end">f′(x)</text>
+      <path class="boundary" d="M118 203V235"/>
+      <text class="boundary-zero" x="118" y="226" text-anchor="middle">0</text>
+      <text class="tick" x="118" y="252" text-anchor="middle">−1</text>
+      <path class="boundary" d="M242 203V235"/>
+      <text class="boundary-zero" x="242" y="226" text-anchor="middle">0</text>
+      <text class="tick" x="242" y="252" text-anchor="middle">1</text>
+    </svg>
+    <figcaption>虚线把曲线上横坐标为 $-1$ 和 $1$ 的两个点对到下方的符号带。沿横轴向右读，导数依次取正、负、正，函数依次上升、下降、上升。</figcaption>
+    </figure>
+    <p>所以 $f$ 在 $(-\infty,-1)$ 和 $(1,+\infty)$ 上分别严格递增，在 $(-1,1)$ 上严格递减。如果函数在某个端点有定义且连续，这一段的单调性就可以延伸到该端点。本例的多项式函数在 $-1$ 和 $1$ 处都连续，因此它在 $[-1,1]$ 上也严格递减。</p>
+  </div>
+</section>
+<section class="section" id="flat">
+  <div class="marker" aria-hidden="true"><span>03</span>零导数点</div>
+  <div class="section-body prose">
+    <h2>经过导数为零的点也能继续递增</h2>
+    <p>上例中的两个导数零点碰巧都对应增减方向的改变。换成 <span class="punctuation-unit">$g(x)=x^3$，</span>就会看到另一种情形。求导得到 <span class="punctuation-unit">$g'(x)=3x^2$。</span>除了 $x=0$ 这一点，导数处处为正。</p>
+    <figure class="h-figure">
+    <svg class="h-plot i-plot" viewBox="0 0 350 262" role="img" aria-labelledby="flat-cube-title flat-cube-desc">
+      <title id="flat-cube-title">立方函数在零点两侧都递增</title>
+      <desc id="flat-cube-desc">蓝色曲线穿过原点时变平，仍继续上升。导数在零点为零，左右两侧都为正。</desc>
+      <path class="grid" d="M56 25V190 M118 25V190 M242 25V190 M304 25V190 M45 58H315 M45 108H315 M45 158H315"/>
+      <path class="guide" d="M180 108V216"/>
+      <path class="axis" d="M40 108H322m-6 -3 6 3 -6 3 M180 189V19m-3 6 3 -6 3 6 M56 108v4 M118 108v4 M242 108v4 M304 108v4 M176 58h4 M176 158h4"/>
+      <text class="tick" x="56" y="128" text-anchor="middle">−2</text>
+      <text class="tick" x="118" y="128" text-anchor="middle">−1</text>
+      <text class="tick" x="242" y="128" text-anchor="middle">1</text>
+      <text class="tick" x="304" y="128" text-anchor="middle">2</text>
+      <text class="tick" x="167" y="128" text-anchor="middle">0</text>
+      <text class="tick" x="168" y="63" text-anchor="end">2</text>
+      <text class="tick" x="168" y="163" text-anchor="end">−2</text>
+      <text class="label" x="328" y="111" text-anchor="middle">x</text>
+      <text class="label" x="191" y="20" text-anchor="middle">y</text>
+      <path class="curve" d="M88.86 187.41C149.62 28.59 210.38 187.41 271.14 28.59"/>
+      <circle class="original-point" cx="180" cy="108" r="4"/>
+      <rect class="sign-bg-pos" x="46" y="207" width="134" height="26" rx="3"/>
+      <text class="sign-pos" x="113" y="226" text-anchor="middle">+</text>
+      <rect class="sign-bg-pos" x="180" y="207" width="135" height="26" rx="3"/>
+      <text class="sign-pos" x="247.5" y="226" text-anchor="middle">+</text>
+      <text class="axis-name" x="40" y="225" text-anchor="end">g′(x)</text>
+      <path class="boundary" d="M180 203V235"/>
+      <text class="boundary-zero" x="180" y="226" text-anchor="middle">0</text>
+      <text class="tick" x="180" y="252" text-anchor="middle">0</text>
+    </svg>
+    <figcaption>在原点，曲线的切线水平。导数在原点左、右两侧都为正，函数经过原点仍然上升。</figcaption>
+    </figure>
+    <p>也可以直接比较任意两个输入 <span class="punctuation-unit">$x_1&lt;x_2$。</span>用立方差公式分解两个函数值之差，得到</p>
+    <div class="formula-card">$$\begin{gathered}
+    g(x_2)-g(x_1)=x_2^3-x_1^3\\
+    =(x_2-x_1)(x_2^2+x_1x_2+x_1^2).
+    \end{gathered}$$</div>
+    <p>第一个因子为正。第二个因子可以写成 <span class="punctuation-unit">$\bigl(x_2+\tfrac12 x_1\bigr)^2+\tfrac34 x_1^2$，</span>只有 $x_1=x_2=0$ 时才为零。这里 <span class="punctuation-unit">$x_1&lt;x_2$，</span>所以第二个因子也为正。于是 <span class="punctuation-unit">$g(x_2)&gt;g(x_1)$，</span>这就说明 $g$ 在全体实数上严格递增。</p>
+    <p>一般地，若函数在区间内可导，导数处处非负，并且只在有限个点等于零，函数仍严格递增。把“非负”换成“非正”，仍只在有限个点等于零，就能判定函数严格递减。如果导数零点有无限多个，还需另作判断。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>判断单调性，先用定义域、导数零点和不可导点划分区间，再看每一段的导数符号。在开区间上，导数处处为正足以推出函数严格递增，处处为负足以推出函数严格递减。函数在端点连续时，这段单调性可以延伸到端点。遇到零导数点，要检查两侧的符号才能判断增减方向有没有改变。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../I-05_简单复合函数的导数/09_简单复合函数与链式法则.html">← 上一篇 · 简单复合函数与链式法则</a>
+  <a class="pager-home" href="../index.html#monotonicity">I 篇目录</a>
+  <a class="pager-next" href="11_变化快慢及原函数与导函数图象.html">下一篇 · 变化快慢及原函数与导函数图象 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

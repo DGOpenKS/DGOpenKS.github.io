@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从曲线上两个不同点的割线出发，说明导数为什么等于切线斜率，并求出抛物线在给定点处的切线方程。">
+  <title>导数的几何意义与切线方程 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .i-plot { max-width: 24rem; }
+    .i-plot .increment { fill: none; stroke: var(--amber); stroke-width: var(--h-guide-width); }
+    .i-plot .arrowtip { fill: var(--amber); }
+    .i-plot .moving-name { fill: var(--purple-deep); }
+    .i-plot .inc-name { fill: var(--amber-deep); }
+    .i-plot .tangent-name { fill: var(--green); }
+    .i-plot .vertical-test { fill: none; stroke: var(--amber); stroke-width: var(--h-guide-width); stroke-dasharray: 3 3; }
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#derivatives">I 篇目录</a>
+  <a class="nav-link" href="02_点处导数与差商.html">点处导数与差商</a>
+  <a class="nav-link" href="03_导数的几何意义与切线方程.html" aria-current="page">切线斜率与方程</a>
+  <a class="nav-link" href="04_导函数.html">导函数</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数的概念及其几何意义 · 03</span>
+  <h1>导数的几何意义<wbr>与切线方程</h1>
+  <p class="lead">在曲线上固定一点，经过它的直线有许多条。哪一条能表示曲线在这里的方向？让另一个点沿曲线靠近，观察两点所确定的割线。割线斜率若有有限的极限，就能用这个斜率和固定点写出切线方程。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="secant">
+  <div class="marker" aria-hidden="true"><span>01</span>割线斜率</div>
+  <div class="section-body prose">
+    <h2>差商就是割线的斜率</h2>
+    <p>在曲线 $y=f(x)$ 上固定一点 <span class="punctuation-unit">$P_0(x_0,f(x_0))$，</span>另取一点 <span class="punctuation-unit">$P$，</span>它的横坐标是 <span class="punctuation-unit">$x_0+\Delta x$。</span>两个横坐标都在定义域内，且 <span class="punctuation-unit">$\Delta x\ne0$。</span>从 $P_0$ 到 <span class="punctuation-unit">$P$，</span>横坐标改变了 <span class="punctuation-unit">$\Delta x$，</span>纵坐标改变了 <span class="punctuation-unit">$f(x_0+\Delta x)-f(x_0)$。</span>用纵坐标差除以横坐标差，就得到</p>
+    <div class="formula-card">$$k_{P_0P}=\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.$$</div>
+    <p>这个比值既是函数在两点之间的平均变化率，也是直线 $P_0P$ 的斜率。例如在抛物线 $y=x^2$ 上，从 $P_0(1,1)$ 到 <span class="punctuation-unit">$P(2,4)$，</span>横坐标增加 <span class="punctuation-unit">$1$，</span>纵坐标增加 <span class="punctuation-unit">$3$，</span>这条割线的斜率就是 <span class="punctuation-unit">$3$。</span></p>
+    <figure class="h-figure">
+      <svg class="h-plot i-plot" viewBox="0 0 306 273" role="img" aria-labelledby="secants-title secants-desc">
+        <title id="secants-title">曲线上的两点与割线斜率</title>
+        <desc id="secants-desc">固定点 P₀(1,1) 与点 P(2,4) 在同一条抛物线上。横向箭头从 1 到 2，纵向箭头从 1 到 4，连接两点的割线向右上方倾斜。</desc>
+        <defs><clipPath id="secants-bounds"><rect x="26.1" y="15.2" width="255.15" height="242.55"/></clipPath></defs>
+        <path class="grid" d="M36 257.75V15.2 M81 257.75V15.2 M171 257.75V15.2 M216 257.75V15.2 M261 257.75V15.2 M26.1 251H281.25 M26.1 161H281.25 M26.1 116H281.25 M26.1 71H281.25 M26.1 26H281.25"/>
+        <path class="axis" d="M26.1 206H287.25m-5 -3 5 3 -5 3 M126 257.75V12.2m-3 5 3 -5 3 5"/>
+        <text class="tick" x="36" y="225" text-anchor="middle">−2</text>
+        <text class="tick" x="81" y="225" text-anchor="middle">−1</text>
+        <text class="tick" x="171" y="225" text-anchor="middle">1</text>
+        <text class="tick" x="216" y="225" text-anchor="middle">2</text>
+        <text class="tick" x="261" y="225" text-anchor="middle">3</text>
+        <text class="tick" x="117" y="255" text-anchor="end">−1</text>
+        <text class="tick" x="117" y="165" text-anchor="end">1</text>
+        <text class="tick" x="117" y="120" text-anchor="end">2</text>
+        <text class="tick" x="117" y="75" text-anchor="end">3</text>
+        <text class="tick" x="117" y="30" text-anchor="end">4</text>
+        <text class="tick" x="289.25" y="220" text-anchor="start">x</text><text class="tick" x="135" y="20.2" text-anchor="start">y</text>
+        <g clip-path="url(#secants-bounds)">
+          <path class="curve" d="M33.3 15.04Q126 396.96 218.7 15.04"/>
+          <path class="secant" d="M26.1 595.7L281.25 -169.75"/>
+          <path class="increment" d="M171 161H216V26"/>
+          <path class="arrowtip" d="M190.75 158l6 3 -6 3ZM213 96.25l3 -6 3 6Z"/>
+        </g>
+        <circle class="point" cx="171" cy="161" r="3.9"/>
+        <circle class="moving" cx="216" cy="26" r="3.9"/>
+        <text class="label" x="164" y="146" text-anchor="end">P₀</text>
+        <text class="label" x="164" y="164" text-anchor="end">(1, 1)</text>
+        <text class="label moving-name" x="225" y="27" text-anchor="start">P(2, 4)</text>
+        <text class="label inc-name" x="193.5" y="181" text-anchor="middle">Δx = 1</text>
+        <text class="label inc-name" x="225" y="97.5" text-anchor="start">Δy = 3</text>
+        <text class="tick" x="116" y="224" text-anchor="end">O</text>
+      </svg>
+      <figcaption>蓝色曲线是抛物线，紫色虚线是割线 <span class="punctuation-unit">$P_0P$。</span>两个箭头分别对应差商的分母 $\Delta x$ 和分子 <span class="punctuation-unit">$\Delta y$。</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="tangent">
+  <div class="marker" aria-hidden="true"><span>02</span>切线方向</div>
+  <div class="section-body prose">
+    <h2>从割线的极限位置确定切线</h2>
+    <p>保持 $P_0$ 不动，让 $P$ 沿曲线向 $P_0$ 靠近。每条割线都经过 <span class="punctuation-unit">$P_0$。</span>如果这些割线趋近于一条确定的直线，这条直线就是曲线在 $P_0$ 处的<strong>切线</strong>。</p>
+    <p>若 $f$ 在 $x_0$ 处可导，当非零的 $\Delta x$ 从两侧趋近于 $0$ 时，差商趋向有限值 <span class="punctuation-unit">$f'(x_0)$。</span>两点的纵坐标差 $\Delta y$ 等于差商乘 <span class="punctuation-unit">$\Delta x$，</span>所以也趋向 <span class="punctuation-unit">$0$。</span>这时 $P$ 的横、纵坐标都趋近于 $P_0$ 的对应坐标，割线斜率的极限给出了切线的斜率：</p>
+    <div class="formula-card">$$\lim_{\Delta x\to0}k_{P_0P}=f'(x_0).$$</div>
+    <p>回到抛物线 $y=x^2$ 上的点 <span class="punctuation-unit">$P_0(1,1)$。</span>把 $1+\Delta x$ 代入函数，减去原来的函数值 <span class="punctuation-unit">$1$。</span>展开平方、消去常数项，再提出公因子 <span class="punctuation-unit">$\Delta x$，</span>得到</p>
+    <div class="formula-card">$$\begin{aligned}\Delta y&amp;=(1+\Delta x)^2-1\\&amp;=2\Delta x+(\Delta x)^2\\&amp;=\Delta x(2+\Delta x).\end{aligned}$$</div>
+    <p>割线经过两个不同的点，<span class="punctuation-unit">$\Delta x\ne0$，</span>可以约去这个因子：</p>
+    <div class="formula-card">$$\frac{\Delta y}{\Delta x}=2+\Delta x.$$</div>
+    <p>从右侧靠近时，割线斜率大于 <span class="punctuation-unit">$2$。</span>从左侧靠近时，割线斜率小于 <span class="punctuation-unit">$2$。</span>两侧都趋向 <span class="punctuation-unit">$2$，</span>所以 <span class="punctuation-unit">$f'(1)=2$，</span>这就是抛物线在 $P_0(1,1)$ 处的切线斜率。</p>
+    <figure class="h-figure">
+      <svg class="h-plot i-plot" viewBox="0 0 306 273" role="img" aria-labelledby="tangent-title tangent-desc">
+        <title id="tangent-title">过同一切点的割线与切线</title>
+        <desc id="tangent-desc">抛物线 y 等于 x 的平方。两条紫色虚线都经过 P₀(1,1)，分别经过 (0,0) 与 (2,4)，斜率为 1 和 3。绿色切线经过 P₀，斜率为 2。</desc>
+        <defs><clipPath id="tangent-bounds"><rect x="26.1" y="15.2" width="255.15" height="242.55"/></clipPath></defs>
+        <path class="grid" d="M36 257.75V15.2 M81 257.75V15.2 M171 257.75V15.2 M216 257.75V15.2 M261 257.75V15.2 M26.1 251H281.25 M26.1 161H281.25 M26.1 116H281.25 M26.1 71H281.25 M26.1 26H281.25"/>
+        <path class="axis" d="M26.1 206H287.25m-5 -3 5 3 -5 3 M126 257.75V12.2m-3 5 3 -5 3 5"/>
+        <text class="tick" x="36" y="225" text-anchor="middle">−2</text>
+        <text class="tick" x="81" y="225" text-anchor="middle">−1</text>
+        <text class="tick" x="171" y="225" text-anchor="middle">1</text>
+        <text class="tick" x="216" y="225" text-anchor="middle">2</text>
+        <text class="tick" x="261" y="225" text-anchor="middle">3</text>
+        <text class="tick" x="117" y="255" text-anchor="end">−1</text>
+        <text class="tick" x="117" y="165" text-anchor="end">1</text>
+        <text class="tick" x="117" y="120" text-anchor="end">2</text>
+        <text class="tick" x="117" y="75" text-anchor="end">3</text>
+        <text class="tick" x="117" y="30" text-anchor="end">4</text>
+        <text class="tick" x="289.25" y="220" text-anchor="start">x</text><text class="tick" x="135" y="20.2" text-anchor="start">y</text>
+        <g clip-path="url(#tangent-bounds)">
+          <path class="curve" d="M33.3 15.04Q126 396.96 218.7 15.04"/>
+          <path class="secant" d="M26.1 305.9L281.25 50.75"/>
+          <path class="secant" d="M26.1 595.7L281.25 -169.75"/>
+          <path class="tangent" d="M26.1 450.8L281.25 -59.5"/>
+        </g>
+        <circle class="moving" cx="126" cy="206" r="3.9"/>
+        <circle class="moving" cx="216" cy="26" r="3.9"/>
+        <circle class="point" cx="171" cy="161" r="3.9"/>
+        <text class="label moving-name" x="94" y="201" text-anchor="end">(0, 0)</text>
+        <text class="label moving-name" x="207" y="27" text-anchor="end">(2, 4)</text>
+        <text class="label" x="180" y="183" text-anchor="start">P₀(1, 1)</text>
+      </svg>
+      <figcaption>过 $P_0$ 的两条紫色割线分别经过 $(0,0)$ 和 <span class="punctuation-unit">$(2,4)$，</span>斜率分别为 $1$ 和 <span class="punctuation-unit">$3$。</span>绿色直线是斜率为 $2$ 的切线。</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="equation">
+  <div class="marker" aria-hidden="true"><span>03</span>切线方程</div>
+  <div class="section-body prose">
+    <h2>由切点和导数写出切线方程</h2>
+    <p>切线经过 <span class="punctuation-unit">$P_0(x_0,f(x_0))$，</span>斜率是 <span class="punctuation-unit">$f'(x_0)$。</span>把这个点和这个斜率代入直线的点斜式，就得到</p>
+    <div class="formula-card">$$y-f(x_0)=f'(x_0)(x-x_0).$$</div>
+    <p>对刚才的抛物线，切点 $P_0(1,1)$ 给出 $x_0=1$ 和 <span class="punctuation-unit">$f(1)=1$，</span>切线斜率是 <span class="punctuation-unit">$f'(1)=2$。</span>代入点斜式，再整理，就得到这条切线的方程：</p>
+    <div class="formula-card">$$y-1=2(x-1),\qquad y=2x-1.$$</div>
+  </div>
+</section>
+<section class="section" id="vertex">
+  <div class="marker" aria-hidden="true"><span>04</span>顶点切线</div>
+  <div class="section-body prose">
+    <h2>抛物线顶点处的切线</h2>
+    <p>同一条抛物线上，竖直线 $x=0$ 与水平线 $y=0$ 都只在原点 $O$ 与曲线相交。要确定哪条是切线，仍要看原点附近的割线方向。取曲线上一点 <span class="punctuation-unit">$P(\Delta x,(\Delta x)^2)$，</span>其中 <span class="punctuation-unit">$\Delta x\ne0$，</span>约去一个 <span class="punctuation-unit">$\Delta x$，</span>割线斜率便是</p>
+    <div class="formula-card">$$k_{OP}=\frac{(\Delta x)^2-0}{\Delta x-0}=\Delta x.$$</div>
+    <p>当 $\Delta x\to0$ 时，斜率趋向 <span class="punctuation-unit">$0$。</span>所以顶点处的切线水平，方程为 <span class="punctuation-unit">$y=0$。</span>竖直线 $x=0$ 虽然也只与曲线交于原点，却没有给出曲线在原点附近的方向。</p>
+    <figure class="h-figure">
+      <svg class="h-plot i-plot" viewBox="0 0 306 208" role="img" aria-labelledby="vertex-title vertex-desc">
+        <title id="vertex-title">抛物线在原点的水平切线与竖直线</title>
+        <desc id="vertex-desc">竖直线 x=0 与抛物线只有原点这一个公共点。图中的割线经过原点和 P(1,1)。P 沿曲线靠近原点时，割线趋向水平直线 y=0。</desc>
+        <defs><clipPath id="vertex-bounds"><rect x="30.6" y="32.7" width="249.7" height="152.9"/></clipPath></defs>
+        <path class="grid" d="M35 185.6V32.7 M90 185.6V32.7 M200 185.6V32.7 M255 185.6V32.7 M30.6 102H280.3 M30.6 47H280.3"/>
+        <path class="axis" d="M30.6 157H286.3m-5 -3 5 3 -5 3 M145 185.6V29.700000000000003m-3 5 3 -5 3 5"/>
+        <text class="tick" x="35" y="176" text-anchor="middle">−2</text>
+        <text class="tick" x="90" y="176" text-anchor="middle">−1</text>
+        <text class="tick" x="200" y="176" text-anchor="middle">1</text>
+        <text class="tick" x="255" y="176" text-anchor="middle">2</text>
+        <text class="tick" x="136" y="106" text-anchor="end">1</text>
+        <text class="tick" x="136" y="51" text-anchor="end">2</text>
+        <text class="tick" x="288.3" y="171" text-anchor="start">x</text><text class="tick" x="154" y="37.7" text-anchor="start">y</text>
+        <g clip-path="url(#vertex-bounds)">
+          <path class="curve" d="M62.5 33.25Q145 280.75 227.5 33.25"/>
+          <path class="secant" d="M30.6 271.4L280.3 21.7"/>
+          <path class="vertical-test" d="M145 185.6L145 32.7"/>
+          <path class="tangent" d="M30.6 157L280.3 157"/>
+        </g>
+        <circle class="point" cx="145" cy="157" r="3.9"/>
+        <circle class="moving" cx="200" cy="102" r="3.9"/>
+        <text class="label" x="153" y="176" text-anchor="start">O</text>
+        <text class="label moving-name" x="209" y="117" text-anchor="start">P</text>
+        <text class="label inc-name" x="155" y="72" text-anchor="start">x = 0</text>
+        <text class="label tangent-name" x="269.65" y="148" text-anchor="end">y = 0</text>
+      </svg>
+      <figcaption>图中 <span class="punctuation-unit">$P=(1,1)$，</span>紫色虚线是割线 <span class="punctuation-unit">$OP$。</span>当 $P$ 靠近 $O$ 时，割线趋向绿色水平线 <span class="punctuation-unit">$y=0$。</span></figcaption>
+    </figure>
+    <p>判断切线要看切点附近。切线也可能穿过曲线，或在远处再次与曲线相交；只数公共点的个数，无法判定一条直线是否为切线。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>若函数在 $x_0$ 处可导，两点间的割线斜率在动点靠近切点时趋向 <span class="punctuation-unit">$f'(x_0)$。</span>因此，<strong>点处导数就是该点的切线斜率</strong>。由切点 $(x_0,f(x_0))$ 和斜率 <span class="punctuation-unit">$f'(x_0)$，</span>可写出切线方程 $y-f(x_0)=f'(x_0)(x-x_0)$。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="相关阅读">
+  <a class="pager-prev" href="02_点处导数与差商.html">← 上一篇 · 点处导数与差商</a>
+  <a class="pager-home" href="../index.html#derivatives">I 篇目录</a>
+  <a class="pager-next" href="04_导函数.html">下一篇 · 导函数 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

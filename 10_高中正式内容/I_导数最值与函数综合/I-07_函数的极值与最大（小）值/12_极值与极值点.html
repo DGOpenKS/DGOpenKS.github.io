@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从附近函数值的比较定义极值，用左右差商解释可导极值点的必要条件，再由导数变号找出局部高点和低点。">
+  <title>极值与极值点 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .ext-high { --rule-bg: var(--amber-soft); --rule-accent: var(--amber-deep); }
+    .ext-low { --rule-bg: var(--cyan-soft); --rule-accent: var(--cyan-deep); }
+    .ext-plot .guide { fill: none; stroke: var(--muted); stroke-width: 1px; stroke-dasharray: 4 4; }
+    .ext-plot .high { fill: var(--amber-deep); }
+    .ext-plot .low { fill: var(--cyan-deep); }
+    .ext-plot .candidate { stroke: var(--paper); stroke-width: 1.4px; }
+    .ext-plot .point-name { font-size: 19px; font-style: italic; }
+    .ext-plot .tick { font-size: 16px; }
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#extrema">I 篇目录</a>
+  <a class="nav-link" href="12_极值与极值点.html" aria-current="page">极值与极值点</a>
+  <a class="nav-link" href="13_闭区间最大值与最小值.html">闭区间最值</a>
+  <a class="nav-link" href="14_用导数描绘函数的大致图象.html">用导数描图</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 函数的极值与最大（小）值 · 12</span>
+  <h1>极值与极值点</h1>
+  <p class="lead">一条曲线升到某处，转而下降，即使远处还有更高的位置，这里仍是一个局部高点。怎样从导数找到这样的转折？位置确定后，还要用原函数算出它有多高或多低。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="nearby">
+  <div class="marker" aria-hidden="true"><span>01</span>局部极值</div>
+  <div class="section-body prose">
+    <h2>极值点与极值</h2>
+    <p>取定义域内的一个内点 <span class="punctuation-unit">$x_0$。</span>如果在它左右足够近的范围内，每个其他点 $x$ 都满足 <span class="punctuation-unit">$f(x)&lt;f(x_0)$，</span>那么 $x_0$ 是<strong>极大值点</strong>，$f(x_0)$ 是<strong>极大值</strong>。如果附近每个其他点都满足 <span class="punctuation-unit">$f(x)&gt;f(x_0)$，</span>就得到<strong>极小值点</strong>和<strong>极小值</strong>。</p>
+    <p>在坐标图上，极值点读横坐标，极值读这个位置对应的纵坐标。以 $f(x)=\dfrac13x^3-4x+4$ 为例，沿曲线从左往右看，经过 $A$ 时先升后降，经过 $B$ 时先降后升。</p>
+    <figure class="h-figure">
+      <svg class="h-plot i-plot ext-plot" viewBox="0 0 380 252" role="img" aria-labelledby="local-title local-desc">
+        <title id="local-title">曲线上的局部高点 A 与局部低点 B</title>
+        <desc id="local-desc">在横坐标负二附近，A 高于邻近曲线，在横坐标二附近，B 低于邻近曲线。曲线的右端又升到比 A 更高的位置，左端也有比 B 更低的位置。</desc>
+        <path class="axis" d="M15 172H367 M361 169l6 3-6 3 M191 239V12 M188 18l3-6 3 6"/>
+        <path class="axis" d="M51 169v6 M121 169v6 M261 169v6 M331 169v6 M188 124h6 M188 76h6"/>
+        <path class="guide" d="M121 60V172 M261 172V188"/>
+        <path class="curve" d="M40.85 233.89 C140.95 -260.45 241.05 508.45 341.15 14.11"/>
+        <circle class="candidate high" cx="121" cy="60" r="4.4"/><circle class="candidate low" cx="261" cy="188" r="4.4"/>
+        <g class="tick" text-anchor="middle"><text x="51" y="192">−4</text><text x="121" y="192">−2</text><text x="261" y="165">2</text><text x="331" y="192">4</text></g>
+        <g class="tick" text-anchor="end"><text x="182" y="190">0</text><text x="183" y="129">4</text><text x="183" y="81">8</text></g>
+        <text class="point-name high" x="115" y="48">A</text><text class="point-name low" x="255" y="211">B</text>
+        <text class="h-axis-name" x="358" y="161">x</text><text class="h-axis-name" x="201" y="20">y</text>
+      </svg>
+      <figcaption>$A$ 的横坐标 $-2$ 是极大值点，纵坐标 $f(-2)$ 是极大值。曲线向右还能升得比 $A$ 更高。$B$ 的横坐标 $2$ 是极小值点，纵坐标 $f(2)$ 是极小值。曲线左端还有比 $B$ 更低的点。</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="stationary">
+  <div class="marker" aria-hidden="true"><span>02</span>极值候选</div>
+  <div class="section-body prose">
+    <h2>可导的极值点为什么满足导数为零</h2>
+    <p>设 $x_0$ 是极大值点。取足够小的非零增量 <span class="punctuation-unit">$\Delta x$，</span>无论从哪一侧靠近，邻点的函数值都比 $f(x_0)$ 小。因此函数值的改变量 $\Delta f=f(x_0+\Delta x)-f(x_0)$ 为负。</p>
+    <p>从左侧靠近时，<span class="punctuation-unit">$\Delta x&lt;0$，</span>差商是负数除以负数。从右侧靠近时，<span class="punctuation-unit">$\Delta x&gt;0$，</span>此时函数值的改变量仍为负，除数为正。</p>
+    <div>$$\begin{aligned}
+      \Delta x&lt;0&amp;\ \Longrightarrow\ \frac{\Delta f}{\Delta x}&gt;0,\\
+      \Delta x&gt;0&amp;\ \Longrightarrow\ \frac{\Delta f}{\Delta x}&lt;0.
+    \end{aligned}$$</div>
+    <p>如果 $f$ 在 $x_0$ 处可导，两侧差商的极限必须相同。左侧极限至少为 <span class="punctuation-unit">$0$，</span>右侧极限至多为 <span class="punctuation-unit">$0$，</span>所以这个共同的极限只能是 <span class="punctuation-unit">$0$。</span>极小值点处的改变量为正，两侧的符号对调，结论相同。</p>
+    <div class="formula-card">$$f'(x_0)=0$$</div>
+    <p>这给出了寻找极值点的线索。先在定义域内部找出导数为零的点，也把不可导的内点列入候选，因为极值的定义只要求比较附近的函数值。</p>
+  </div>
+</section>
+<section class="section" id="sign">
+  <div class="marker" aria-hidden="true"><span>03</span>变号判据</div>
+  <div class="section-body prose">
+    <h2>用两侧导数的符号判定极值</h2>
+    <p>设 $f$ 在候选点 $x_0$ 连续，在紧邻它的左右两段开区间内可导。看两侧导数的符号，就能知道曲线怎样到达这个点，又怎样离开。</p>
+    <table class="i-formula-table sign-table">
+      <thead><tr><th scope="col">$x_0$ 左侧</th><th scope="col">$x_0$ 右侧</th><th scope="col">$x_0$</th></tr></thead>
+      <tbody>
+        <tr><td class="i-increasing"><span class="punctuation-unit">$f'&gt;0$，</span>递增</td><td class="i-decreasing"><span class="punctuation-unit">$f'&lt;0$，</span>递减</td><td>极大值点</td></tr>
+        <tr><td class="i-decreasing"><span class="punctuation-unit">$f'&lt;0$，</span>递减</td><td class="i-increasing"><span class="punctuation-unit">$f'&gt;0$，</span>递增</td><td>极小值点</td></tr>
+      </tbody>
+    </table>
+    <p>如果两侧导数都为正，或都为负，函数经过 $x_0$ 时继续向同一方向变化。比如 $h(x)=x^3$ 在 $0$ 处导数为 <span class="punctuation-unit">$0$，</span>而在它的左右两侧都有 <span class="punctuation-unit">$h'(x)=3x^2&gt;0$。</span>曲线经过 $0$ 时一直上升，这里没有极值。</p>
+    <p>若候选点处不连续，或紧邻它的一侧导数符号并不固定，就回到定义，直接比较 $f(x_0)$ 与附近其他点的函数值。</p>
+  </div>
+</section>
+<section class="section" id="values">
+  <div class="marker" aria-hidden="true"><span>04</span>三次函数的极值</div>
+  <div class="section-body prose">
+    <h2>先确定横坐标，再求极值</h2>
+    <p>回到图中的三次函数 <span class="punctuation-unit">$f(x)=\dfrac13x^3-4x+4$。</span>它在实数范围内处处可导。逐项求导，再将导数分解为两个一次因式的乘积，得到</p>
+    <div>$$f'(x)=x^2-4=(x+2)(x-2).$$</div>
+    <p>令任一因式为零，得到两个候选点 $-2$ 和 <span class="punctuation-unit">$2$。</span>在 $-2$ 左侧，两因式同为负数，导数为正。在两根之间，两因式异号，导数为负。在 $2$ 右侧，两因式都为正，导数又为正。因此 $A$ 处先增后减，$B$ 处先减后增。</p>
+    <p>现在把这两个横坐标代回原函数，读出两个转折位置的高度。</p>
+    <dl class="i-rule-list">
+      <div class="i-rule ext-high"><dt>$A$ 处极大值</dt><dd>$$f(-2)=-\frac83+8+4=\frac{28}{3}$$</dd></div>
+      <div class="i-rule ext-low"><dt>$B$ 处极小值</dt><dd>$$f(2)=\frac83-8+4=-\frac43$$</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>极值只和内点附近的其他函数值比较。极值点是自变量 <span class="punctuation-unit">$x_0$，</span>极值是 <span class="punctuation-unit">$f(x_0)$。</span>内点取得极值且函数在该点可导，必有 <span class="punctuation-unit">$f'(x_0)=0$。</span>在候选点连续、两侧可导时，导数左正右负给出极大值点，左负右正给出极小值点。确定位置后，代回原函数求极值。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../I-06_导数与函数的单调性/11_变化快慢及原函数与导函数图象.html">← 上一篇 · 变化快慢及原函数与导函数图象</a>
+  <a class="pager-home" href="../index.html#extrema">I 篇目录</a>
+  <a class="pager-next" href="13_闭区间最大值与最小值.html">下一篇 · 闭区间最大值与最小值 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

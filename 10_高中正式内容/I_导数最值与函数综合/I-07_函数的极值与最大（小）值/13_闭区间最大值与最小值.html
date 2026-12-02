@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对闭区间上的连续函数，找出端点、内部的导数零点和不可导点，再比较候选位置的函数值，确定最大值与最小值。">
+  <title>闭区间最大值与最小值 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .interval-comparison {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem clamp(1rem, 3vw, 2.5rem);
+      scroll-margin-top: 5rem;
+    }
+    .interval-comparison .high { color: var(--amber-deep); }
+    .interval-comparison .low { color: var(--cyan-deep); }
+    .interval-comparison .other { color: var(--ink); }
+    .interval-comparison .ext-plot { max-width: 100%; }
+    .ext-plot .guide { fill: none; stroke: var(--line-strong); stroke-width: 1px; stroke-dasharray: 4 4; }
+    .ext-plot :is(.high, .low, .other) { fill: currentColor; }
+    .ext-plot .candidate { stroke: var(--paper); stroke-width: 1.4px; }
+    .ext-plot .point-name { font-size: 19px; font-style: italic; }
+    .ext-plot .tick { font-size: 16px; }
+    .ext-plot .fraction text { font-size: 13px; }
+    .ext-plot .fraction path { stroke: var(--muted); stroke-width: 1px; }
+    .interval-comparison table { width: 100%; border-collapse: collapse; }
+    .interval-comparison :is(th, td) {
+      padding: .65rem .5rem;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      vertical-align: middle;
+    }
+    .interval-comparison th:first-child { text-align: start; }
+    .interval-comparison thead { color: var(--body); background: var(--soft); }
+    .interval-comparison tbody th { font-weight: 500; }
+    .interval-comparison tbody tr:last-child > * { border-bottom: 0; }
+    .interval-comparison .point-key { display: inline-block; width: 1.65em; }
+    .interval-comparison > figcaption { grid-column: 1 / -1; margin: 0; }
+    @media (max-width: 700px) {
+      .interval-comparison { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+      .interval-comparison .ext-plot { max-width: 26rem; }
+    }
+
+    .endpoint-rule { --rule-bg: var(--blue-soft); --rule-accent: var(--blue-deep); }
+    .interior-rule { --rule-bg: var(--purple-soft); --rule-accent: var(--purple-deep); }
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#extrema">I 篇目录</a>
+  <a class="nav-link" href="12_极值与极值点.html">极值与极值点</a>
+  <a class="nav-link" href="13_闭区间最大值与最小值.html" aria-current="page">闭区间最值</a>
+  <a class="nav-link" href="14_用导数描绘函数的大致图象.html">用导数描图</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 函数的极值与最大（小）值 · 13</span>
+  <h1>闭区间最大值与最小值</h1>
+  <p class="lead">一个局部低点只需低于附近的位置。若要找整段曲线的最高处和最低处，比较范围就要延伸到区间的两端。导数能找出哪些内部候选？端点又为什么必须一同参加比较？</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="range">
+  <div class="marker" aria-hidden="true"><span>01</span>闭区间最值</div>
+  <div class="section-body prose">
+    <h2>在整个闭区间上比较</h2>
+    <p>在 $[a,b]$ 上，如果 $f$ 在某处取到 <span class="punctuation-unit">$M$，</span>而对区间内每个 $x$ 都有 <span class="punctuation-unit">$f(x)\le M$，</span>那么 $M$ 是这个区间上的<strong>最大值</strong>。同样，若 $m$ 是函数在区间中实际取到的值，且对每个 $x$ 都有 <span class="punctuation-unit">$f(x)\ge m$，</span>那么 $m$ 是<strong>最小值</strong>。</p>
+    <p>连续函数在闭区间 $[a,b]$ 上一定能取得最大值和最小值。这里两个端点都包含在比较范围内。换成开区间，结论就可能改变。</p>
+    <p>例如 $f(x)=x$ 在 $(0,1)$ 内连续。它的函数值可以任意接近 $0$ 或 <span class="punctuation-unit">$1$，</span>却取不到这两个端点值。区间里每个数的两侧都还有其他数，所以这个函数在 $(0,1)$ 上既无最小值也无最大值。</p>
+  </div>
+</section>
+<section class="section" id="candidates">
+  <div class="marker" aria-hidden="true"><span>02</span>端点与内点</div>
+  <div class="section-body prose">
+    <h2>端点为什么要单独列出</h2>
+    <p>现在设 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导。若最值出现在内点，附近的函数值也都不会比它更大（对最大值）或更小（对最小值）。由左右差商的符号可知，这个内点一定满足 <span class="punctuation-unit">$f'(x)=0$。</span></p>
+    <p>端点处只有区间内的一侧可供比较，即使这一侧的曲线一直上升或下降，最值也可能恰好在端点取得。因此应当同时保留两类候选位置。</p>
+    <dl class="i-rule-list">
+      <div class="i-rule endpoint-rule"><dt>两个端点</dt><dd>$$x=a,\quad x=b$$</dd></div>
+      <div class="i-rule interior-rule"><dt>内部候选</dt><dd>$$a&lt;x&lt;b,\quad f'(x)=0$$</dd></div>
+    </dl>
+    <p>如果开区间内的导数零点只有有限个，把它们和两个端点逐个代入<strong>原函数</strong>。所得函数值中最大的就是最大值，最小的就是最小值。内部候选可以直接参加比较，无须事先判断每个零点是不是极值点。</p>
+    <p>如果函数在闭区间上仍然连续，但某些内点不可导，最值也可能出现在这些点。把它们补进清单，只要内部候选合计有限，仍可与端点一起比较。若内部候选有无限多个，就要结合单调性等性质来判断。</p>
+  </div>
+</section>
+<section class="section" id="example">
+  <div class="marker" aria-hidden="true"><span>03</span>候选值比较</div>
+  <div class="section-body prose">
+    <h2>比较 $[0,3]$ 上三个候选位置的函数值</h2>
+    <p>继续考察上篇的 <span class="punctuation-unit">$f(x)=\dfrac13x^3-4x+4$，</span>这次只比较 $0\le x\le3$ 的函数值。多项式在这段闭区间上连续，区间内部处处可导。沿用它的导数</p>
+    <div>$$f'(x)=x^2-4=(x-2)(x+2).$$</div>
+    <p>导数的两个零点中，$-2$ 在区间外，只有 $x=2$ 是内部候选。闭区间还包含两个端点，所以要把 $0$、$2$ 和 $3$ 都代回原函数，比较这三处的纵坐标。</p>
+    <figure class="h-figure interval-comparison" id="candidate-comparison">
+      <svg class="h-plot i-plot ext-plot" viewBox="0 0 330 213" role="img" aria-labelledby="closed-title closed-desc">
+        <title id="closed-title">区间零到三的曲线上两个实心端点 C、D 和内部候选 B</title>
+        <desc id="closed-desc">从左端点 C（零，四）出发，曲线下降到 B（二，负三分之四），再上升到右端点 D（三，一）。C 是这段曲线的最高点，B 是最低点。</desc>
+        <path class="axis" d="M18 141H312 M306 138l6 3-6 3 M45 199V14 M42 20l3-6 3 6"/>
+        <path class="guide" d="M45 170.33H207V141 M45 119H288V141"/>
+        <path class="axis" d="M126 138v6 M207 138v6 M288 138v6 M42 119h6 M42 53h6 M42 170.33h6"/>
+        <path class="curve" d="M45.00 53.00 C126.00 141.00 207.00 229.00 288.00 119.00"/>
+        <circle class="candidate high" cx="45" cy="53" r="4.5"/><circle class="candidate low" cx="207" cy="170.33" r="4.5"/><circle class="candidate other" cx="288" cy="119" r="4.5"/>
+        <g class="tick" text-anchor="middle"><text x="126" y="158">1</text><text x="207" y="158">2</text><text x="288" y="158">3</text></g>
+        <text class="tick" x="51" y="158">0</text>
+        <g class="tick" text-anchor="end"><text x="37" y="124">1</text><text x="37" y="58">4</text></g>
+        <g class="tick fraction" text-anchor="middle" transform="translate(31 170.33)">
+          <text x="-12" y="4">−</text><text y="-2">4</text>
+          <path d="M-5 0H5"/><text y="12">3</text>
+        </g>
+        <text class="point-name high" x="55" y="47">C</text><text class="point-name low" x="201" y="193">B</text><text class="point-name other" x="293" y="108">D</text>
+        <text class="h-axis-name" x="309" y="130">x</text><text class="h-axis-name" x="54" y="22">y</text>
+      </svg>
+      <table aria-label="闭区间上三个候选点的横坐标与函数值">
+        <thead><tr><th scope="col">位置</th><th scope="col">$x$</th><th scope="col">$f(x)$</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="point-key high">$C$</span>左端点</th><td>$0$</td><td>$4$</td></tr>
+          <tr><th scope="row"><span class="point-key low">$B$</span>内点</th><td>$2$</td><td>$-\dfrac43$</td></tr>
+          <tr><th scope="row"><span class="point-key other">$D$</span>右端点</th><td>$3$</td><td>$1$</td></tr>
+        </tbody>
+      </table>
+      <figcaption>三个纵坐标满足 <span class="punctuation-unit">$-\dfrac43 &lt; 1 &lt; 4$。</span>在 $[0,3]$ 上，左端点 $C$ 处取得<strong>最大值</strong> <span class="punctuation-unit">$f(0)=4$，</span>内点 $B$ 处取得<strong>最小值</strong> <span class="punctuation-unit">$f(2)=-\dfrac43$。</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>函数在闭区间 $[a,b]$ 上连续，就一定能取得最大值与最小值。先列出两个端点，再找出区间内部的导数零点与不可导点。当内部候选只有有限个时，把所有候选位置逐个代回<strong>原函数</strong>，比较所得的值，并指出最大值与最小值各在哪里取得。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="12_极值与极值点.html">← 上一篇 · 极值与极值点</a>
+  <a class="pager-home" href="../index.html#extrema">I 篇目录</a>
+  <a class="pager-next" href="14_用导数描绘函数的大致图象.html">下一篇 · 用导数描绘函数的大致图象 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

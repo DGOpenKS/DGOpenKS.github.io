@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="展开乘积的改变量，再取差商的极限，理解乘积法则的两项从何而来。对商的改变量通分，推出商法则中的减号和平方分母。">
+  <title>乘积与商的求导法则 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>.product-parts .h-plot { max-width: 25rem; }</style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#rules">I 篇目录</a>
+  <a class="nav-link" href="07_和差与常数倍的求导法则.html">和差与常数倍</a>
+  <a class="nav-link" href="08_乘积与商的求导法则.html" aria-current="page">乘积与商</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数的四则运算法则 · 08</span>
+  <h1>乘积与商的<wbr>求导法则</h1>
+  <p class="lead">函数相加时可以逐项求导。如果两个函数相乘或相除，能否也把各自的导数直接相乘或相除？考察两个函数值同时改变时乘积和商各改变了多少，就能看出这两条法则的来由。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="comparison">
+  <div class="marker" aria-hidden="true"><span>01</span>乘商求导的误区</div>
+  <div class="section-body prose">
+    <h2>分别求导后，可以直接相乘或相除吗？</h2>
+    <p>取 <span class="punctuation-unit">$f(x)=x^2$、</span><span class="punctuation-unit">$g(x)=x$。</span>它们的乘积是 <span class="punctuation-unit">$x^3$，</span>导数为 <span class="punctuation-unit">$3x^2$。</span>如果先分别求导再相乘，得到的却是 <span class="punctuation-unit">$2x\cdot1=2x$。</span>例如在 $x=1$ 处，前者等于 <span class="punctuation-unit">$3$，</span>后者等于 <span class="punctuation-unit">$2$。</span></p>
+    <p>商也一样。在 $x\ne0$ 的范围内，<span class="punctuation-unit">$\dfrac{x^2}{x}=x$，</span>它的导数是 <span class="punctuation-unit">$1$。</span>分别求导再相除却得到 <span class="punctuation-unit">$\dfrac{2x}{1}=2x$。</span>这两种猜想都经不起同一个例子的检验。要找出正确的法则，仍从<strong>新值减去旧值</strong>开始。</p>
+  </div>
+</section>
+<section class="section" id="product">
+  <div class="marker" aria-hidden="true"><span>02</span>乘积法则</div>
+  <div class="section-body prose">
+    <h2>乘积的改变量里有哪三项</h2>
+    <p>设 $f,g$ 在点 $x$ 处都可导，把它们在这一点的值记作 <span class="punctuation-unit">$a=f(x)$、</span><span class="punctuation-unit">$b=g(x)$。</span>取非零增量 <span class="punctuation-unit">$\Delta x$，</span>使 $x+\Delta x$ 仍在两个函数的定义域内。两个函数值从 $a,b$ 变成 $a+\Delta f$ 和 <span class="punctuation-unit">$b+\Delta g$。</span>因此旧乘积是 <span class="punctuation-unit">$ab$，</span>新乘积是 <span class="punctuation-unit">$(a+\Delta f)(b+\Delta g)$。</span></p>
+    <p>展开新乘积并减去旧乘积，同一项 $ab$ 抵消，剩下</p>
+    <div>$$\begin{aligned}\Delta(fg)&amp;=(a+\Delta f)(b+\Delta g)-ab\\&amp;=b\,\Delta f+a\,\Delta g+\Delta f\,\Delta g.\end{aligned}$$</div>
+    <p>前两项各含一个改变量，第三项 $\Delta f\,\Delta g$ 来自两个因子同时改变。</p>
+    <p>求导时还要把这三项分别除以 <span class="punctuation-unit">$\Delta x$。</span>前两项给出 $b\dfrac{\Delta f}{\Delta x}$ 和 $a\dfrac{\Delta g}{\Delta x}$，当 $\Delta x\to0$ 时，它们分别趋向 $bf'(x)$ 和 <span class="punctuation-unit">$ag'(x)$。</span></p>
+    <p>第三项除以 $\Delta x$ 后为什么趋向零？因为 $g$ 在该点可导，$\dfrac{\Delta g}{\Delta x}$ 趋向有限值 <span class="punctuation-unit">$g'(x)$。</span>把这个差商再乘 <span class="punctuation-unit">$\Delta x$，</span>就得到 <span class="punctuation-unit">$\Delta g\to0$。</span>因此</p>
+    <div>$$\frac{\Delta f\,\Delta g}{\Delta x}=\frac{\Delta f}{\Delta x}\,\Delta g.$$</div>
+    <p>这里第一个因子趋向有限值 <span class="punctuation-unit">$f'(x)$，</span>第二个因子趋向 <span class="punctuation-unit">$0$，</span>所以它们的乘积趋向 <span class="punctuation-unit">$0$。</span>把前两项中的 $a,b$ 换回原函数值，就得到乘积的导数。两项中各有一个因子求了导，另一个取原值。</p>
+    <dl class="i-rule-list"><div class="i-rule i-rule-product">
+      <dt>乘积的导数</dt><dd>$$(fg)'(x)=f'(x)g(x)+f(x)g'(x)$$</dd>
+    </div></dl>
+    <p>取 $a,b,\Delta f,\Delta g$ 都为正数，可以用面积看出刚才展开的三项分别来自哪里。</p>
+    <figure class="h-figure product-parts">
+      <svg class="h-plot" viewBox="0 0 328 183" role="img" aria-labelledby="product-title product-desc">
+        <title id="product-title">两个因子同时增加时，乘积多出三块面积</title>
+        <desc id="product-desc">左下是边长 a 和 b 的原长方形。右边增加的宽为 Δf，上方增加的高为 Δg。右侧长条面积为 bΔf，上方长条面积为 aΔg，右上角小长方形面积为 ΔfΔg。</desc>
+        <rect x="50" y="58" width="154" height="86" fill="var(--blue-soft)"/>
+        <rect x="204" y="58" width="73" height="86" fill="var(--amber-soft)"/>
+        <rect x="50" y="23" width="154" height="35" fill="var(--purple-soft)"/>
+        <rect x="204" y="23" width="73" height="35" fill="var(--green-soft)"/>
+        <path d="M50 23H277V144H50Z M204 23V144 M50 58H277" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+        <g text-anchor="middle" font-style="italic" font-size="19">
+          <text x="127" y="106" fill="var(--blue-deep)">ab</text>
+          <text x="240.5" y="106" fill="var(--amber-deep)">b Δf</text>
+          <text x="127" y="47" fill="var(--purple-deep)">a Δg</text>
+          <text x="240.5" y="47" fill="var(--cyan-deep)">Δf Δg</text>
+        </g>
+        <g text-anchor="middle" font-style="italic" font-size="17" fill="var(--ink)">
+          <text x="127" y="165">a</text><text x="240.5" y="165">Δf</text>
+          <text x="38" y="105" text-anchor="end">b</text><text x="38" y="46" text-anchor="end">Δg</text>
+        </g>
+      </svg>
+      <figcaption>右侧和上方的长条各有一边保持原长。右上角小块的两条边都是改变量，面积就是 <span class="punctuation-unit">$\Delta f\,\Delta g$。</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="quotient">
+  <div class="marker" aria-hidden="true"><span>03</span>商法则</div>
+  <div class="section-body prose">
+    <h2>商法则的减号与平方分母</h2>
+    <p>沿用 <span class="punctuation-unit">$a=f(x)$、</span><span class="punctuation-unit">$b=g(x)$，</span>设 $q(x)=\dfrac{f(x)}{g(x)}$。还要有 <span class="punctuation-unit">$b\ne0$，</span>原来的商才有意义。由于 <span class="punctuation-unit">$\Delta g\to0$，</span>当 $|\Delta x|$ 足够小时，新分母 $b+\Delta g$ 也不会等于零。</p>
+    <p>用新商减去旧商，就得到了商的改变量。</p>
+    <div>$$\Delta q=\frac{a+\Delta f}{b+\Delta g}-\frac ab.$$</div>
+    <p>通分后，分母是 <span class="punctuation-unit">$b(b+\Delta g)$。</span>分子先用旧分母 $b$ 乘新分子，再减去旧分子 $a$ 乘新分母。展开后，两个 $ab$ 抵消：</p>
+    <div>$$\begin{aligned}&amp;b(a+\Delta f)-a(b+\Delta g)\\&amp;\qquad=b\,\Delta f-a\,\Delta g.\end{aligned}$$</div>
+    <p>把整个改变量除以 <span class="punctuation-unit">$\Delta x$，</span>分子中的两项便各自含有一个差商。</p>
+    <div>$$\frac{\Delta q}{\Delta x}=\frac{b\,\dfrac{\Delta f}{\Delta x}-a\,\dfrac{\Delta g}{\Delta x}}{b(b+\Delta g)}.$$</div>
+    <p>当 $\Delta x\to0$ 时，分子趋向 <span class="punctuation-unit">$bf'(x)-ag'(x)$。</span>分母中的 $b+\Delta g$ 趋向 <span class="punctuation-unit">$b$，</span>所以分母的极限是 <span class="punctuation-unit">$b^2\ne0$。</span>把 $a,b$ 换回原函数值，就得到商的导数。</p>
+    <dl class="i-rule-list"><div class="i-rule i-rule-quotient">
+      <dt>商的导数</dt>
+      <dd>$$q'(x)=\frac{f'(x)g(x)-f(x)g'(x)}{[g(x)]^2}$$
+        <p>$q=\dfrac fg$，原分母 $g(x)\ne0$</p>
+      </dd>
+    </div></dl>
+  </div>
+</section>
+<section class="section" id="example">
+  <div class="marker" aria-hidden="true"><span>04</span>商法则的应用</div>
+  <div class="section-body prose">
+    <h2>函数 $\frac{\sin x}{x}$ 的导数</h2>
+    <p>求 $y=\dfrac{\sin x}{x}$ 的导数。原分母是 <span class="punctuation-unit">$x$，</span>所以只在 $x\ne0$ 的范围内计算。分子的导数为 <span class="punctuation-unit">$\cos x$，</span>分母的导数为 <span class="punctuation-unit">$1$。</span></p>
+    <p>先用 $\cos x$ 乘原分母 <span class="punctuation-unit">$x$，</span>再减去原分子 $\sin x$ 乘 <span class="punctuation-unit">$1$，</span>最后除以原分母的平方，得到</p>
+    <div>$$y'=\frac{x\cos x-\sin x}{x^2},\qquad x\ne0.$$</div>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel">
+      <p>设 $f,g$ 在同一点 $x$ 处可导。乘积求导时，两个因子轮流求导，得到的两项相加。</p>
+      <dl class="i-rule-list">
+        <div class="i-rule i-rule-product"><dt>乘积</dt><dd>$$(fg)'=f'g+fg'$$</dd></div>
+        <div class="i-rule i-rule-quotient"><dt>商</dt>
+          <dd>$$\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$$<p>原分母 $g(x)\ne0$</p></dd>
+        </div>
+      </dl>
+      <p>商公式的分子有先后顺序。先用分子的导数乘原分母，再减去原分子乘分母的导数。整个差除以原分母的平方。</p>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="07_和差与常数倍的求导法则.html">← 上一篇 · 和差与常数倍的求导法则</a>
+  <a class="pager-home" href="../index.html#rules">I 篇目录</a>
+  <a class="pager-next" href="../I-05_简单复合函数的导数/09_简单复合函数与链式法则.html">下一篇 · 简单复合函数与链式法则 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

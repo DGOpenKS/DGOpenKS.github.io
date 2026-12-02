@@ -1,0 +1,119 @@
+/* Keep topic names together while the shared layout uses a 110px sidebar. */
+@media (min-width: 821px) and (max-width: 1023px) {
+  .h-article .section > .marker { padding-inline: .2rem; }
+}
+
+/* Coordinate diagrams use the same graph paper and line weights as the H lessons. */
+.i-plot .grid,
+.i-plot .axis,
+.i-plot .curve,
+.i-plot .secant,
+.i-plot .tangent {
+  fill: none;
+}
+.i-plot .grid { stroke: var(--grid); stroke-width: var(--h-grid-width); }
+.i-plot .axis { stroke: var(--muted); stroke-width: var(--h-axis-width); }
+.i-plot .curve { stroke: var(--blue); stroke-width: var(--h-curve-width); }
+.i-plot .secant { stroke: var(--purple-deep); stroke-width: var(--h-curve-width); stroke-dasharray: 6 5; }
+.i-plot .tangent { stroke: var(--green); stroke-width: var(--h-curve-width); }
+.i-plot .point,
+.i-plot .moving {
+  stroke: var(--paper);
+  stroke-width: 1.3px;
+}
+.i-plot .point { fill: var(--ink); }
+.i-plot .moving { fill: var(--purple-deep); }
+.i-plot .tick { fill: var(--muted); font: 14px var(--font-math); }
+.i-plot .label { fill: var(--ink); font: 16px var(--font-math); }
+
+.i-formula-table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: .96rem;
+}
+.i-formula-table th,
+.i-formula-table td {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.i-formula-table thead { color: var(--blue-deep); background: var(--blue-soft); }
+.i-formula-table thead th { white-space: nowrap; }
+.i-formula-table tbody th { font-weight: 500; }
+.i-increasing { color: var(--blue-deep); background: var(--blue-soft); }
+.i-decreasing { color: var(--purple-deep); background: var(--purple-soft); }
+
+.i-variation-table {
+  width: 100%;
+  margin-block: 1.15rem 0;
+  table-layout: fixed;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper);
+  scroll-margin-top: 6rem;
+}
+.i-variation-table :is(th, td) {
+  padding: .8rem .5rem;
+  text-align: center;
+  vertical-align: middle;
+}
+.i-variation-table tr > * + * { border-inline-start: 1px solid var(--line); }
+.i-variation-table tbody :is(th, td) { border-top: 1px solid var(--line); }
+.i-variation-table thead { background: var(--soft); color: var(--ink); }
+.i-variation-table th { font-weight: 600; }
+.i-variation-table tr > :first-child { width: 21%; text-align: start; padding-inline-start: clamp(.6rem, 2vw, 1.4rem); }
+.i-variation-table tr > :nth-child(3) { width: 22%; }
+.i-variation-table .trend-arrow { margin-inline-end: .35em; font-family: var(--font-math); }
+@media (max-width: 600px) {
+  .i-variation-table { font-size: .94rem; }
+  .i-variation-table :is(th, td) { padding: .6rem .15rem; }
+  .i-variation-table tr > :first-child { padding-inline-start: .4rem; }
+  .i-variation-table tr > :nth-child(3) { width: 25%; }
+  .i-variation-table .quantity-name,
+  .i-variation-table .trend-arrow { display: block; }
+  .i-variation-table .trend-arrow { margin: 0; line-height: 1; }
+}
+
+.i-rule-list {
+  display: grid;
+  gap: .5rem;
+  margin: 1.1rem 0;
+}
+.i-rule {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .85rem 1.1rem;
+  border-inline-start: 3px solid var(--rule-accent);
+  border-radius: var(--radius-sm);
+  background: var(--rule-bg);
+}
+.i-rule-sum { --rule-bg: var(--blue-soft); --rule-accent: var(--blue-deep); }
+.i-rule-difference { --rule-bg: var(--purple-soft); --rule-accent: var(--purple-deep); }
+.i-rule-product { --rule-bg: var(--amber-soft); --rule-accent: var(--amber-deep); }
+.i-rule-quotient { --rule-bg: var(--cyan-soft); --rule-accent: var(--cyan-deep); }
+.i-rule-multiple { --rule-bg: var(--soft); --rule-accent: var(--body); }
+.i-rule dt { color: var(--rule-accent); font-weight: 650; }
+.i-rule dd { min-width: 0; margin: 0; color: var(--ink); text-align: center; }
+.i-rule dd mjx-container[display="true"] { margin: .25rem 0 !important; }
+.i-rule dd p { margin: .5rem 0 0; font-size: .9em; }
+.summary-panel .i-rule-list { margin: .9rem 0; }
+.summary-panel .i-rule {
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  padding: .45rem .65rem;
+  border-radius: .2rem;
+}
+
+@media (max-width: 480px) {
+  .h-article .formula-card { padding-inline: 0; }
+  .h-article .formula-card mjx-container[display="true"] { margin-inline: 0 !important; }
+  .i-formula-table th,
+  .i-formula-table td { padding: .55rem .3rem; }
+  .i-rule { grid-template-columns: 1fr; padding: .65rem .55rem; }
+  .summary-panel .i-rule { grid-template-columns: 3.25em minmax(0, 1fr); column-gap: .45rem; }
+}

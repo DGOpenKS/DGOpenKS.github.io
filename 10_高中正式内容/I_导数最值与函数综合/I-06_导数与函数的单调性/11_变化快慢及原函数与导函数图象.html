@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对齐横坐标比较原函数与导函数，用正负读升降、用斜率绝对值读陡缓，分清导数能确定什么。">
+  <title>变化快慢及原函数与导函数图象 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .rate-figure { scroll-margin-top: 5rem; }
+    .rate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(.4rem, 1.6vw, 1rem); }
+    .rate-panel {
+      --plot-accent: var(--blue-deep);
+      --heading-bg: var(--blue-soft);
+      container-type: inline-size;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--h-plot-paper);
+    }
+    .rate-panel.rate-panel-derivative {
+      --plot-accent: var(--purple-deep);
+      --heading-bg: var(--purple-soft);
+    }
+    .rate-heading {
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      gap: .85rem;
+      min-height: 4rem;
+      padding: .55rem .85rem;
+      background: var(--heading-bg);
+      color: var(--plot-accent);
+    }
+    .rate-heading strong { color: var(--plot-accent); }
+    .rate-panel .h-plot { max-width: 22rem; border-radius: 0; }
+    .rate-panel .curve { stroke: var(--plot-accent); }
+    .rate-panel .sample { fill: var(--plot-accent); stroke: var(--paper); stroke-width: 1.25px; }
+    .rate-panel .axis-name { fill: var(--ink); font: italic 14px var(--font-math); }
+    .rate-panel .sample-guide { fill: none; stroke: var(--muted); stroke-width: 1px; stroke-dasharray: 2 3; }
+    .rate-panel .slope-note, .rate-panel .value-note { font: 13px var(--font-math); }
+    .rate-panel .slope-note { fill: var(--amber-deep); }
+    .rate-panel .value-note { fill: var(--plot-accent); }
+    @container (max-width: 15rem) {
+      .rate-heading { flex-direction: column; justify-content: center; align-items: start; gap: .15rem; min-height: 5.6rem; padding: .35rem .55rem; }
+    }
+    @container (max-width: 12rem) {
+      .rate-panel .i-plot .tick, .rate-panel .axis-name,
+      .rate-panel .slope-note, .rate-panel .value-note { font-size: 18px; }
+    }
+    @container (max-width: 9rem) {
+      .rate-panel .i-plot .tick, .rate-panel .axis-name,
+      .rate-panel .slope-note, .rate-panel .value-note { font-size: 20px; }
+    }
+    .h-figure .original-point { fill:var(--blue); stroke:var(--paper); stroke-width:1.25px; }
+    .h-figure .slope-height,.h-figure .slope-tangent { stroke:var(--amber); fill:none; stroke-width:2px; }
+    .h-figure .function-name { fill:var(--blue-deep); font:italic 16px var(--font-math); }
+    .shift-figure .h-plot { max-width:23rem; }
+    .shift-figure .shift-curve { fill:none; stroke:var(--purple-deep); stroke-width:var(--h-curve-width); stroke-dasharray:7 4; }
+    .shift-figure .shift-dot { fill:var(--purple-deep); stroke:var(--paper); stroke-width:1.25px; }
+    .shift-figure .shift-name { fill:var(--purple-deep); font:italic 16px var(--font-math); }
+    @media (max-width: 480px) {
+      .shift-figure .i-plot .tick { font-size: 16px; }
+    }
+
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#monotonicity">I 篇目录</a>
+  <a class="nav-link" href="10_导数符号与函数单调性.html">导数符号与单调性</a>
+  <a class="nav-link" href="11_变化快慢及原函数与导函数图象.html" aria-current="page">原函数与导函数图象</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数与函数的单调性 · 11</span>
+  <h1>变化快慢及原函数与导函数图象</h1>
+  <p class="lead">导函数的图象向下走，原函数的图象也向下走吗？沿着同一个横坐标看，导函数的高度给出的是原函数在那一点的切线斜率。斜率的正负给出变化方向，绝对值反映变化快慢。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="read">
+  <div class="marker" aria-hidden="true"><span>01</span>方向与快慢</div>
+  <div class="section-body prose">
+    <h2>同一横坐标上的高度和斜率</h2>
+    <p>在原函数 $y=f(x)$ 的图象上，一个点的纵坐标是函数值 <span class="punctuation-unit">$f(x)$。</span>换到导函数 $y=f'(x)$ 的图象，同一个横坐标处的纵坐标是 <span class="punctuation-unit">$f'(x)$，</span>也就是原函数在该点的切线斜率。</p>
+    <p>以 $f(x)=\ln x$ 为例。在 $x&gt;0$ 时，它的导数是 <span class="punctuation-unit">$f'(x)=\dfrac1x$。</span>两幅图都用圆点标出 <span class="punctuation-unit">$x=\tfrac12$，</span>用方点标出 <span class="punctuation-unit">$x=1$。</span>左图橙色切线的斜率 $k$，就是右图同一横坐标处的纵坐标。</p>
+    <figure class="h-figure rate-figure" id="log-graphs">
+      <div class="rate-grid">
+        <div class="rate-panel">
+          <div class="rate-heading" id="log-original-heading"><strong>原函数</strong><span>$f(x)=\ln x$</span></div>
+          <svg class="h-plot i-plot" viewBox="0 0 212 166" role="img" aria-labelledby="log-original-heading" aria-describedby="log-original-desc">
+            <desc id="log-original-desc">横坐标依次取零点五和一。左图为对数曲线，两条切线的斜率依次为二和一。</desc>
+            <!-- X = 31 + 124x, Y = 49 - 58y. -->
+            <path class="grid" d="M31 107H190"/>
+            <text class="tick" x="23" y="111" text-anchor="end">−1</text>
+            <path class="axis" d="M24 49H195m-5 -3 5 3 -5 3 M31 146V8m-3 5 3 -5 3 5"/>
+            <text class="tick" x="24" y="64" text-anchor="end">0</text>
+            <text class="axis-name" x="197" y="44">x</text>
+            <text class="axis-name" x="41" y="22">y</text>
+            <path class="sample-guide" d="M93 49V89.20"/>
+            <path class="axis" d="M93 49v4"/>
+            <text class="tick" x="93" y="41" text-anchor="middle">0.5</text>
+            <path class="axis" d="M155 49v4"/>
+            <text class="tick" x="155" y="72" text-anchor="middle">1</text>
+            <path class="curve" d="M55.52 143.00 L57.05 139.50 L58.57 136.20 L60.10 133.08 L61.62 130.12 L63.15 127.30 L64.67 124.61 L66.20 122.04 L67.72 119.58 L69.25 117.22 L70.77 114.95 L72.30 112.77 L73.82 110.67 L75.35 108.64 L76.87 106.68 L78.40 104.78 L79.92 102.94 L81.45 101.16 L82.97 99.44 L84.50 97.76 L86.02 96.13 L87.55 94.54 L89.07 93.00 L90.60 91.50 L92.12 90.03 L93.65 88.60 L95.17 87.21 L96.70 85.84 L98.22 84.51 L99.75 83.21 L101.27 81.94 L102.80 80.69 L104.32 79.47 L105.85 78.28 L107.37 77.11 L108.90 75.96 L110.42 74.84 L111.95 73.74 L113.47 72.65 L115.00 71.59 L116.52 70.55 L118.05 69.52 L119.57 68.52 L121.10 67.53 L122.62 66.55 L124.15 65.59 L125.67 64.65 L127.20 63.73 L128.72 62.81 L130.25 61.92 L131.77 61.03 L133.30 60.16 L134.82 59.30 L136.35 58.46 L137.87 57.62 L139.40 56.80 L140.92 55.99 L142.45 55.19 L143.97 54.40 L145.50 53.63 L147.02 52.86 L148.55 52.10 L150.07 51.35 L151.60 50.61 L153.12 49.89 L154.65 49.17 L156.17 48.46 L157.70 47.75 L159.22 47.06 L160.75 46.37 L162.27 45.70 L163.80 45.03 L165.32 44.36 L166.85 43.71 L168.37 43.06 L169.90 42.42 L171.42 41.79 L172.95 41.16 L174.47 40.54 L176.00 39.93 L177.52 39.32 L179.05 38.72 L180.57 38.13 L182.10 37.54 L183.62 36.96 L185.15 36.38 L186.67 35.81 L188.20 35.24 L189.72 34.68"/>
+            <path class="slope-tangent" d="M68.20 112.40L117.80 66.00"/>
+            <text class="slope-note" x="62" y="91" text-anchor="middle"><tspan font-style="italic">k</tspan>=2</text>
+            <circle class="sample" cx="93" cy="89.20" r="3.5"/>
+            <path class="slope-tangent" d="M131.44 60.02L178.56 37.98"/>
+            <text class="slope-note" x="149" y="28" text-anchor="middle"><tspan font-style="italic">k</tspan>=1</text>
+            <rect class="sample" x="151.80" y="45.80" width="6.4" height="6.4"/>
+          </svg>
+        </div>
+        <div class="rate-panel rate-panel-derivative">
+          <div class="rate-heading" id="log-rate-heading"><strong>导函数</strong><span>$f'(x)=\dfrac{1}{x}$</span></div>
+          <svg class="h-plot i-plot" viewBox="0 0 212 166" role="img" aria-labelledby="log-rate-heading" aria-describedby="log-rate-desc">
+            <desc id="log-rate-desc">横坐标依次取零点五和一。右图两点的纵坐标依次为二和一。</desc>
+            <!-- X = 31 + 124x, Y = 139 - 26y. -->
+            <path class="grid" d="M31 113H190"/>
+            <path class="grid" d="M31 87H190"/>
+            <text class="tick" x="23" y="91" text-anchor="end">2</text>
+            <path class="grid" d="M31 61H190"/>
+            <path class="grid" d="M31 35H190"/>
+            <text class="tick" x="23" y="39" text-anchor="end">4</text>
+            <path class="axis" d="M24 139H195m-5 -3 5 3 -5 3 M31 146V8m-3 5 3 -5 3 5"/>
+            <text class="tick" x="24" y="154" text-anchor="end">0</text>
+            <text class="axis-name" x="197" y="134">x</text>
+            <text class="axis-name" x="41" y="22">y</text>
+            <path class="slope-height" d="M93 139V87.00"/>
+            <path class="axis" d="M93 139v4"/>
+            <text class="tick" x="93" y="157" text-anchor="middle">0.5</text>
+            <path class="slope-height" d="M155 139V113.00"/>
+            <path class="axis" d="M155 139v4"/>
+            <text class="tick" x="155" y="157" text-anchor="middle">1</text>
+            <path class="curve" d="M57.04 15.19 L58.55 21.97 L60.06 28.04 L61.56 33.51 L63.07 38.47 L64.58 42.99 L66.09 47.11 L67.59 50.90 L69.10 54.38 L70.61 57.61 L72.12 60.59 L73.62 63.36 L75.13 65.95 L76.64 68.36 L78.15 70.62 L79.66 72.74 L81.16 74.73 L82.67 76.61 L84.18 78.37 L85.69 80.05 L87.19 81.63 L88.70 83.13 L90.21 84.55 L91.72 85.90 L93.23 87.19 L94.73 88.41 L96.24 89.58 L97.75 90.70 L99.26 91.77 L100.76 92.79 L102.27 93.76 L103.78 94.70 L105.29 95.60 L106.80 96.46 L108.30 97.29 L109.81 98.09 L111.32 98.86 L112.83 99.60 L114.33 100.31 L115.84 101.00 L117.35 101.66 L118.86 102.30 L120.36 102.92 L121.87 103.52 L123.38 104.10 L124.89 104.66 L126.40 105.20 L127.90 105.73 L129.41 106.24 L130.92 106.73 L132.43 107.21 L133.93 107.68 L135.44 108.13 L136.95 108.57 L138.46 109.00 L139.97 109.41 L141.47 109.82 L142.98 110.21 L144.49 110.59 L146.00 110.96 L147.50 111.33 L149.01 111.68 L150.52 112.03 L152.03 112.36 L153.53 112.69 L155.04 113.01 L156.55 113.32 L158.06 113.63 L159.57 113.92 L161.07 114.21 L162.58 114.50 L164.09 114.78 L165.60 115.05 L167.10 115.31 L168.61 115.57 L170.12 115.83 L171.63 116.07 L173.13 116.32 L174.64 116.56 L176.15 116.79 L177.66 117.02 L179.17 117.24 L180.67 117.46 L182.18 117.67 L183.69 117.89 L185.20 118.09 L186.70 118.29 L188.21 118.49 L189.72 118.69"/>
+            <text class="value-note" x="104" y="78" text-anchor="start">2</text>
+            <circle class="sample" cx="93" cy="87.00" r="3.5"/>
+            <text class="value-note" x="166" y="104" text-anchor="start">1</text>
+            <rect class="sample" x="151.80" y="109.80" width="6.4" height="6.4"/>
+          </svg>
+        </div>
+      </div>
+      <figcaption>从 $x=\tfrac12$ 到 <span class="punctuation-unit">$x=1$，</span>右图的导数值由 $2$ 降到 <span class="punctuation-unit">$1$。</span>导数一直为正，所以左图的对数函数继续上升，但切线逐渐变缓。</figcaption>
+    </figure>
+    <p>在一个区间内，导函数图象始终位于横轴上方，原函数就递增。导函数图象始终位于横轴下方，原函数就递减。若导函数在一点取值为零，原函数在对应点的切线水平，增减方向是否改变还要看两侧的符号。</p>
+    <p>比较快慢时，读的是导函数图上的点<strong>到横轴的竖直距离</strong>，也就是 <span class="punctuation-unit">$|f'(x)|$。</span>在相同的坐标尺度下，距离越大，原函数在该点的切线越陡。图中两点对应的距离由 $2$ 减至 <span class="punctuation-unit">$1$，</span>对数函数仍然上升，但上升得慢了。若导数从 $-4$ 变到 $-1$ 且中途保持为负，原函数则一直下降，后一处的下降速度较慢。</p>
+  </div>
+</section>
+<section class="section" id="compare">
+  <div class="marker" aria-hidden="true"><span>02</span>函数对照</div>
+  <div class="section-body prose">
+    <h2>正半轴上，对数曲线渐缓，立方曲线渐陡</h2>
+    <p>换成立方函数 <span class="punctuation-unit">$g(x)=x^3$。</span>由幂函数的求导公式，<span class="punctuation-unit">$g'(x)=3x^2$。</span>当 $x&gt;0$ 时，导数也为正，但它随 $x$ 增大而增大。用相同的刻度比较这两个横坐标处的切线和导数值。</p>
+    <figure class="h-figure rate-figure" id="cube-graphs">
+      <div class="rate-grid">
+        <div class="rate-panel">
+          <div class="rate-heading" id="cube-original-heading"><strong>原函数</strong><span>$g(x)=x^3$</span></div>
+          <svg class="h-plot i-plot" viewBox="0 0 212 166" role="img" aria-labelledby="cube-original-heading" aria-describedby="cube-original-desc">
+            <desc id="cube-original-desc">横坐标依次取零点五和一。左图为立方曲线，两条切线的斜率依次为零点七五和三。</desc>
+            <!-- X = 31 + 124x, Y = 141 - 58y. -->
+            <path class="grid" d="M31 83H190"/>
+            <text class="tick" x="23" y="87" text-anchor="end">1</text>
+            <path class="grid" d="M31 25H190"/>
+            <text class="tick" x="23" y="29" text-anchor="end">2</text>
+            <path class="axis" d="M24 141H195m-5 -3 5 3 -5 3 M31 146V8m-3 5 3 -5 3 5"/>
+            <text class="tick" x="24" y="156" text-anchor="end">0</text>
+            <text class="axis-name" x="197" y="136">x</text>
+            <text class="axis-name" x="41" y="22">y</text>
+            <path class="sample-guide" d="M93 141V133.75"/>
+            <path class="axis" d="M93 141v4"/>
+            <text class="tick" x="93" y="159" text-anchor="middle">0.5</text>
+            <path class="sample-guide" d="M155 141V83.00"/>
+            <path class="axis" d="M155 141v4"/>
+            <text class="tick" x="155" y="159" text-anchor="middle">1</text>
+            <path class="curve" d="M34.10 141.00 L35.87 141.00 L37.64 140.99 L39.41 140.98 L41.17 140.97 L42.94 140.95 L44.71 140.92 L46.48 140.89 L48.25 140.84 L50.02 140.79 L51.78 140.73 L53.55 140.65 L55.32 140.56 L57.09 140.46 L58.86 140.34 L60.63 140.21 L62.39 140.06 L64.16 139.89 L65.93 139.70 L67.70 139.50 L69.47 139.27 L71.24 139.02 L73.01 138.75 L74.77 138.45 L76.54 138.13 L78.31 137.78 L80.08 137.40 L81.85 137.00 L83.62 136.57 L85.38 136.11 L87.15 135.61 L88.92 135.09 L90.69 134.53 L92.46 133.94 L94.23 133.31 L95.99 132.65 L97.76 131.95 L99.53 131.21 L101.30 130.43 L103.07 129.61 L104.84 128.75 L106.60 127.85 L108.37 126.91 L110.14 125.92 L111.91 124.89 L113.68 123.81 L115.45 122.68 L117.22 121.51 L118.98 120.28 L120.75 119.01 L122.52 117.68 L124.29 116.30 L126.06 114.87 L127.83 113.39 L129.59 111.84 L131.36 110.25 L133.13 108.59 L134.90 106.88 L136.67 105.11 L138.44 103.28 L140.20 101.38 L141.97 99.43 L143.74 97.41 L145.51 95.32 L147.28 93.17 L149.05 90.96 L150.82 88.68 L152.58 86.33 L154.35 83.90 L156.12 81.41 L157.89 78.85 L159.66 76.22 L161.43 73.51 L163.19 70.73 L164.96 67.87 L166.73 64.93 L168.50 61.92 L170.27 58.83 L172.04 55.66 L173.80 52.41 L175.57 49.08 L177.34 45.66 L179.11 42.16 L180.88 38.58 L182.65 34.91 L184.41 31.16 L186.18 27.32 L187.95 23.39 L189.72 19.37"/>
+            <path class="slope-tangent" d="M68.20 142.45L117.80 125.05"/>
+            <text class="slope-note" x="66" y="127" text-anchor="middle"><tspan font-style="italic">k</tspan>=0.75</text>
+            <circle class="sample" cx="93" cy="133.75" r="3.5"/>
+            <path class="slope-tangent" d="M131.44 116.06L178.56 49.94"/>
+            <text class="slope-note" x="136" y="72" text-anchor="middle"><tspan font-style="italic">k</tspan>=3</text>
+            <rect class="sample" x="151.80" y="79.80" width="6.4" height="6.4"/>
+          </svg>
+        </div>
+        <div class="rate-panel rate-panel-derivative">
+          <div class="rate-heading" id="cube-rate-heading"><strong>导函数</strong><span>$g'(x)=3x^2$</span></div>
+          <svg class="h-plot i-plot" viewBox="0 0 212 166" role="img" aria-labelledby="cube-rate-heading" aria-describedby="cube-rate-desc">
+            <desc id="cube-rate-desc">横坐标依次取零点五和一。右图两点的纵坐标依次为零点七五和三。</desc>
+            <!-- X = 31 + 124x, Y = 139 - 26y. -->
+            <path class="grid" d="M31 113H190"/>
+            <path class="grid" d="M31 87H190"/>
+            <text class="tick" x="23" y="91" text-anchor="end">2</text>
+            <path class="grid" d="M31 61H190"/>
+            <path class="grid" d="M31 35H190"/>
+            <text class="tick" x="23" y="39" text-anchor="end">4</text>
+            <path class="axis" d="M24 139H195m-5 -3 5 3 -5 3 M31 146V8m-3 5 3 -5 3 5"/>
+            <text class="tick" x="24" y="154" text-anchor="end">0</text>
+            <text class="axis-name" x="197" y="134">x</text>
+            <text class="axis-name" x="41" y="22">y</text>
+            <path class="slope-height" d="M93 139V119.50"/>
+            <path class="axis" d="M93 139v4"/>
+            <text class="tick" x="93" y="157" text-anchor="middle">0.5</text>
+            <path class="slope-height" d="M155 139V61.00"/>
+            <path class="axis" d="M155 139v4"/>
+            <text class="tick" x="155" y="157" text-anchor="middle">1</text>
+            <path class="curve" d="M34.10 138.95 L35.87 138.88 L37.64 138.78 L39.41 138.64 L41.17 138.47 L42.94 138.28 L44.71 138.05 L46.48 137.78 L48.25 137.49 L50.02 137.17 L51.78 136.81 L53.55 136.42 L55.32 136.00 L57.09 135.55 L58.86 135.06 L60.63 134.55 L62.39 134.00 L64.16 133.42 L65.93 132.81 L67.70 132.17 L69.47 131.49 L71.24 130.79 L73.01 130.05 L74.77 129.28 L76.54 128.48 L78.31 127.65 L80.08 126.78 L81.85 125.88 L83.62 124.96 L85.38 124.00 L87.15 123.00 L88.92 121.98 L90.69 120.93 L92.46 119.84 L94.23 118.72 L95.99 117.57 L97.76 116.39 L99.53 115.18 L101.30 113.93 L103.07 112.65 L104.84 111.34 L106.60 110.00 L108.37 108.63 L110.14 107.23 L111.91 105.79 L113.68 104.32 L115.45 102.82 L117.22 101.29 L118.98 99.73 L120.75 98.14 L122.52 96.51 L124.29 94.85 L126.06 93.16 L127.83 91.44 L129.59 89.69 L131.36 87.90 L133.13 86.09 L134.90 84.24 L136.67 82.36 L138.44 80.45 L140.20 78.50 L141.97 76.53 L143.74 74.52 L145.51 72.48 L147.28 70.41 L149.05 68.31 L150.82 66.18 L152.58 64.01 L154.35 61.81 L156.12 59.58 L157.89 57.32 L159.66 55.03 L161.43 52.71 L163.19 50.35 L164.96 47.96 L166.73 45.54 L168.50 43.09 L170.27 40.61 L172.04 38.10 L173.80 35.55 L175.57 32.97 L177.34 30.36 L179.11 27.72 L180.88 25.05 L182.65 22.34 L184.41 19.61 L186.18 16.84 L187.95 14.04 L189.72 11.20"/>
+            <text class="value-note" x="89" y="106.5" text-anchor="end">0.75</text>
+            <circle class="sample" cx="93" cy="119.50" r="3.5"/>
+            <text class="value-note" x="151" y="48" text-anchor="end">3</text>
+            <rect class="sample" x="151.80" y="57.80" width="6.4" height="6.4"/>
+          </svg>
+        </div>
+      </div>
+      <figcaption>同样从 $x=\tfrac12$ 看到 <span class="punctuation-unit">$x=1$。</span>右图两点的高度从 $\tfrac34$ 增至 <span class="punctuation-unit">$3$，</span>对应左图由缓变陡的切线。</figcaption>
+    </figure>
+    <p>对数函数和立方函数在正半轴上都递增。前者的导数 $\dfrac1x$ 越来越接近 <span class="punctuation-unit">$0$，</span>后者的导数 $3x^2$ 越来越大，因此对数曲线越来越平缓，立方曲线越来越陡。判断原函数的增减，要看导函数在横轴的哪一侧。</p>
+  </div>
+</section>
+<section class="section" id="position">
+  <div class="marker" aria-hidden="true"><span>03</span>竖直位置</div>
+  <div class="section-body prose">
+    <h2>相同的导函数可以对应不同的高度</h2>
+    <p>如果把函数 $F(x)$ 的每个值都加上同一个常数 <span class="punctuation-unit">$C$，</span>图象整体上下平移。常数的导数为零，因此两条曲线在相同横坐标处的切线斜率都相等：</p>
+    <div class="formula-card">$$[F(x)+C]'=F'(x).$$</div>
+    <p>例如，给 $\ln x$ 加上 <span class="punctuation-unit">$1$，</span>每个点都比原来高一个单位。在 $x=1$ 处，两条曲线的高度分别为 $0$ 和 <span class="punctuation-unit">$1$，</span>导数值却同为 <span class="punctuation-unit">$1$。</span></p>
+    <figure class="h-figure shift-figure">
+    <svg class="h-plot i-plot" viewBox="0 0 322 188" role="img" aria-labelledby="vertical-shift-title vertical-shift-desc">
+      <title id="vertical-shift-title">上下平移一个单位的两条对数曲线</title>
+      <desc id="vertical-shift-desc">两条曲线分别为自然对数函数和它加一后的函数，在横坐标一处，两个函数值分别为零、一，两条曲线的切线斜率相同。</desc>
+      <path class="grid" d="M107.5 27V169 M159 27V169 M210.5 27V169 M262 27V169 M51 71H291 M51 155H291"/>
+      <path class="axis" d="M39 113H303m-6 -3 6 3 -6 3 M56 173V17m-3 6 3 -6 3 6 M107.5 113v4 M159 113v4 M210.5 113v4 M262 113v4"/>
+      <text class="tick" x="107.5" y="134" text-anchor="middle">0.5</text>
+      <text class="tick" x="159" y="134" text-anchor="middle">1</text>
+      <text class="tick" x="210.5" y="134" text-anchor="middle">1.5</text>
+      <text class="tick" x="262" y="134" text-anchor="middle">2</text>
+      <text class="tick" x="44" y="132" text-anchor="middle">0</text>
+      <text class="tick" x="46" y="76" text-anchor="end">1</text>
+      <text class="tick" x="46" y="160" text-anchor="end">−1</text>
+      <text class="label" x="309" y="115" text-anchor="middle">x</text>
+      <text class="label" x="68" y="19" text-anchor="middle">y</text>
+      <path class="curve" d="M80.72 172.94 L83.6 168.32 L86.47 164.15 L89.35 160.37 L92.22 156.89 L95.1 153.68 L97.97 150.7 L100.85 147.92 L103.72 145.31 L106.6 142.85 L109.47 140.53 L112.35 138.33 L115.22 136.24 L118.1 134.25 L120.98 132.35 L123.85 130.53 L126.73 128.79 L129.6 127.11 L132.48 125.5 L135.35 123.95 L138.23 122.46 L141.1 121.02 L143.98 119.62 L146.85 118.27 L149.73 116.96 L152.61 115.69 L155.48 114.46 L158.36 113.26 L161.23 112.1 L164.11 110.97 L166.98 109.86 L169.86 108.79 L172.73 107.74 L175.61 106.72 L178.48 105.72 L181.36 104.75 L184.23 103.8 L187.11 102.86 L189.99 101.95 L192.86 101.06 L195.74 100.19 L198.61 99.33 L201.49 98.49 L204.36 97.67 L207.24 96.87 L210.11 96.08 L212.99 95.3 L215.86 94.54 L218.74 93.79 L221.62 93.05 L224.49 92.33 L227.37 91.62 L230.24 90.92 L233.12 90.23 L235.99 89.56 L238.87 88.89 L241.74 88.24 L244.62 87.59 L247.49 86.95 L250.37 86.33 L253.24 85.71 L256.12 85.1 L259 84.5 L261.87 83.91 L264.75 83.33 L267.62 82.76 L270.5 82.19 L273.37 81.63 L276.25 81.08 L279.12 80.53 L282 80 L284.87 79.47 L287.75 78.94"/>
+      <path class="shift-curve" d="M80.72 130.94 L83.6 126.32 L86.47 122.15 L89.35 118.37 L92.22 114.89 L95.1 111.68 L97.97 108.7 L100.85 105.92 L103.72 103.31 L106.6 100.85 L109.47 98.53 L112.35 96.33 L115.22 94.24 L118.1 92.25 L120.98 90.35 L123.85 88.53 L126.73 86.79 L129.6 85.11 L132.48 83.5 L135.35 81.95 L138.23 80.46 L141.1 79.02 L143.98 77.62 L146.85 76.27 L149.73 74.96 L152.61 73.69 L155.48 72.46 L158.36 71.26 L161.23 70.1 L164.11 68.97 L166.98 67.86 L169.86 66.79 L172.73 65.74 L175.61 64.72 L178.48 63.72 L181.36 62.75 L184.23 61.8 L187.11 60.86 L189.99 59.95 L192.86 59.06 L195.74 58.19 L198.61 57.33 L201.49 56.49 L204.36 55.67 L207.24 54.87 L210.11 54.08 L212.99 53.3 L215.86 52.54 L218.74 51.79 L221.62 51.05 L224.49 50.33 L227.37 49.62 L230.24 48.92 L233.12 48.23 L235.99 47.56 L238.87 46.89 L241.74 46.24 L244.62 45.59 L247.49 44.95 L250.37 44.33 L253.24 43.71 L256.12 43.1 L259 42.5 L261.87 41.91 L264.75 41.33 L267.62 40.76 L270.5 40.19 L273.37 39.63 L276.25 39.08 L279.12 38.53 L282 38 L284.87 37.47 L287.75 36.94"/>
+      <path class="slope-height" d="M159 113V71"/>
+      <circle class="original-point" cx="159" cy="113" r="4"/>
+      <circle class="shift-dot" cx="159" cy="71" r="4"/>
+      <text class="shift-name" x="255" y="32" text-anchor="end">ln x + 1</text>
+      <text class="function-name" x="287" y="103" text-anchor="end">ln x</text>
+    </svg>
+    <figcaption>实线是 <span class="punctuation-unit">$y=\ln x$，</span>虚线是 <span class="punctuation-unit">$y=\ln x+1$。</span>图中竖直线段连接同一横坐标处的两个点，高度相差 <span class="punctuation-unit">$1$。</span></figcaption>
+    </figure>
+    <p>在同一个区间内，若两个函数处处可导且导数相同，它们的差的导数就恒为零，因此两者相差一个常数。只要再知道其中一点的函数值，就能确定原函数图象在整个区间内的竖直位置。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>对准同一个横坐标，导函数图象的纵坐标就是原函数在该点的切线斜率。导数的正负给出变化方向，在相同坐标尺度下，绝对值越大，切线越陡。遇到导数零点，要看两侧符号才能判断升降方向是否改变。在同一个区间内，导函数和其中一点的函数值共同确定原函数图象的竖直位置。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="10_导数符号与函数单调性.html">← 上一篇 · 导数符号与函数单调性</a>
+  <a class="pager-home" href="../index.html#monotonicity">I 篇目录</a>
+  <a class="pager-next" href="../I-07_函数的极值与最大（小）值/12_极值与极值点.html">下一篇 · 极值与极值点 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

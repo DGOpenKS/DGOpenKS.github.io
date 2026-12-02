@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从导数定义出发，比较常数函数、恒等函数和平方函数的差商，理解平方函数的导数为什么是 2x。">
+  <title>由定义求基本函数的导数 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#basic">I 篇目录</a>
+  <a class="nav-link" href="05_由定义求基本函数的导数.html" aria-current="page">由定义求导</a>
+  <a class="nav-link" href="06_基本导数公式及其条件.html">基本导数公式</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 基本初等函数的导数 · 05</span>
+  <h1>由定义求<wbr>基本函数的导数</h1>
+  <p class="lead">平方函数在 $x=1$ 处的切线斜率是 2。换到其他点，斜率又是多少？从常数函数和恒等函数算起，再来看平方函数，就能看到同一个导数定义怎样给出三个不同的结果。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="definition">
+  <div class="marker" aria-hidden="true"><span>01</span>导数的定义</div>
+  <div class="section-body prose">
+    <h2>固定起点，写出差商</h2>
+    <p>任选一个起点 $x$ 并固定它。让输入从 $x$ 变为 <span class="punctuation-unit">$x+\Delta x$，</span>这两个取值都在定义域内，且 <span class="punctuation-unit">$\Delta x\ne0$。</span>函数值的改变量是 <span class="punctuation-unit">$\Delta y=f(x+\Delta x)-f(x)$。</span>用它除以 $\Delta x$ 得到差商，再按定义求极限：</p>
+    <div class="formula-card">$$f'(x)=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}.$$</div>
+    <p>取极限时，趋近于零的是 <span class="punctuation-unit">$\Delta x$。</span>起点 $x$ 始终固定，所以最后的结果可以含有 <span class="punctuation-unit">$x$。</span>下面三个函数都在全体实数上有定义。</p>
+  </div>
+</section>
+<section class="section" id="simple">
+  <div class="marker" aria-hidden="true"><span>02</span>常数与恒等函数</div>
+  <div class="section-body prose">
+    <h2>常数函数与恒等函数的差商</h2>
+    <p>先看常数函数 <span class="punctuation-unit">$f(x)=c$。</span>输入变了，前后两个函数值却始终都是 <span class="punctuation-unit">$c$。</span>函数值的改变量为零，而分母非零，所以</p>
+    <div class="formula-card">$$\frac{\Delta y}{\Delta x}=\frac{c-c}{\Delta x}=0.$$</div>
+    <p>差商对每个非零增量都是 0，它的极限也是 0。因此常数函数在每一点都满足 <span class="punctuation-unit">$f'(x)=0$。</span></p>
+    <p>再看恒等函数 <span class="punctuation-unit">$f(x)=x$。</span>输入从 $x$ 变到 $x+\Delta x$ 时，函数值也从 $x$ 变到 <span class="punctuation-unit">$x+\Delta x$。</span>这一次，函数值的改变量恰好等于输入的改变量：</p>
+    <div class="formula-card">$$\frac{\Delta y}{\Delta x}
+      =\frac{(x+\Delta x)-x}{\Delta x}
+      =\frac{\Delta x}{\Delta x}=1.$$</div>
+    <p>这里用到了 <span class="punctuation-unit">$\Delta x\ne0$。</span>无论增量取正还是取负，差商始终为 1，所以 <span class="punctuation-unit">$f'(x)=1$。</span></p>
+  </div>
+</section>
+<section class="section" id="square">
+  <div class="marker" aria-hidden="true"><span>03</span>平方函数</div>
+  <div class="section-body prose">
+    <h2>平方函数的导数为什么是 $2x$</h2>
+    <p>设 <span class="punctuation-unit">$f(x)=x^2$。</span>新的函数值是 <span class="punctuation-unit">$(x+\Delta x)^2$。</span>先展开平方，再减去原来的函数值 <span class="punctuation-unit">$x^2$，</span>两项 $x^2$ 抵消，得到</p>
+    <div class="formula-card">$$\begin{aligned}
+      \Delta y &amp;=(x+\Delta x)^2-x^2\\
+               &amp;=x^2+2x\Delta x+(\Delta x)^2-x^2\\
+               &amp;=2x\Delta x+(\Delta x)^2.
+    \end{aligned}$$</div>
+    <p>余下两项都含有因子 <span class="punctuation-unit">$\Delta x$。</span>提出这个因子就有 <span class="punctuation-unit">$\Delta y=\Delta x(2x+\Delta x)$。</span>因为计算差商时 $\Delta x$ 非零，可以约去它：</p>
+    <div class="formula-card">$$\frac{\Delta y}{\Delta x}
+      =\frac{\Delta x(2x+\Delta x)}{\Delta x}
+      =2x+\Delta x.$$</div>
+    <p>从 $x$ 的任意一侧取值，差商与 $2x$ 的差都恰好是 <span class="punctuation-unit">$\Delta x$。</span>当 $\Delta x\to0$ 时，这个差趋于零，便得到平方函数在任意实数 $x$ 处的导数</p>
+    <div class="formula-card">$$f'(x)=\lim_{\Delta x\to0}(2x+\Delta x)=2x.$$</div>
+    <p>例如固定 <span class="punctuation-unit">$x=1$，</span>差商就是 <span class="punctuation-unit">$2+\Delta x$。</span>下图的横轴表示增量 <span class="punctuation-unit">$\Delta x$，</span>纵轴表示相应的差商。沿直线从两侧靠近纵轴，就能看见为什么差商可以无限接近 2。</p>
+    <figure class="h-figure">
+      <svg class="h-plot i-plot" viewBox="0 0 322 253" role="img" aria-labelledby="quotient-title quotient-desc">
+        <title id="quotient-title">固定 x 等于 1 时，平方函数的差商随增量的变化</title>
+        <desc id="quotient-desc">横轴是增量，纵轴是差商。增量为负一时，差商为一。增量为一时，差商为三。在增量为零、纵坐标为二处画空心点。增量从负数或正数趋近于零时，差商都趋向二。</desc>
+        <path class="grid" d="M65 30V220 M112 30V220 M206 30V220 M253 30V220 M40 171H284 M40 124H284 M40 77H284 M40 30H284"/>
+        <path class="axis" d="M27 218H293m-6 -3 6 3 -6 3 M159 234V20m-3 6 3 -6 3 6 M65 218v4 M112 218v4 M206 218v4 M253 218v4 M155 171h4 M155 124h4 M155 77h4 M155 30h4"/>
+        <g class="tick" text-anchor="middle"><text x="65" y="239">−2</text><text x="112" y="239">−1</text><text x="206" y="239">1</text><text x="253" y="239">2</text></g>
+        <g class="tick" text-anchor="end"><text x="150" y="236">0</text><text x="150" y="176">1</text><text x="150" y="129">2</text><text x="150" y="82">3</text><text x="150" y="35">4</text></g>
+        <text class="label" x="167" y="19">差商</text><text class="label" x="288" y="210" font-style="italic">Δx</text>
+        <path class="curve" d="M51 232L266 17"/>
+        <g fill="var(--blue)" stroke="var(--paper)" stroke-width="1.2"><circle cx="112" cy="171" r="3.7"/><circle cx="206" cy="77" r="3.7"/></g>
+        <circle cx="159" cy="124" r="5" fill="var(--h-plot-paper)" stroke="var(--blue)" stroke-width="2"/>
+        <g fill="var(--blue-deep)" font-size="15"><text x="103" y="166" text-anchor="end">(−1, 1)</text><text x="216" y="90">(1, 3)</text></g>
+      </svg>
+      <figcaption>当 $\Delta x=0$ 时，原差商的分母为零，图上用空心点表示。空心点的纵坐标 2 正是两侧共同趋向的极限，所以 <span class="punctuation-unit">$f'(1)=2$。</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>由定义求导，先固定 $x$ 并算出函数值的改变量，再除以非零的 <span class="punctuation-unit">$\Delta x$。</span>若差商在 $\Delta x$ 从两侧趋近于零时有同一个有限极限，这个值就是 <span class="punctuation-unit">$f'(x)$。</span>常数函数、恒等函数和平方函数的差商分别是 $0$、$1$ 和 <span class="punctuation-unit">$2x+\Delta x$，</span>所得导数依次为 $0$、$1$ 和 <span class="punctuation-unit">$2x$。</span></p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../I-02_导数的概念及其几何意义/04_导函数.html">← 上一篇 · 导函数</a>
+  <a class="pager-home" href="../index.html#basic">I 篇目录</a>
+  <a class="pager-next" href="06_基本导数公式及其条件.html">下一篇 · 基本导数公式及其条件 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

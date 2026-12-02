@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对照常数、幂、三角、指数和对数函数的导数，分清每条公式适用的自变量范围、底数条件与角度单位。">
+  <title>基本导数公式及其条件 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#basic">I 篇目录</a>
+  <a class="nav-link" href="05_由定义求基本函数的导数.html">由定义求导</a>
+  <a class="nav-link" href="06_基本导数公式及其条件.html" aria-current="page">基本导数公式</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 基本初等函数的导数 · 06</span>
+  <h1>基本导数公式及其条件</h1>
+  <p class="lead">平方函数在所有实数处都可导，平方根函数在 $x=0$ 处却不能直接套用幂函数的求导公式。同样是幂函数，为什么求导的范围不同？选公式时，要一起看原函数的形式和所求的点。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="powers">
+  <div class="marker" aria-hidden="true"><span>01</span>常数与幂</div>
+  <div class="section-body prose">
+    <h2>幂函数的指数决定可用范围</h2>
+    <p>常数函数的输出始终相同，差商恒为 <span class="punctuation-unit">$0$。</span>因此，若 $c$ 是常数，就有 <span class="punctuation-unit">$(c)'=0$，</span>对所有实数 $x$ 成立。</p>
+    <p>对幂函数 <span class="punctuation-unit">$x^\alpha$，</span>求导时把固定的指数 $\alpha$ 乘在前面，再把指数减去 <span class="punctuation-unit">$1$。</span>只要 <span class="punctuation-unit">$x&gt;0$，</span>对任意实数 $\alpha$ 都有</p>
+    <div class="formula-card">$$(x^\alpha)'=\alpha x^{\alpha-1}.$$</div>
+    <p>当 $x$ 为零或负数时，要看具体指数。下面三个函数都可以写成幂的形式，它们的可导范围却各不相同。</p>
+    <table class="i-formula-table" aria-label="三种幂函数的导数和可导范围">
+      <thead><tr><th scope="col">原函数</th><th scope="col">导数</th><th scope="col">可导范围</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">$x^3$</th><td>$3x^2$</td><td>$x\in\mathbb R$</td></tr>
+        <tr><th scope="row">$x^{-1}$</th><td>$-x^{-2}$</td><td>$x\ne0$</td></tr>
+        <tr><th scope="row">$\sqrt{x}$</th><td>$\dfrac{1}{2\sqrt{x}}$</td><td>$x&gt;0$</td></tr>
+      </tbody>
+    </table>
+    <p>第一行的三次函数在 $x=0$ 和 $x&lt;0$ 时都能求导。第二行的倒数函数在 $x=0$ 处没有定义。第三行的平方根函数在 $x=0$ 处有值，但自变量只能从右侧靠近 <span class="punctuation-unit">$0$，</span>表中的导数公式只对 $x&gt;0$ 成立。</p>
+    <p>当 $x\ne0$ 时，<span class="punctuation-unit">$x^0=1$，</span>导数为 <span class="punctuation-unit">$0$。</span>在 $x=0$ 处，$0^0$ 和求导公式右侧的 $0\cdot x^{-1}$ 都没有定义。若另取定义在全体实数上的常数函数 <span class="punctuation-unit">$f(x)=1$，</span>它在 $x=0$ 处也可导，导数为 <span class="punctuation-unit">$0$。</span></p>
+  </div>
+</section>
+<section class="section" id="trig">
+  <div class="marker" aria-hidden="true"><span>02</span>三角函数</div>
+  <div class="section-body prose">
+    <h2>三角函数的自变量用弧度表示</h2>
+    <p>当 $x$ 是用弧度表示的角时，正弦和余弦在全体实数上可导。两条公式中，余弦求导会多出一个负号。正切只在原函数有定义的点可导。</p>
+    <table class="i-formula-table" aria-label="弧度制下三角函数的导数">
+      <thead><tr><th scope="col">原函数</th><th scope="col">导数</th><th scope="col">可导范围</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">$\sin x$</th><td>$\cos x$</td><td>$x\in\mathbb R$</td></tr>
+        <tr><th scope="row">$\cos x$</th><td>$-\sin x$</td><td>$x\in\mathbb R$</td></tr>
+        <tr><th scope="row">$\tan x$</th><td>$\dfrac{1}{\cos^2 x}$</td><td>$\cos x\ne0$</td></tr>
+      </tbody>
+    </table>
+    <p>第三行要求 <span class="punctuation-unit">$\cos x\ne0$，</span>所以要排除所有形如 $x=\dfrac{\pi}{2}+k\pi$ 的点，其中 <span class="punctuation-unit">$k\in\mathbb Z$。</span>在这些点上，正切本身就没有定义。</p>
+    <p>还要认清自变量的位置。表中第一行的输入是 <span class="punctuation-unit">$x$。</span>遇到 $\sin(2x)$ 时，正弦的输入已经变成 <span class="punctuation-unit">$2x$，</span>求导还要考虑这层变化。</p>
+  </div>
+</section>
+<section class="section" id="exp-log">
+  <div class="marker" aria-hidden="true"><span>03</span>指数与对数</div>
+  <div class="section-body prose">
+    <h2>指数函数与对数函数的底数和定义域</h2>
+    <p>在 $a^x$ 和 $\log_a x$ 中，底数 $a$ 是常数，且 <span class="punctuation-unit">$a&gt;0$、</span><span class="punctuation-unit">$a\ne1$。</span>指数函数允许 $x$ 取任意实数。对于对数函数，真数 $x$ 还必须为正。</p>
+    <table class="i-formula-table" aria-label="指数函数和对数函数的导数">
+      <thead><tr><th scope="col">原函数</th><th scope="col">导数</th><th scope="col">可导范围</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">$a^x$</th><td>$a^x\ln a$</td><td>$x\in\mathbb R$</td></tr>
+        <tr><th scope="row">$e^x$</th><td>$e^x$</td><td>$x\in\mathbb R$</td></tr>
+        <tr><th scope="row">$\log_a x$</th><td>$\dfrac{1}{x\ln a}$</td><td>$x&gt;0$</td></tr>
+        <tr><th scope="row">$\ln x$</th><td>$\dfrac{1}{x}$</td><td>$x&gt;0$</td></tr>
+      </tbody>
+    </table>
+    <p>同一个因子 $\ln a$ 在两个公式里的位置不同。求 $a^x$ 的导数要乘以 <span class="punctuation-unit">$\ln a$，</span>求 $\log_a x$ 的导数时 $\ln a$ 在分母中。底数取 $e$ 时，<span class="punctuation-unit">$\ln e=1$，</span>于是得到表中的两个简式。</p>
+    <p>底数取 $1$ 时，$1^x$ 恒等于 <span class="punctuation-unit">$1$，</span>可直接按常数函数求导。对数则不能以 $1$ 为底，它的求导公式中也会出现分母为零的问题。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>04</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>用基本公式求导，先对照原函数的形式，再检查所求的点。幂函数的可导范围随指数而变。三角函数要用弧度，正切还要满足 <span class="punctuation-unit">$\cos x\ne0$。</span>指数和对数函数要检查底数，对数还要求真数为正。如果原式含有四则运算或复合结构，还需使用相应的求导法则。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="05_由定义求基本函数的导数.html">← 上一篇 · 由定义求基本函数的导数</a>
+  <a class="pager-home" href="../index.html#basic">I 篇目录</a>
+  <a class="pager-next" href="../I-04_导数的四则运算法则/07_和差与常数倍的求导法则.html">下一篇 · 和差与常数倍的求导法则 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

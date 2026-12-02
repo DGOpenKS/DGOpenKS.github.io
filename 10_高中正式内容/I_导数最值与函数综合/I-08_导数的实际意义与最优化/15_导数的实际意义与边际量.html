@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从实际量的单位、方向和变化快慢读懂导数，用边际成本估计一次小幅扩建的成本增量，再用总成本模型核对。">
+  <title>导数的实际意义与边际量 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <style>
+    .increment-rule { --rule-bg: var(--blue-soft); --rule-accent: var(--blue-deep); }
+    .cost-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: .85rem;
+      margin: 1.2rem 0;
+    }
+    .cost-method {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(.85rem, 2vw, 1.3rem);
+      border: 1px solid var(--method-line);
+      border-radius: var(--radius-sm);
+      background: var(--method-bg);
+    }
+    .cost-estimate { --method-bg: var(--blue-soft); --method-line: var(--blue-line); --method-ink: var(--blue-deep); }
+    .cost-difference { --method-bg: var(--cyan-soft); --method-line: var(--cyan-line); --method-ink: var(--cyan-deep); }
+    .cost-method h3 { margin: 0; color: var(--method-ink); font-size: 1.08rem; }
+    .cost-method p { margin: .5rem 0 0; }
+    .cost-method > div { display: grid; align-content: center; flex: 1; }
+    .cost-method .amount {
+      margin-top: 0;
+      padding-top: .65rem;
+      border-top: 1px solid var(--method-line);
+      color: var(--method-ink);
+      font-weight: 650;
+    }
+  </style>
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#applications">I 篇目录</a>
+  <a class="nav-link" href="15_导数的实际意义与边际量.html" aria-current="page">边际量</a>
+  <a class="nav-link" href="16_简单最优化模型.html">最优化模型</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 导数的实际意义与最优化 · 15</span>
+  <h1>导数的实际意义与边际量</h1>
+  <p class="lead">建筑面积从 $100$ 平方米增至 $101$ 平方米，成本大约要增加多少？知道成本在 $100$ 平方米处的变化率，就能做一次估计。这个变化率的单位是什么？估计值和模型算出的增量相差多少？</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="increment">
+  <div class="marker" aria-hidden="true"><span>01</span>增量估计</div>
+  <div class="section-body prose">
+    <h2>从变化率估计改变量</h2>
+    <p>设 <span class="punctuation-unit">$y=f(x)$。</span>当自变量从 $x_0$ 变到 $x_0+\Delta x$ 时，终点函数值减去起点函数值，得到这一步的实际改变量</p>
+    <div>$$\Delta y=f(x_0+\Delta x)-f(x_0).$$</div>
+    <p>只要 <span class="punctuation-unit">$\Delta x\ne0$，</span>差商 $\dfrac{\Delta y}{\Delta x}$ 就表示这一步的平均变化率。若 $f$ 在 $x_0$ 处可导，当 $\Delta x$ 趋近于 $0$ 时，这个差商就趋近于 <span class="punctuation-unit">$f'(x_0)$。</span></p>
+    <p>平均变化率乘以 $\Delta x$ 恰好等于 <span class="punctuation-unit">$\Delta y$。</span>当 $\Delta x$ 足够小时，用起点的瞬时变化率代替平均变化率，就得到局部估计</p>
+    <dl class="i-rule-list"><div class="i-rule increment-rule">
+      <dt>增量估计</dt><dd>$$\Delta y\approx f'(x_0)\,\Delta x.$$</dd>
+    </div></dl>
+  </div>
+</section>
+<section class="section" id="meaning">
+  <div class="marker" aria-hidden="true"><span>02</span>方向与快慢</div>
+  <div class="section-body prose">
+    <h2>导数的符号、绝对值与单位</h2>
+    <p>从 $x_0$ 向增大的方向走足够小的一步，若 <span class="punctuation-unit">$f'(x_0)&gt;0$，</span>函数值比起点高。若 <span class="punctuation-unit">$f'(x_0)&lt;0$，</span>函数值比起点低。若 <span class="punctuation-unit">$f'(x_0)=0$，</span>只能读出这一点的瞬时变化率为零。判断附近的增减或极值，还需要附近的信息。</p>
+    <p>在同一情境、同一单位下，导数的绝对值越大，瞬时变化越快。例如导数分别为 $-5$ 和 $2$ 时，前者减少得快，后者增加得慢。</p>
+    <p>导数沿用差商的单位，即<strong>因变量单位除以自变量单位</strong>。例如，功对时间的导数是瞬时功率。功以焦耳计、时间以秒计，功率就以焦耳每秒计，也就是瓦特。若记录的是累计降雨量，毫米除以分钟得到毫米每分钟，表示瞬时降雨强度。</p>
+  </div>
+</section>
+<section class="section" id="marginal">
+  <div class="marker" aria-hidden="true"><span>03</span>边际成本</div>
+  <div class="section-body prose">
+    <h2>成本对面积的导数</h2>
+    <p>设建筑面积为 $x$ 平方米，总成本为 $C(x)$ 万元。总成本对规模的导数叫作<strong>边际成本</strong>。在这个模型里，$C'(x)$ 表示面积为 $x$ 平方米时，成本随面积增加的瞬时变化率，单位是万元每平方米。</p>
+    <p>建筑成本模型给出总成本与面积的关系，其中 <span class="punctuation-unit">$x&gt;0$。</span></p>
+    <div>$$C(x)=\frac{x}{10}+\frac{\sqrt{x}}{10}+0.3.$$</div>
+    <p>逐项求导。一次项的导数为 <span class="punctuation-unit">$\dfrac1{10}$，</span>根式项中的 $\sqrt{x}$ 求导得到 <span class="punctuation-unit">$\dfrac{1}{2\sqrt{x}}$，</span>还要乘上原来的系数 <span class="punctuation-unit">$\dfrac1{10}$。</span>常数项的导数为零，合起来得到</p>
+    <div>$$C'(x)=\frac{1}{10}+\frac{1}{20\sqrt{x}}.$$</div>
+    <p>在 $100$ 平方米处，<span class="punctuation-unit">$\sqrt{100}=10$。</span>代入导函数，得到此处的边际成本</p>
+    <div>$$C'(100)=\frac1{10}+\frac1{200}=0.105.$$</div>
+    <p>这里的边际成本是每平方米 $0.105$ 万元，换算后为<strong>每平方米 $1050$ 元</strong>。正号表示此时成本随面积的增加而上升。</p>
+  </div>
+</section>
+<section class="section" id="compare">
+  <div class="marker" aria-hidden="true"><span>04</span>成本估算</div>
+  <div class="section-body prose">
+    <h2>多建一平方米增加多少成本</h2>
+    <p>面积从 $100$ 平方米增至 $101$ 平方米，改变量是 $1$ 平方米。只要这一小段内的边际成本始终接近起点的变化率，就可以用起点的边际成本估计这笔增量。再用总成本模型计算一次，便能核对估计的精度。</p>
+    <div class="cost-comparison">
+      <div class="cost-method cost-estimate">
+        <h3>按边际成本估计</h3>
+        <p>把起点的变化率乘以增加的面积，所得金额以万元计。</p>
+        <div>$$\begin{aligned}
+          C'(100)\,\Delta x &amp;=0.105\times1\\
+                            &amp;=0.105.
+        \end{aligned}$$</div>
+        <p class="amount">估计增加 $1050$ 元</p>
+      </div>
+      <div class="cost-method cost-difference">
+        <h3>按总成本计算</h3>
+        <p>前后两次总成本相减，常数项相消，所得差额以万元计。</p>
+        <div>$$\begin{aligned}
+          &amp;C(101)-C(100)\\
+          &amp;=0.1+\frac{\sqrt{101}-10}{10}\\
+          &amp;\approx0.104988.
+        \end{aligned}$$</div>
+        <p class="amount">模型增量约为 $1049.88$ 元</p>
+      </div>
+    </div>
+    <p>这次估计比模型算出的增量高约 $0.12$ 元。若扩建的幅度较大，就要重新考察边际成本在这段范围内的变化。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>导数说明一个量对另一个量的瞬时变化率。符号给出方向，绝对值给出快慢，单位来自这两个量的单位之比。边际成本是总成本对规模的导数。在一小段范围内，若边际成本始终接近起点的 <span class="punctuation-unit">$C'(x_0)$，</span>乘以规模改变量 $\Delta x$ 就能估计总成本的增量。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="../I-07_函数的极值与最大（小）值/14_用导数描绘函数的大致图象.html">← 上一篇 · 用导数描绘函数的大致图象</a>
+  <a class="pager-home" href="../index.html#applications">I 篇目录</a>
+  <a class="pager-next" href="16_简单最优化模型.html">下一篇 · 简单最优化模型 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

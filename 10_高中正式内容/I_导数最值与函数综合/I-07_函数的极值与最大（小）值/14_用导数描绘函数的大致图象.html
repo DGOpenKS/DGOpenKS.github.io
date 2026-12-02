@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用导数、截距与端部趋势画出函数的大致图象，再用单调性和连续性判断一条水平线与曲线的交点个数。">
+  <title>用导数描绘函数的大致图象 | OpenKS</title>
+  <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../00_初高中衔接知识/assets/learning-page-system.css">
+  <link rel="stylesheet" href="../../H_平面解析几何/assets/h-module.css">
+  <link rel="stylesheet" href="../assets/i-module.css?v=eb38f7ec">
+  <script>window.MathJax = {startup: {input: ['tex']}, tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-article" id="top">
+<a class="skip-link" href="#content">跳到正文</a>
+<nav class="topbar module-article-nav" aria-label="I 篇阅读导航"><div class="topbar-inner">
+  <a class="brand" href="../../../index.html" aria-label="OpenKS 首页"><img src="../../../assets/brand/openks-lockup-a-primary.svg" width="2947" height="716" alt=""></a>
+  <a class="nav-link module-directory" href="../index.html#extrema">I 篇目录</a>
+  <a class="nav-link" href="12_极值与极值点.html">极值与极值点</a>
+  <a class="nav-link" href="13_闭区间最大值与最小值.html">闭区间最值</a>
+  <a class="nav-link" href="14_用导数描绘函数的大致图象.html" aria-current="page">用导数描图</a>
+</div></nav>
+<header class="hero">
+  <span class="eyebrow">I · 函数的极值与最大（小）值 · 14</span>
+  <h1>用导数描绘函数的<wbr>大致图象</h1>
+  <p class="lead">要画出 $y=(x+1)e^x$ 的大致图象，只知道它先降后升还不够。下降到哪里转弯？曲线在哪里穿过坐标轴？把这些位置与两端的走势合起来，就能画出有根据的草图。</p>
+</header>
+<main id="content" tabindex="-1">
+<section class="section" id="direction">
+  <div class="marker" aria-hidden="true"><span>01</span>升降</div>
+  <div class="section-body prose">
+    <h2>用导数确定升降区间</h2>
+    <p>画草图先看函数在哪些地方有定义。在定义域内，把导数为零或不存在的点列作分界候选，再检查各段的导数符号。若函数有对称性，也可以据此核对两侧的形状。</p>
+    <p>函数 $f(x)=(x+1)e^x$ 的定义域是全体实数。它是两个可导函数的乘积，求导时让两个因子轮流求导，再把两项相加。提出公因式 $e^x$ 得到</p>
+    <dl class="i-rule-list"><div class="i-rule i-rule-product">
+      <dt>乘积求导</dt><dd>$$\begin{aligned} f'(x)&amp;=e^x+(x+1)e^x\\ &amp;=(x+2)e^x.\end{aligned}$$</dd>
+    </div></dl>
+    <p>对每个实数 $x$ 都有 <span class="punctuation-unit">$e^x&gt;0$，</span>所以导数的符号由 $x+2$ 决定。唯一的导数零点 $x=-2$ 把实数轴分成两段。</p>
+    <table class="i-variation-table" id="sign-table" aria-label="导数在负二处的符号变化与原函数的升降">
+      <thead>
+        <tr><th scope="col">横坐标</th><th scope="col">$x&lt;-2$</th><th scope="col">$x=-2$</th><th scope="col">$x&gt;-2$</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span class="quantity-name">导数</span> $f'(x)$</th>
+          <td>$-$</td><td>$0$</td><td>$+$</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="quantity-name">原函数</span> $f(x)$</th>
+          <td class="i-decreasing"><span class="trend-arrow" aria-hidden="true">↘</span>严格递减</td>
+          <td>取最小值</td>
+          <td class="i-increasing"><span class="trend-arrow" aria-hidden="true">↗</span>严格递增</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="section" id="points">
+  <div class="marker" aria-hidden="true"><span>02</span>关键点</div>
+  <div class="section-body prose">
+    <h2>确定最低点和曲线与两轴的交点</h2>
+    <p>函数在 $x=-2$ 左侧一直下降，右侧一直上升，并且在这里连续，因此这里就是整条曲线的最低处。把 $-2$ 代回原函数，得到最低点 $M$ 的纵坐标</p>
+    <div>$$f(-2)=(-2+1)e^{-2}=-\frac{1}{e^2}.$$</div>
+    <p>求与横轴的交点，令 <span class="punctuation-unit">$(x+1)e^x=0$。</span>指数因子始终为正，所以只有 <span class="punctuation-unit">$x=-1$，</span>交点为 <span class="punctuation-unit">$A(-1,0)$。</span>求与纵轴的交点，令 <span class="punctuation-unit">$x=0$。</span>此时 <span class="punctuation-unit">$(0+1)e^0=1$，</span>得到 <span class="punctuation-unit">$B(0,1)$。</span></p>
+    <figure class="h-figure">
+      <svg class="h-plot i-plot" viewBox="0 0 338 227" role="img" aria-labelledby="shape-title shape-desc">
+        <title id="shape-title">函数 (x+1)eˣ 的最低点和两个坐标轴交点</title>
+        <desc id="shape-desc">曲线先下降，在横坐标负二处达到全局最低点 M，此后上升。经过 A（负一，零）穿过横轴，经过 B（零，一）穿过纵轴。</desc>
+        <!-- (x,y) maps to (273+52x, 172-122y). The curve samples y=(x+1)exp(x). -->
+        <path class="grid" d="M34 50H273 M34 111H273"/>
+        <path class="axis" d="M27 172H318m-6 -3 6 3 -6 3 M273 205V12m-3 6 3 -6 3 6 M273 111h4 M273 50h4"/>
+        <path class="axis" d="M65 172v4"/><text class="tick" text-anchor="middle" x="65" y="161">−4</text>
+        <path class="axis" d="M117 172v4"/><text class="tick" text-anchor="middle" x="117" y="161">−3</text>
+        <path class="axis" d="M169 172v4"/><text class="tick" text-anchor="middle" x="169" y="161">−2</text>
+        <path class="axis" d="M221 172v4"/><text class="tick" text-anchor="middle" x="221" y="161">−1</text>
+        <g class="tick"><text x="280" y="189">0</text><text x="282" y="115">0.5</text><text x="282" y="54">1</text></g>
+        <g class="label" font-style="italic"><text x="317" y="163">x</text><text x="261" y="16">y</text></g>
+        <path class="curve" d="M31.20 176.26 L33.96 176.42 L36.71 176.60 L39.47 176.77 L42.22 176.96 L44.98 177.15 L47.73 177.34 L50.49 177.54 L53.24 177.75 L56.00 177.96 L58.75 178.18 L61.51 178.41 L64.27 178.64 L67.02 178.88 L69.78 179.12 L72.53 179.37 L75.29 179.63 L78.04 179.89 L80.80 180.16 L83.55 180.44 L86.31 180.72 L89.06 181.01 L91.82 181.30 L94.57 181.59 L97.33 181.90 L100.09 182.20 L102.84 182.51 L105.60 182.83 L108.35 183.14 L111.11 183.46 L113.86 183.78 L116.62 184.10 L119.37 184.43 L122.13 184.75 L124.88 185.07 L127.64 185.38 L130.40 185.69 L133.15 186.00 L135.91 186.30 L138.66 186.59 L141.42 186.87 L144.17 187.13 L146.93 187.38 L149.68 187.62 L152.44 187.83 L155.19 188.02 L157.95 188.19 L160.70 188.32 L163.46 188.42 L166.22 188.49 L168.97 188.51 L171.73 188.49 L174.48 188.41 L177.24 188.28 L179.99 188.09 L182.75 187.82 L185.50 187.48 L188.26 187.06 L191.01 186.54 L193.77 185.92 L196.53 185.19 L199.28 184.35 L202.04 183.37 L204.79 182.24 L207.55 180.96 L210.30 179.52 L213.06 177.88 L215.81 176.05 L218.57 174.00 L221.32 171.72 L224.08 169.18 L226.83 166.37 L229.59 163.25 L232.35 159.82 L235.10 156.04 L237.86 151.88 L240.61 147.32 L243.37 142.32 L246.12 136.85 L248.88 130.87 L251.63 124.34 L254.39 117.23 L257.14 109.49 L259.90 101.06 L262.66 91.90 L265.41 81.95 L268.17 71.16 L270.92 59.46 L273.68 46.79 L276.43 33.07 L279.19 18.23"/>
+        <circle cx="169.00" cy="188.51" r="3.9" fill="var(--blue-deep)" stroke="var(--paper)" stroke-width="1.1"/><text x="162.00" y="211.51" fill="var(--blue-deep)" font-size="17" font-style="italic">M</text>
+        <circle cx="221.00" cy="172.00" r="3.9" fill="var(--blue-deep)" stroke="var(--paper)" stroke-width="1.1"/><text x="228.00" y="191.00" fill="var(--blue-deep)" font-size="17" font-style="italic">A</text>
+        <circle cx="273.00" cy="50.00" r="3.9" fill="var(--blue-deep)" stroke="var(--paper)" stroke-width="1.1"/><text x="255.00" y="44.00" fill="var(--blue-deep)" font-size="17" font-style="italic">B</text>
+      </svg>
+      <figcaption>从左往右，曲线降到最低点 <span class="punctuation-unit">$M\bigl(-2,-\dfrac1{e^2}\bigr)$，</span>再沿递增的一支经过 $A(-1,0)$ 和 <span class="punctuation-unit">$B(0,1)$。</span>导数的零点确定了最低点的横坐标，原函数的零点确定了横轴交点。</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" id="ends">
+  <div class="marker" aria-hidden="true"><span>03</span>两端走势</div>
+  <div class="section-body prose">
+    <h2>左端贴近横轴，右端不断升高</h2>
+    <p>向左看，$x$ 越来越小，$e^x$ 趋近于零，而 $x+1$ 的绝对值却越来越大。判断乘积的极限，可以令 <span class="punctuation-unit">$u=-x$，</span>把它改写成一个商。</p>
+    <div>$$ (x+1)e^x=(1-u)e^{-u}=-\frac{u-1}{e^u}. $$</div>
+    <p>当 $x\to-\infty$ 时，<span class="punctuation-unit">$u\to+\infty$。</span>指数函数 $e^u$ 比一次函数 $u-1$ 增长得快，商的绝对值趋向零。又因 $u&gt;1$ 时整个式子为负，函数值从负数一侧趋近于零，记为 <span class="punctuation-unit">$f(x)\to0^-$。</span>曲线的左端从下方贴近横轴。</p>
+    <p>向右看，$x+1$ 和 $e^x$ 最终都为正，并且都无限增大，它们的乘积也满足 <span class="punctuation-unit">$f(x)\to+\infty$。</span>因此经过 $B$ 以后，曲线还会继续向右上方延伸。</p>
+  </div>
+</section>
+<section class="section" id="intersections">
+  <div class="marker" aria-hidden="true"><span>04</span>交点</div>
+  <div class="section-body prose">
+    <h2>这条水平线为什么与曲线有两个交点</h2>
+    <p>取水平线 <span class="punctuation-unit">$\ell\colon y=-\dfrac{1}{2e^2}$。</span>它的高度在最低点与横轴之间。把横轴下方的部分放大，就能分辨水平线与左右两支的交点。</p>
+    <figure class="h-figure">
+      <svg class="h-plot i-plot" viewBox="0 0 355 224" role="img" aria-labelledby="level-title level-desc">
+        <title id="level-title">水平线 ℓ 和最低点左右两支各有一个交点</title>
+        <desc id="level-desc">横向显示负五至负一附近的曲线，纵向放大零与负零点一五附近。水平虚线位于最低点与横轴正中，先在 P 处遇到下降的一支，再在 Q 处遇到回升的一支。</desc>
+        <!-- (x,y) maps to (55+65(x+5), 47-1040y). Both intersections solve (x+1)exp(x)=-exp(-2)/2. -->
+        <path class="grid" d="M50 151H325"/>
+        <path class="axis" d="M45 47H333m-6 -3 6 3 -6 3"/>
+        <path class="axis" d="M55 47v4"/><text x="55" y="36" class="tick" text-anchor="middle">−5</text>
+        <path class="axis" d="M120 47v4"/><text x="120" y="36" class="tick" text-anchor="middle">−4</text>
+        <path class="axis" d="M185 47v4"/><text x="185" y="36" class="tick" text-anchor="middle">−3</text>
+        <path class="axis" d="M250 47v4"/><text x="250" y="36" class="tick" text-anchor="middle">−2</text>
+        <path class="axis" d="M315 47v4"/><text x="315" y="36" class="tick" text-anchor="middle">−1</text>
+        <g class="tick" text-anchor="end"><text x="37" y="52">0</text><text x="43" y="156">−0.1</text></g>
+        <text x="337" y="50" class="label" font-style="italic">x</text>
+        <path d="M50 117.37H325" fill="none" stroke="var(--purple-deep)" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="330" y="122.37" font-size="18" fill="var(--purple-deep)">ℓ</text>
+        <path class="curve" d="M55.00 75.03 L57.90 75.98 L60.81 76.96 L63.71 77.98 L66.61 79.02 L69.52 80.09 L72.42 81.19 L75.32 82.32 L78.23 83.49 L81.13 84.69 L84.03 85.92 L86.94 87.19 L89.84 88.49 L92.74 89.82 L95.65 91.19 L98.55 92.60 L101.45 94.05 L104.36 95.53 L107.26 97.04 L110.16 98.60 L113.07 100.19 L115.97 101.82 L118.87 103.49 L121.78 105.19 L124.68 106.94 L127.58 108.72 L130.49 110.54 L133.39 112.40 L136.29 114.29 L139.20 116.22 L142.10 118.19 L145.00 120.19 L147.91 122.22 L150.81 124.29 L153.71 126.40 L156.62 128.53 L159.52 130.69 L162.42 132.88 L165.33 135.09 L168.23 137.33 L171.13 139.59 L174.04 141.86 L176.94 144.15 L179.84 146.45 L182.75 148.76 L185.65 151.07 L188.55 153.39 L191.46 155.69 L194.36 157.99 L197.26 160.26 L200.17 162.52 L203.07 164.74 L205.97 166.92 L208.88 169.06 L211.78 171.15 L214.68 173.16 L217.59 175.11 L220.49 176.97 L223.39 178.73 L226.30 180.38 L229.20 181.91 L232.10 183.30 L235.01 184.53 L237.91 185.60 L240.81 186.47 L243.72 187.13 L246.62 187.56 L249.52 187.74 L252.43 187.65 L255.33 187.25 L258.23 186.52 L261.14 185.43 L264.04 183.95 L266.94 182.05 L269.85 179.69 L272.75 176.83 L275.65 173.43 L278.56 169.45 L281.46 164.84 L284.36 159.56 L287.27 153.54 L290.17 146.75 L293.07 139.11 L295.98 130.56 L298.88 121.04 L301.78 110.48 L304.69 98.80 L307.59 85.92 L310.49 71.75 L313.40 56.21 L316.30 39.19"/>
+        <circle cx="250.00" cy="187.75" r="3.9" fill="var(--blue-deep)" stroke="var(--paper)" stroke-width="1.1"/><text x="244.00" y="209.75" fill="var(--blue-deep)" font-size="17" font-style="italic">M</text>
+        <circle cx="315.00" cy="47.00" r="3.9" fill="var(--blue-deep)" stroke="var(--paper)" stroke-width="1.1"/><text x="324.00" y="71.00" fill="var(--blue-deep)" font-size="17" font-style="italic">A</text>
+        <circle cx="140.91" cy="117.37" r="3.9" fill="var(--purple-deep)" stroke="var(--paper)" stroke-width="1.1"/><text x="143.91" y="107.37" fill="var(--purple-deep)" font-size="17" font-style="italic">P</text>
+        <circle cx="299.92" cy="117.37" r="3.9" fill="var(--purple-deep)" stroke="var(--paper)" stroke-width="1.1"/><text x="309.92" y="132.37" fill="var(--purple-deep)" font-size="17" font-style="italic">Q</text>
+      </svg>
+      <figcaption>虚线 $\ell$ 的高度恰好是最低点 $M$ 纵坐标的一半。左侧的交点 $P$ 落在递减的一支上，右侧的交点 $Q$ 落在 $M$ 与 $A$ 之间。</figcaption>
+    </figure>
+    <p>在 $M$ 的左侧，曲线从接近 $0$ 的负值连续下降到 <span class="punctuation-unit">$-\dfrac1{e^2}$。</span>它一定经过 $\ell$ 的高度，又因严格递减，只经过一次。在 $M$ 与 $A$ 之间，函数值从最低值连续上升到 <span class="punctuation-unit">$0$，</span>同样恰好经过一次。过了 $A$ 以后，函数继续上升。</p>
+    <p>所以方程 $(x+1)e^x=-\dfrac{1}{2e^2}$ 恰有两个解，一个在 <span class="punctuation-unit">$(-\infty,-2)$，</span>另一个在 <span class="punctuation-unit">$(-2,-1)$。</span>连续性保证两侧都能取到这个值，各段的严格单调性保证每侧都只取一次。</p>
+  </div>
+</section>
+<section class="section" id="summary">
+  <div class="marker" aria-hidden="true"><span>05</span>小结</div>
+  <div class="section-body prose">
+    <h2>核心结论</h2>
+    <div class="summary-panel"><p>画函数草图，先在定义域内用导数符号确定各段的升降，把转折处的横坐标代回原函数求出转折点，再标出曲线与坐标轴的交点，按两端的趋势延伸曲线。要用草图判断方程有几个解，还要看每一段能取到哪些值，以及是否严格单调。</p></div>
+  </div>
+</section>
+</main>
+<nav class="pager" aria-label="文章导航">
+  <a class="pager-prev" href="13_闭区间最大值与最小值.html">← 上一篇 · 闭区间最大值与最小值</a>
+  <a class="pager-home" href="../index.html#extrema">I 篇目录</a>
+  <a class="pager-next" href="../I-08_导数的实际意义与最优化/15_导数的实际意义与边际量.html">下一篇 · 导数的实际意义与边际量 →</a>
+</nav>
+<footer class="footer">OpenKS · I 导数、最值与函数综合</footer>
+</body>
+</html>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OpenKS 让学习变得更加简单。浏览数学知识，进入每日一题，或联系我们。">
+  <meta name="description" content="OpenKS 让学习变得更加简单。浏览数学知识，挑战每日一题，或和小肥鱼一起玩小游戏。">
   <meta name="theme-color" content="#f7f9fc">
   <title>OpenKS · 开放知识空间</title>
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="assets/home.css?v=20260923-2">
+  <link rel="stylesheet" href="assets/home.css?v=20261225-1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -24,6 +24,7 @@
           alt="OpenKS"
         >
       </a>
+      <a class="games-shortcut" href="#games">小游戏</a>
       <button
         class="daily-entry"
         type="button"
@@ -43,7 +44,7 @@
       <p>从清晰的解释开始，沿着知识结构继续学习。</p>
     </section>
 
-    <section class="domain-grid" aria-label="OpenKS 学习入口">
+    <section class="domain-grid" aria-label="OpenKS 学习与游戏入口">
       <a class="domain-card math-card" href="#mathematics-content" aria-labelledby="math-title">
         <div class="domain-heading">
           <div>
@@ -97,6 +98,45 @@
 
         <div class="browse-math">
           <span><strong>进入每日一题</strong></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg>
+        </div>
+      </a>
+
+      <a class="domain-card games-card" id="games" href="games/star-sleigh/index.html"
+         aria-labelledby="games-title sleigh-title" aria-describedby="sleigh-info">
+        <div class="domain-heading">
+          <div>
+            <p class="domain-label">MINI GAMES</p>
+            <h2 id="games-title">小游戏</h2>
+          </div>
+          <p class="status status-open"><span aria-hidden="true"></span>已开放</p>
+        </div>
+
+        <p class="domain-description" id="sleigh-title">星愿雪橇 · 小肥鱼的环树宝箱雨</p>
+        <div class="card-visual">
+          <svg class="card-illustration sleigh-illustration" viewBox="0 0 280 100" aria-hidden="true" focusable="false">
+            <path stroke="#92badb" stroke-width="1.4" opacity=".65" d="M2 78Q42 69 91 85T200 83Q249 67 278 77M39 91Q81 77 116 82M184 94Q222 87 256 90"/>
+            <g stroke="#95d7de" fill="#204864" stroke-width="1.7">
+              <path d="M30 44 19 61h6L14 76h32L35 61h6Z"/>
+              <path d="M58 23 45 44h6L39 61h7L33 79h50L70 61h7L65 44h6Z"/>
+              <path d="M252 40 241 57h5l-11 16h34l-11-16h5Z"/>
+            </g>
+            <path stroke="#e6f6ff" d="m51 35 7-12 7 12M41 68l5-7m24 0 5 7m-51-15 6-9 6 9m210-4 6-9 6 9"/>
+            <path fill="#ffda86" stroke="none" d="m58 6 2.3 6.7L67 15l-6.7 2.3L58 24l-2.3-6.7L49 15l6.7-2.3ZM215 8l2.5 9.5L227 20l-9.5 2.5L215 32l-2.5-9.5L203 20l9.5-2.5ZM95 32l1.7 5.3L102 39l-5.3 1.7L95 46l-1.7-5.3L88 39l5.3-1.7Z"/>
+            <path stroke="#dfedff" stroke-width="3" stroke-dasharray=".1 1" d="M15 29h.1M83 9h.1M119 17h.1M178 8h.1M232 51h.1M265 17h.1M73 51h.1M204 64h.1M115 72h.1"/>
+            <g transform="rotate(-12 149 54)">
+              <path stroke="#a2d7f4" stroke-width="1.5" d="M90 52h20m-5 8h11M83 67h18"/>
+              <g stroke="#ffdc8a">
+                <rect x="128" y="30" width="32" height="24" rx="2" fill="#276581"/>
+                <path d="M126 37h36v-7h-36Zm18-7v23m0-23c-24-5-9-20 0 0 9-20 24-5 0 0Z"/>
+                <path d="M134 62v8m30-8v8m-49 0h66c17 0 16-17 7-14"/>
+                <path fill="#b74555" d="M117 42q9 0 13 10h34q2-12 13-12v9q0 14-15 14h-28q-13 0-13-12Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="browse-math">
+          <span><strong>进入游戏</strong><small id="sleigh-info">40 秒一局 · 触屏或键盘</small></span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg>
         </div>
       </a>
@@ -249,6 +289,7 @@
         <nav class="footer-nav" aria-label="页脚导航">
           <a href="#mathematics-content">数学知识</a>
           <a href="https://openks.cc/daily-question?next=%2Fdaily">每日一题</a>
+          <a href="#games">小游戏</a>
           <button type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog">联系我们</button>
         </nav>
       </div>

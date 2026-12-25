@@ -97,6 +97,18 @@ svg {
   height: 40px;
 }
 
+.games-shortcut {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .daily-entry {
   min-height: 42px;
   font-family: inherit;
@@ -159,7 +171,7 @@ svg {
 
 .domain-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .9fr);
+  grid-template-columns: 1.16fr 1fr 1fr;
   gap: 20px;
   align-items: stretch;
 }
@@ -167,9 +179,11 @@ svg {
 .domain-card {
   text-decoration: none;
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   min-height: 380px;
-  padding: clamp(28px, 3vw, 38px);
+  padding: clamp(24px, 2.5vw, 36px);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -179,15 +193,11 @@ svg {
 }
 
 .math-card {
-  display: flex;
-  flex-direction: column;
   background: var(--surface);
   color: var(--ink);
 }
 
 .daily-card {
-  display: flex;
-  flex-direction: column;
   border-color: #e3dfd5;
   background-color: #f8f6f0;
   background-image:
@@ -197,11 +207,36 @@ svg {
   animation-delay: .12s;
 }
 
+.games-card {
+  background: radial-gradient(ellipse at 55% 70%, #265375, transparent 68%),
+              linear-gradient(150deg, #142342, #142f55);
+  border-color: #1a345c;
+  color: #fff;
+  animation-delay: .18s;
+}
+
+.games-card .domain-label { color: #b4cde9; }
+.games-card .domain-description { color: #e1efff; }
+.games-card .status-open {
+  background: #153e53;
+  border-color: #3b6475;
+  color: #a7f0df;
+}
+
+.games-card .card-visual { justify-content: center; }
+.games-card .sleigh-illustration { width: 100%; }
+.games-card .browse-math {
+  background: #ffe2a1;
+  border-color: #ffe9bc;
+  color: #372813;
+}
+.games-card .browse-math small { color: #634722; }
+
 .domain-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
 }
 
 .domain-label {
@@ -266,10 +301,12 @@ svg {
   color: var(--muted);
   font-size: 16px;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .card-visual {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
@@ -289,7 +326,7 @@ svg {
 }
 
 .math-illustration { width: 180px; color: #7893c7; }
-.daily-illustration { color: #498b98; }
+.daily-illustration { max-width: 40%; color: #498b98; }
 .illustration-guide { stroke: currentColor; opacity: .22; stroke-width: 1; }
 .illustration-axis { opacity: .55; stroke-width: 1.5; }
 .illustration-paper { fill: #fffdf8; stroke-opacity: .45; }
@@ -300,10 +337,11 @@ svg {
   font-size: 14px;
   font-weight: 600;
   word-spacing: .35em;
+  white-space: nowrap;
 }
 
 .browse-math {
-  min-height: 76px;
+  min-height: 82px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -528,6 +566,7 @@ svg {
 }
 
 .brand:focus-visible,
+.games-shortcut:focus-visible,
 .daily-entry:focus-visible,
 .domain-card:focus-visible,
 .chapter-card:focus-visible,
@@ -569,8 +608,17 @@ svg {
     border-color: #09667e;
   }
 
-  .domain-card:hover .browse-math svg {
+  .math-card:hover .browse-math svg {
     transform: translateY(3px);
+  }
+
+  .games-card:hover .browse-math {
+    background: #ffedbf;
+  }
+
+  .games-card:hover .browse-math svg,
+  .daily-card:hover .browse-math svg {
+    transform: translateX(3px);
   }
 
   .chapter-card:hover {
@@ -598,13 +646,15 @@ svg {
   }
 }
 
+@media (max-width: 1023px) {
+  .domain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .math-card { grid-column: 1 / -1; min-height: 0; }
+  .games-shortcut { display: inline-flex; }
+}
+
 @media (max-width: 820px) {
   .home-main {
     padding-top: 54px;
-  }
-
-  .domain-grid {
-    grid-template-columns: 1fr;
   }
 
   .domain-card {
@@ -641,6 +691,7 @@ svg {
 
   .header-inner {
     min-height: 36px;
+    gap: 16px;
   }
 
   .brand img {
@@ -679,6 +730,7 @@ svg {
   }
 
   .domain-grid {
+    grid-template-columns: 1fr;
     gap: 14px;
   }
 
@@ -689,10 +741,6 @@ svg {
 
   .domain-card h2 {
     font-size: 32px;
-  }
-
-  .domain-heading {
-    gap: 16px;
   }
 
   .domain-label {
@@ -801,6 +849,10 @@ svg {
 }
 
 @media (max-width: 360px) {
+  .header-inner { gap: 10px; }
+  .header-inner .brand img { height: 27px; }
+  .header-inner .daily-entry-arrow { display: none; }
+
   .daily-card .domain-description {
     max-width: none;
   }
@@ -811,6 +863,7 @@ svg {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-delay: 0s !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
@@ -822,7 +875,6 @@ svg {
   background: #0c728c;
   color: #fff;
 }
-.daily-card:hover .browse-math svg { transform: translateX(3px); }
 .contact-dialog {
   width: min(460px, calc(100% - 32px));
   max-height: calc(100svh - 32px);
@@ -856,8 +908,15 @@ svg {
   .card-illustration { width: 76px; height: 76px; }
   .math-illustration { width: 137px; }
   .footer-main { align-items: flex-start; flex-direction: column; gap: 18px; padding-bottom: 20px; }
-  .footer-nav { gap: 24px; }
+  .footer-nav { gap: 8px clamp(14px, 4.8vw, 24px); }
   .contact-dialog { padding: 20px; }
   .wechat-contact { padding: 14px; }
   #copy-wechat { min-height: 44px; }
+}
+
+@media (orientation: landscape) and (max-height: 430px) {
+  .domain-card { min-height: 0; padding-block: 16px; }
+  .domain-description { margin-top: 10px; }
+  .card-visual { min-height: 64px; margin-block: 6px 10px; }
+  .card-illustration { height: 64px; }
 }
